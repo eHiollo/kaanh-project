@@ -1,0 +1,1 @@
+login --user=Manufacturer --pwd=0ae3f79a30234b6c45a6f7d298ba1310

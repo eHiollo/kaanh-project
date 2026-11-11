@@ -1,0 +1,68 @@
+{
+  "status": "installed_live_recording_and_disconnect_validated",
+  "sdk": "2.5.10.4",
+  "backup": "/home/kaanh/Desktop/kaanh-project/runtime_recorder/backup/sdk_2_5_10_4_20261109_161200",
+  "tests": {
+    "passed": 18,
+    "failed": 0,
+    "log": "build/auto-login-sdk-2.5.10.4/Testing/Temporary/LastTest.log"
+  },
+  "prepared_at": "2026-11-09T16:14:24.733353+08:00",
+  "running": [],
+  "binary": "/home/kaanh/Desktop/kaanh-project/kaanhbin.sdk-2.5.10.4",
+  "binary_sha256": "b9a7eb58549a5d259ece9c3db503336efb2da14b8ec79efbe6aa459b51c31ba3",
+  "library": "/home/kaanh/Desktop/kaanh-project/startup_login/libkaanh_startup_login.so",
+  "library_sha256": "522062f0fb78a795ad0e61f5b5cfdfc575ef0b8d3fd263579a5c27eb6cabd6aa",
+  "launcher": "/home/kaanh/Desktop/kaanh-project/kaanhbin",
+  "launcher_sha256": "7750f2ff27d1cb13747a5c1389f83a51f7e5f8f4fed7c06b529646793b3d0166",
+  "protected": {
+    "kaanh.xml": "78ca2aa32f9842868505233f8374a79d37cdb9d1b615105d43cbbf3e41992eda",
+    "ethercat.xml": "43647d4983b30ec5336712f22851821e7ced9875dd7de54fba2c4510e2ea54d3",
+    "kaanhbin.original": "c01c96665dcaf9f5dd2559a5d45a8b4760d3f2af6fccd3d911aae72f4f6f13ad"
+  },
+  "auto_login": false,
+  "live_validation": {
+    "file": "/home/kaanh/Desktop/kaanh-project/log/robot_state/2026-11-09_16-33-42.973+0800-p384753-n8862998378568-0000.rlog",
+    "samples": 250,
+    "sdk": "2.5.10.4",
+    "complete": true,
+    "issue": "",
+    "summary": {
+      "attempted": 250,
+      "dropped": 0,
+      "last_cycle": 7969,
+      "reason": "disconnected",
+      "session_id": "2026-11-09_16-33-42.973+0800-p384753-n8862998378568",
+      "written": 250
+    },
+    "interval_ms": {
+      "median": 4.000407,
+      "max": 4.134166
+    },
+    "axis_counts": [
+      12
+    ],
+    "measured_hz": 249.9741487577607,
+    "controller_error": -506
+  },
+  "installed_at": "2026-11-09T16:19:55.734201+08:00",
+  "protected_pre_switch": {
+    "kaanh.xml": "6da5aac44e4c3e1c3c4cf7238ac17df9f3d282d201782e576aa5af4a5daed379",
+    "ethercat.xml": "18b4de19ef507946b360f8ced395a9704bd5ac73549c043d4bb818686c804992",
+    "kaanhbin.original": "c01c96665dcaf9f5dd2559a5d45a8b4760d3f2af6fccd3d911aae72f4f6f13ad"
+  },
+  "external_protected_changes_since_prepare": [
+    "kaanh.xml",
+    "ethercat.xml"
+  ],
+  "disconnect_bridge": {
+    "status": "installed_live_disconnected_reason_confirmed",
+    "library": "/home/kaanh/Desktop/kaanh-project/startup_login/libkaanh_startup_login.so.sdk-2.5.10.4.next",
+    "sha256": "522062f0fb78a795ad0e61f5b5cfdfc575ef0b8d3fd263579a5c27eb6cabd6aa",
+    "tests_passed": 18,
+    "tests_failed": 0,
+    "detail": "Socket loss notification preserves SDK callback and marks recorder stop without waiting for command locks; interface callback removal test now asserts disconnected reason",
+    "installed_at": "2026-11-09T16:32:55.206476+08:00"
+  },
+  "validated_at": "2026-11-09T16:34:05.620519+08:00"
+}

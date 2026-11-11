@@ -1,0 +1,88 @@
+{
+  "file": "/home/kaanh/Desktop/kaanh-project/log/robot_state/2026-11-09_16-22-17.878+0800-p4178286-n8177902577150-0000.rlog",
+  "samples": 3756,
+  "session_complete": true,
+  "issue": "",
+  "trailing_bytes": 0,
+  "sdk": "2.5.10.4",
+  "sample_period_ns": 4000000,
+  "axis_counts": [
+    12
+  ],
+  "summary": {
+    "attempted": 3756,
+    "dropped": 0,
+    "last_cycle": 31037,
+    "reason": "heartbeat_timeout",
+    "session_id": "2026-11-09_16-22-17.878+0800-p4178286-n8177902577150",
+    "written": 3756
+  },
+  "cycle_gaps": 0,
+  "interval_ms": {
+    "median": 3.999553,
+    "max": 4.113827
+  },
+  "measured_hz": 250.0000159620516,
+  "controller_errors": {
+    "-8456": 3756
+  },
+  "sample_valid": {
+    "3": 3756
+  },
+  "bus_link": {
+    "1": 3756
+  },
+  "axis_valid_masks": [
+    [
+      752
+    ],
+    [
+      752
+    ],
+    [
+      752
+    ],
+    [
+      752
+    ],
+    [
+      752
+    ],
+    [
+      752
+    ],
+    [
+      752
+    ],
+    [
+      752
+    ],
+    [
+      752
+    ],
+    [
+      752
+    ],
+    [
+      752
+    ],
+    [
+      752
+    ]
+  ],
+  "finite_actual_position_samples": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "scope": "Record-only validation; robot already Disabled/Stopped with -8456 before record_start; no motion/enable commands sent"
+}

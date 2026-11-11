@@ -1,0 +1,205 @@
+2026-11-09 最终现场验收：同名入口已恢复，SDK2.5.10.4记录模块已加载。
+18项离线测试通过；5999静止记录、心跳、正常断开后立即保存均通过，结束原因disconnected。
+Socket断开桥接保留原SDK处理，接口级回调被清空时仍能保存，不在Socket回调等待命令锁。
+现场首轮记录前已有-8456检查模式失败；最终重启后记录前已有-506电机1位置跟随误差过大，均为Disabled/Stopped。本次没有清错、使能或执行运动测试。
+最终部署与真实日志详情见runtime_recorder/sdk_2_5_10_4_deployment.json。
+以下准备阶段说明保留作历史记录，以本段最终状态为准。
+
+2026-11-09 新版SDK适配（入口已切换，待启动验证）
+
+已按SDK 2.5.10.4重建，18项离线/临时端口测试通过。
+旧控制进程正常退出后，已原子切换同名kaanhbin入口与记录库；需现场按原命令启动验证。
+实际二进制保留为kaanhbin.sdk-2.5.10.4；kaanhbin.original仍为旧版，不能用于本次启动。
+新版记录库的自动登录默认关闭，入口显式设置KAANH_STARTUP_AUTO_LOGIN=0；只恢复记录。
+构建：cmake -S startup_login -B build/auto-login-sdk-2.5.10.4 -DCMAKE_BUILD_TYPE=Release -DKAANH_SDK_VERSION=2.5.10.4
+启动命令继续为sudo ./kaanhbin。源码元数据SDK版本来自编译配置。
+备份与切换状态见sdk_2_5_10_4_deployment.json，以下记录协议和保存规则继续适用。
+切换前勿手动加载旧版库；XML、运动逻辑和历史日志保持原样。
+
+机械臂周期运行状态记录（SDK 2.5.10.4 / x86_64 Linux）
+
+一、记录规则
+
+控制程序启动、5999 建立连接，都不会自动开始记录。
+上位机必须在现有 5999 WebSocket 命令通道发送 record_start。
+返回 ret_code=0 且 ret_context.recording=true 才表示开始成功。
+重复发送 record_start 返回当前会话，不重复创建文件。
+
+一次会话内，机械臂启动、停止、暂停、恢复、驱动报错、急停都不结束记录。
+5999 断开连接后停止采样，后台写完缓冲数据、同步磁盘、写结束标记。
+重连后仍不自动记录；再次发送 record_start 会创建新的会话。
+其他端口、终端或内部接口不能调用记录指令，也不会触发本模块的断线停止。
+记录停止不向机械臂发送停止、去使能或运动指令；原有控制逻辑继续执行。
+
+二、上位机指令
+
+沿用上位机现有发送 get 的协议封装和接收应答方式，发送以下命令字符串：
+
+  record_start       开始记录，幂等，无参数
+  record_status      查询状态，无参数
+  record_heartbeat   心跳并返回状态，无参数
+
+5999 配置为 SDK 的 WEB 模式（WebSocket + ARIS Msg），不是裸 TCP 文本。
+本次没有修改传输协议，也没有新增网络端口或依赖。
+
+默认 5 秒未收到 5999 的应用消息会停止本次记录，原因 heartbeat_timeout。
+上位机应每 1 秒发送 record_heartbeat；同一连接已有的 get 等应用消息也能续期。
+单纯的 WebSocket ping 不经过命令入口，不能代替应用心跳。
+该超时用来处理拔网线、上位机掉电等未及时产生 socket 断线通知的情况。
+超时后恢复通信不会自动重新开始，必须再次发送 record_start。
+
+应答结构：
+  {"ret_code":0,"ret_msg":"","ret_context":{
+    "connected":true,"recording":true,"closing":false,
+    "session_id":"...","file":"log/robot_state/...-0000.rlog",
+    "attempted":250,"written":250,"synced":250,"last_synced_cycle":12345,
+    "dropped":0,"stop_reason":"none","error":"",
+    "sync_ms":100,"heartbeat_timeout_ms":5000
+  }}
+
+错误时 ret_code=-1，ret_msg 包含原因。
+recording=false、closing=true 表示已停止采样，后台仍在排空缓冲。
+新连接过快发送 record_start，若上一会话还在关闭，会明确返回错误，稍后重试。
+written 为成功写入系统的样本数，synced 为 fdatasync 成功时的样本数。
+last_synced_cycle 是最后一次成功同步涵盖的控制周期编号。
+buffer 溢出时 dropped 增加；不会让实时线程等待后台。
+stop_reason 包含 disconnected / heartbeat_timeout / shutdown / capacity_limit /
+io_error / sampling_error。error 非空时需要检查存储或配置。
+本版写盘、采样故障会锁定本进程中的记录器，修复问题后重启控制程序再使用。
+
+三、采样与数据含义
+
+通过 ControlServer 的周期后置回调采样；不替换原运动策略。
+原有后置回调继续执行，后续重新注册后置回调也会被串联保留。
+启动自动登录逻辑保持原样。主程序 ELF 和现场 XML 不需要修改。
+
+默认当前配置每 4 ms 采样一次（250 Hz），读取全部 12 个电机轴。
+采样频率跟随实际 master 的 samplePeriodNs，不另建定时器近似采样。
+实时路径仅读取缓存/PDO 状态、时间戳并复制到预分配的单生产者环形缓冲。
+不在实时路径写文件、格式化 JSON、分配堆内存、获取互斥锁或查询 SDO。
+环形缓冲容量 4096 条，250 Hz 时约可容纳 16.4 秒，缓冲容量不是同步间隔。
+
+每周期：
+  cycle / monotonic_ns / interval_ns / dropped
+  robot_status / op_mode / activate / motion / controller_error
+  valid / axis_count / bus_link / slaves_responding
+
+每轴：
+  valid / link
+  actual_pos / actual_vel / actual_torque / actual_current
+  target_pos / target_vel / target_torque
+  control_word / status_word / error_code / command_mode / display_mode
+
+cycle 为 SDK 的 globalCount，跨会话可能不从零开始。
+interval_ns 为相邻采样尝试的单调时钟间隔，首条为零；缺口同时看周期序号和 dropped。
+元数据保存启动墙钟时间与单调时钟对应关系，避免系统时间调整导致周期时间倒退。
+反馈来自本周期收取的数据，目标来自控制策略执行后的指令值；二者时间含义不同。
+位置/速度依据 MotorConfig 的轴类型标注 rad、rad/s 或 m、m/s。
+转矩、电流保持 SDK 数值，单位标为 sdk_native_unverified，未校准成 N·m 或 A。
+robot.motion 是 SDK 预留状态，判断是否实际运动应结合各轴实际速度。
+元数据包含电机编号、从站编号、比例/偏移、轴类型及模型输入顺序。
+若配置了自定义模型到控制器转换矩阵，不应仅凭模型输入顺序推断物理轴归属。
+
+样本 valid：bit0=有整机状态，bit1=有 EtherCAT 链路状态。
+每轴 valid：bit0..6 依次对应七项 actual/target 浮点字段；bit7 控制字，
+bit8 状态字，bit9 指令模式，bit10 反馈模式，bit11 周期可读的错误码。
+只读取实际映射到 PDO 的字段。驱动错误码未映射时保持无效，不改现场 PDO。
+link：bit0 在线、bit1 OP、bit2 虚拟轴。
+总线断开、从站掉线或退出 OP 后，反馈无效，浮点字段写 NaN；避免把旧 PDO 当实时反馈。
+整数无效字段为零，必须结合 valid 判断，不能把无效错误码零解释为正常。
+
+状态变化另存事件记录，包含周期、时间、控制器错误码、整机状态和错误文本摘要。
+控制器错误文本最多 191 字节；原始字符串无效 UTF-8 时导出为替代字符。
+记录器不根据程序运行状态启停，也不在周期内读取跨线程可变的程序名或行号。
+
+四、持久化与断电恢复
+
+目录：项目工作目录下 log/robot_state/。
+文件：<session_id>-<segment_index>.rlog。
+会话名以本次开始记录时控制器的本地日期时间命名，精确到毫秒并带时区偏移。
+格式：YYYY-MM-DD_HH-MM-SS.mmm±HHMM-p<进程号>-n<唯一标识>-<四位分卷号>.rlog。
+示例：2026-11-02_15-03-12.123+0800-p1234-n567890123456-0000.rlog。
+前缀表示 2026 年 11 月 2 日 15:03:12.123（UTC+8）开始记录，0000 是第一卷。
+同一次记录的后续分卷沿用开始时间，尾部依次为 0001、0002 等；跨日期不另起会话。
+进程号和单调时钟标识用于避免同一毫秒多次开始、重启或校时造成重名。
+元数据同时保留原始 Unix 纳秒时间和 local_start_time；已有旧命名文件仍能读取、恢复。
+每次记录使用唯一 session_id；文件达到 64 MiB 后分卷，逻辑上仍是同一次记录。
+文件超过分卷阈值时可能多出一个样本/事件及结束记录。
+目录中所有 .rlog 默认总量上限 1 GiB，达到上限停止记录并报错，不删除或覆盖旧日志。
+需由使用者归档旧日志。写盘错误时可能缺少结束标记，仍可恢复有效前缀。
+新建文件以 0640 权限保存；控制器通常以 root 运行，归档/读取时需相应权限。
+
+后台写入，默认以 100 ms 为目标间隔执行 fdatasync。
+控制器/驱动/链路状态变化及缓冲溢出会请求更早同步。
+新文件、分卷、正常断线和退出均执行同步；新建目录的父目录项也执行同步。
+实时线程不等待同步完成。
+
+机械臂驱动掉电但控制器仍工作：继续记录掉电和故障状态并同步。
+控制器也直接掉电：无法再执行“退出保存”，依赖之前已成功持久化的数据。
+100 ms 是软件调度目标，不是断电丢失窗口的硬上限；后台积压、存储延迟和磁盘缓存
+都可能扩大未持久化的窗口。最后一个周期无损需要后备供电和存储断电保护配合。
+
+每条记录独立包含长度、类型和 CRC32。无结束标记也能读取完整的有效前缀。
+控制器重新初始化时扫描已有文件，对未正常结束、校验失败和分卷缺失会话生成
+相邻的 .rlog.recovery.json 报告；保留原始文件，不自动截断或续写旧文件。
+异常结束只标记原因未知，不仅凭缺少结束标记推断断电。
+恢复流程不自动开始新的状态采样。
+
+五、查看与导出（在项目根目录运行）
+
+  python3 runtime_recorder/log_tool.py inspect log/robot_state/
+  python3 runtime_recorder/log_tool.py export log/robot_state/ -o /tmp/robot_state.csv
+  python3 runtime_recorder/log_tool.py events log/robot_state/ -o /tmp/robot_events.jsonl
+
+也可指定某个 .rlog 或同一会话的多个分卷。工具只需要 Python 3 标准库。
+export 输出宽表 CSV，每个控制周期一行，保留 session_id 和分卷名。
+events 输出 JSON Lines，包含故障文本等状态变化事件。
+遇到末尾残缺/CRC 错误，工具导出此前的有效记录并在 stderr 提示。
+不要让导出文件覆盖输入文件。
+
+二进制格式（小端，不包含 C++ 结构体填充）：
+  每条记录头：4 bytes "RLG1"、uint32 payload_length、uint32 type、uint32 crc32。
+  CRC32 覆盖 type 的小端四字节与 payload。
+  type1 元数据 JSON；type2 周期样本；type3 同步检查点 JSON；
+  type4 分卷结束 JSON；type5 会话结束 JSON；type6 状态变化事件 JSON。
+  type2 基本区 68 bytes，后接 axis_count 个 72 bytes 轴数据。
+  精确字段顺序见 log_tool.py 的 BASE / AXIS 定义。
+
+六、启动配置（可选，控制程序启动前设置环境变量）
+
+  KAANH_RECORD_DIR              默认 log/robot_state
+  KAANH_RECORD_SYNC_MS          默认 100，允许 1..60000
+  KAANH_RECORD_HEARTBEAT_MS     默认 5000，允许 10..3600000
+  KAANH_RECORD_SEGMENT_BYTES    默认 67108864，最小 4096
+  KAANH_RECORD_TOTAL_BYTES      默认 1073741824，必须不小于单卷容量
+
+例：sudo env KAANH_RECORD_SYNC_MS=50 ./kaanhbin
+记录器适配启动时的控制器、轴与 PDO 配置；变更轴池、主站或 PDO 后应重启控制程序。
+运行中检测到控制器对象或轴池被替换会停止记录，避免继续使用旧指针。
+
+七、构建、部署与回退
+
+构建及测试：
+  cmake -S startup_login -B build/auto-login-sdk-2.5.10.4 -DCMAKE_BUILD_TYPE=Release
+  cmake --build build/auto-login-sdk-2.5.10.4 -j2
+  ctest --test-dir build/auto-login-sdk-2.5.10.4 --output-on-failure
+
+加载入口仍是项目原有 kaanhbin 启动脚本，加载 startup_login/libkaanh_startup_login.so。
+本次将周期记录代码编入该库，没有额外修改主程序、XML 或自动登录口令逻辑。
+部署库只对下次进程启动生效。不要原地覆盖仍被运行进程映射的共享库。
+
+回退文件位于 runtime_recorder/backup/（部署前生成）。
+时间命名升级前的记录库另存为 backup/libkaanh_startup_login.before_time_names.so；
+仅需回退命名变化时使用此备份。最初的 before_runtime_recorder 备份用于移除整个记录功能。
+需要回退时，控制程序退出后，用备份库恢复 startup_login/libkaanh_startup_login.so。
+在项目根目录执行：
+  cp runtime_recorder/backup/libkaanh_startup_login.before_runtime_recorder.so startup_login/libkaanh_startup_login.so.restore
+  mv -f startup_login/libkaanh_startup_login.so.restore startup_login/libkaanh_startup_login.so
+保留新增日志以便诊断，不必删除原始记录。
+
+测试范围：核心记录、真实 SDK 的离线命令入口、连接事件桥接、异常连续记录、
+溢出、分卷、容量、IO 故障、正常退出、CRC/残缺尾部、进程 SIGKILL、重启恢复。
+真实 WebSocket 传输测试使用临时测试端口，不启动主程序或 EtherCAT。
+若环境禁止 socket，传输测试会明确标记 Skipped，而不是假称网络验证通过。
+真实 5999 连接、真实 PDO 反馈、控制周期耗时和实机断电仍需现场验证。
+本次部署校验与测试汇总见 validation.json；部署前库和文件摘要见 backup/manifest.json。

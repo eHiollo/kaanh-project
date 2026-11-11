@@ -1,0 +1,5441 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-04 19:38+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "joint_jerk must be bigger than 0 and less than 1000000"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "cart_line_acc must be bigger than 0 and less than 100"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "cart_line_jerk must be bigger than 0 and less than 1000000"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "cart_angle_acc must be bigger than 0 and less than 100"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "cart_angle_jerk must be bigger than 0 and less than 1000000"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "v_tcp_max must be bigger than 0 and less than 10000mm/s"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "v_tcp_min must be bigger than 0"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "w_tcp_max must be bigger than 0 and less than 3600deg/s"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "w_tcp_min must be bigger than 0"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "max_manual_line_speed must be bigger than 0 and less than 500mm/s"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "max_manual_angle_speed must be bigger than 0 and less than 100"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "dis_max must be bigger than 0 and less than 100mm"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "dis_min must be bigger than 0"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "per_max must be bigger than 0 and less than 50"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "per_min must be bigger than 0"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/package/ethercat_force_sensor.hpp
+#: ../../kaanh/include/kaanh/package/force_algorithm.hpp
+#: ../../kaanh/include/kaanh/package/force_param.hpp
+msgid "M cannot less than zero"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/package/ethercat_force_sensor.hpp
+#: ../../kaanh/include/kaanh/package/force_algorithm.hpp
+#: ../../kaanh/include/kaanh/package/force_param.hpp
+msgid "M larger than 10 is not recommended"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/package/ethercat_force_sensor.hpp
+msgid "translation B smaller than 400 is not recommended"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/package/ethercat_force_sensor.hpp
+msgid "rotation B smaller than  is not recommended"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/package/ethercat_force_sensor.hpp
+#: ../../kaanh/include/kaanh/package/force_param.hpp
+msgid "param cannot less than zero"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/package/ethercat_force_sensor.hpp
+#: ../../kaanh/include/kaanh/package/force_algorithm.hpp
+#: ../../kaanh/include/kaanh/package/force_param.hpp
+msgid "B smaller than 400 is not recommended"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/package/force_algorithm.hpp
+msgid "{1} cannot less than zero"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/package/force_algorithm.hpp
+msgid "B smaller than 1000 is not recommended"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/package/force_search.hpp
+msgid "contact_force_percentage cannot less than zero"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanh/src/robot/config_module.cpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "motion_type must be rotatory or linear"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "max_pos must be bigger than min pos"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "max_vel must be bigger than min vel"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "max_acc must be bigger than min acc"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "max_pos_following_error must be positive"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "max_vel_following_error must be positive"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "unit_factor must be positive"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "feed_constant must be positive"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "gear_ratio must be positive"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "resolution must be positive"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "direction must be 1 or -1"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "rotatory axis's unit_factor must close to 57.295779513"
+msgstr ""
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "linear axis's unit_factor must close to 1000.0"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Start calib_dyn_par!"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Current calib stop"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Calibrate dynamic parameters!"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "start current control!"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Start current control successful!"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Stop current control successful!"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Cur_is_calibrated size error"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "collision_detection_switch size error"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Max_static_vel size error"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Max_static_vel error"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Fr_static_index error"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Fr_dynamic_index error"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "collision_detection_sensitivity error"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Open collision detection switch"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Close collision detection switch"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "rated_torque '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "max_static_vel '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "fr_static_index '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "fr_dynamic_index '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+#: ../../kaanhbot/src/conveyor/camera.cpp
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Invalid command '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Without torque parameters, please configure"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "torque size error"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "write_torque"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Max_static_vel data error"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Write_max_static_vel"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Fr_static_index size error"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Fr_static_index data error"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "write_fr_static_index"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Fr_dynamic_index size error"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "write_fr_dynamic_index"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Collision detection switch is true,modification is not allowed"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Collision detection sensitivity size error"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Write collision detection sensitivity"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Start collision detection"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Stop collision detection"
+msgstr ""
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Stop current control!"
+msgstr ""
+
+#: ../../kaanh/src/follower/udpFollower.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Input speed.v_tcp is out of range"
+msgstr ""
+
+#: ../../kaanh/src/follower/udpFollower.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Input speed.w_tcp is out of range"
+msgstr ""
+
+#: ../../kaanh/src/follower/udpFollower.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "ext vel is out of range"
+msgstr ""
+
+#: ../../kaanh/src/follower/udpFollower.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Robot '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/follower/udpFollower.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Not supported this mode"
+msgstr ""
+
+#: ../../kaanh/src/follower/udpFollower.cpp
+#: ../../kaanh/src/module/pgm_controller.cpp
+#: ../../kaanh/src/module/splc_controller.cpp
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+#: ../../kaanh/src/package/force_module.cpp
+#: ../../kaanh/src/package/rt_data_record.cpp
+#: ../../kaanh/src/robot/config_module.cpp
+#: ../../kaanhbot/src/area/area_manager.cpp
+#: ../../kaanhbot/src/config/robotconfig.cpp
+#: ../../kaanhbot/src/config/webmodel3D.cpp
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+#: ../../kaanhbot/src/functional/driver.cpp
+#: ../../kaanhbot/src/functional/file_operator.cpp
+#: ../../kaanhbot/src/functional/function_gather.cpp
+#: ../../kaanhbot/src/functional/get.cpp
+#: ../../kaanhbot/src/functional/time_counter.cpp
+#: ../../kaanhbot/src/io/io_manager.cpp ../../kaanhbot/src/log/log.cpp
+#: ../../kaanhbot/src/package/pallet_3.cpp
+#: ../../kaanhbot/src/package/pkg_manager.cpp
+#: ../../kaanhbot/src/package/traj_fc.cpp
+#: ../../kaanhbot/src/protocol/modbus_rtu_poll.cpp
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+#: ../../kaanhbot/src/robot/system_sema.cpp
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+#: ../../kaanhbot/src/system/about.cpp
+#: ../../kaanhbot/src/user/user_management.cpp
+#: ../../kaanhbot/src/user/user_slave.cpp
+msgid "invalid command '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/follower/udpFollower.cpp
+msgid "start follower"
+msgstr ""
+
+#: ../../kaanh/src/follower/udpFollower.cpp
+msgid "stop follower"
+msgstr ""
+
+#: ../../kaanh/src/follower/udpFollower.cpp
+msgid "Not currently supporting the use of external tools"
+msgstr ""
+
+#: ../../kaanh/src/log/log.cpp
+msgid "error code '{1}' has already existed"
+msgstr ""
+
+#: ../../kaanh/src/log/log.cpp
+msgid "error code '{1}' doesn`t existed"
+msgstr ""
+
+#: ../../kaanh/src/log/log.cpp
+msgid "Unexpected error"
+msgstr ""
+
+#: ../../kaanh/src/log/log.cpp
+msgid "/doc/eError.csv"
+msgstr ""
+
+#: ../../kaanh/src/log/log.cpp
+msgid "null"
+msgstr ""
+
+#: ../../kaanh/src/log/log.cpp
+msgid "No error handling measures are available"
+msgstr ""
+
+#: ../../kaanh/src/log/log.cpp
+msgid "state code '{1}' has already existed"
+msgstr ""
+
+#: ../../kaanh/src/log/log.cpp
+msgid "state '{1}' has been triggered"
+msgstr ""
+
+#: ../../kaanh/src/log/log.cpp
+msgid "state '{1}' has disappeared"
+msgstr ""
+
+#: ../../kaanh/src/log/log.cpp
+msgid "there is no state named '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/middleware/shell.cpp
+msgid "No module named '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "global data file line '{1}', '{2}' and modify to annotation"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "The axis_id exceeds the configured num"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "The cart_id exceeds the configured num"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "parameter '{1}' type incompitable, '{2}' can't cast to '{3}'"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "program is changed to auto save"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "program is changed to manual save"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "'true' or 'false' required"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "program is changed to step mode"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "program is changed to continuous mode"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "program is changed to forward mode"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "program is changed to backward mode"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "reset program"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "project '{1}' is loaded"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "unload project"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "start program"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "stop program"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "paremeter 'content' doesn't match format '^\\{([\\s\\S]*)\\}$'"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "save program"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "create project '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "delete project '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "rename project '{1}' to '{2}'"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "create program '{1}' in project '{2}'"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "delete program '{1}' in project '{2}'"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "rename program '{1}' to '{2}' in project '{3}'"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "global data file line '{1}','{2}' and modify to annotation "
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "Refresh global data"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_translator.cpp
+msgid "Unrecognized plan name '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_translator.cpp
+msgid "Parameter count incompatible in plan '{1}' "
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_translator.cpp
+msgid "Missing parameter '{1}' in plan '{2}'"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_translator.cpp
+msgid "Parameter count incompatible in plan'{1}'"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_translator.cpp
+msgid "missing parameter '{1}' in plan '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_translator.cpp
+msgid "missing parameter '{1}' in plan '{2}'"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_translator.cpp
+msgid "Plan '{1}' format is illegal"
+msgstr ""
+
+#: ../../kaanh/src/module/pgm_translator.cpp
+msgid "Parameter '{1}' duplicates in plan '{2}'"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "global data file load failed"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "error code must be negative"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "application error: '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "input can't be negative"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "precision must be greater than 1"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "'splcSleep' is only supported in soft PLC"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "time can't be negative"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "application warning: '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "soft plc select failed -- there is no project named '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "soft plc '{1}' select failed -- '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "soft plc starts failed -- '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "project '{1}' is selected as soft plc"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "unselect soft plc"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "start soft plc"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "stop soft plc"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "set soft plc auto start"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "set soft plc not auto start"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "project named '{1}' doesn't exist"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "illegal select operation, because project has been loaded"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "soft plc can't call commmand -- '{1}','{2}'"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "there is no project selected"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "there has project selected currently"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "can't unselect, project is running"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "can't restart, project is running"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "illegal start operation"
+msgstr ""
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "illegal restart operation"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Jogj_vel_ size error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Jogj_acc_ size error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Jogj_dec_ size error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Jogc_vel_ size error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Jogc_acc_ size error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Jogc_dec_ size error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "jogj_vel {1} vel(0.1~1)"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "jogj_acc {1} acc(0.1~1)"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "jogj_dec {1} dec(0.1~1)"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "jogj_jerk {1} jerk(1~10000)"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "jogc_vel {1} vel(100~1000mm/s)"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "jogc_acc {1} acc(100~5000mm/s2)"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "jogc_dec {1} dev(100~5000mm/s2)"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "jogc_jerk '{1} jerk(1~10000)'"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "jogc_vel {1} vel(5~50deg/s)"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "jogc_acc {1} acc(5~250deg/s2)"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "jogc_dec {1} dec(5~250deg/s2)"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "jogc_jerk {1} jerk(1~10000)"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "model id error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogj_vel size error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogj_vel"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogj_acc size error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogj_acc"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogj_dec size error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogj_dec"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogj_jerk size error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogj_jerk"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogc_vel size error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogc_vel"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "ee id error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogc_acc size error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogc_acc"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogc_dec size error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogc_dec"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogc_jerk size error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Set multi jog ids error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "set_multi_jog_ids"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "set_jog_mode '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "motion dim error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "dimdir error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Close to singular, can not jogc"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid ""
+"Approaching the singularity, the speed begins to decrease and then stops."
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "ee type error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Close to singular, can not jogs"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid ""
+"Approaching the singularity, the speed begins to decrease and then stops"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Cheac slave state"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor is at ethercat INIT status"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor is at ethercat PREP_OP status"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor is at ethercat SAFE_OP status"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor is at disabled status"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Please enable motor"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check motor limit parameters and joint position"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor has exceeded minimum position"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor has exceeded maximum position"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid ""
+"Check motor speed parameters, command speed parameters, and whether the "
+"robot is near the singularity"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor position is not continuous"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check motor acceleration parameters and command acceleration parameters"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor position second order is not continuous"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid ""
+"Check whether the motor can follow the control value normally or the "
+"following error check value is set too small"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor position following error is too large"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid ""
+"Check whether the motor speed control value is too large or the check value "
+"is too small"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor velocity has exceeded minimum value"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor velocity has exceeded maximum value"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check whether the motor speed control value is reasonable"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor velocity is not continuous"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid ""
+"Check whether the motor can follow the control speed normally or the "
+"following speed check value is set too small"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor velocity following error is too large"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Choose tool error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Please choose tool 1~16"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Choose wobj error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Please choose wobj 0~32"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Please choose normal tool and wobj"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Tool and Wobj mode error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check that the dimensions of the instruction parameters are correct"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+#: ../../kaanh/src/package/force_module.cpp
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "Input data error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Can not change tool0"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Modify to another tool coordinate"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check the entered hdswobj number"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Hd_wobj number must bigger than 32"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Can not change wobj0"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Modify to another wobj coordinate"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Can not find wobj node in partPool GetWobj"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "System error. Contact R&D"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check the entered tool number"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "Input tool number is over range"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check the entered wobj number"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "Input wobj number is over range"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check instruction input parameters"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Input data error in CalibDynPar"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Current not calibrated"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "The current loop is calibrated before opening the drag"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid ""
+"Check whether the robot has hit an obstacle or the calibration parameters "
+"are set too small"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Current overloaded"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Not set rated torque"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Set motor torque"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Current guidance param error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check robot position"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Close to singular points"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+#: ../../kaanh/src/package/force_guidance.cpp
+msgid "Inverse kinematics error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Forward kinematics error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Can not jogc"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid ""
+"Check that the target position is in the work space and that the hand tie is "
+"consistent with the current position"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Target point is unreachable"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Ee ID over range"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid ""
+"Can not jog in joint coordinate when jog_coordinate is kBase,kWobj,kTool"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Can not jog in joint coordinate"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check input parameter"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "JogC param error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "JogS param error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Input param error:"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid ""
+"Check whether the C command starting point, transition point, and target "
+"point are collinear"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Three points in line in movec"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check that the begin_pos and end_pos heights are higher than hmax"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Input hmax is too small in mv_arch"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Not scara model in mv_archp"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Input hmax is out of range in mv_archp"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Modify the maximum absolute limit height to an appropriate value"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Input hmax is too small in mv_archp"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid ""
+"Check whether the input value exceeds the range that the type can represent"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Input parameter value is over range"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid ""
+"Check whether the entered id exceeds the number of user-defined slave "
+"stations"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Input parameter id is over range"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Invalid mode, controller only support mode 8,9,10"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Enter a time parameter greater than 0"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Input data error in sleep"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Perform operations after the system service is stop"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Server is running, can't set xml"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Reset xml failed in SetXml"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check mode faild"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check pdo config or Driver,check Pdo(0x6060和0x6061)"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "motor params is not correctly"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check the motor parameter configuration"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "joint_jerk(0~1000000)"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "cart_line_acc(0~100)"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "cart_line_jerk(0~1000000)"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "cart_angle_acc(0~100)"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "cart_angle_jerk(0~1000000)"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "v_tcp_max(0~10000mm/s)"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "w_tcp_max(0~3600deg/s)"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "max manual_line_speed(0~500)"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "max manual_angle_speed_per(0~100)"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "The 'eeids' parameter cannot be left blank"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "eeids num over range"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "eeid over range"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Error in assigning parameter dimensions"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "vecToRobottarget error:"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "'{1}' is not legal end element type"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "unsupported EEType '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "end element's data dimension is not matched"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "unsupported type '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "'{1}' is not legal joint target type"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "unkown motion type"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "'{1}' is not legal Speed type"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "'percent' must be 1~100"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "The speed cannot be 0"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "'{1}' is not legal Zone type"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "'{1}' is not legal Offset type"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "XYZT model error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "XYZ model error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "Unknow model"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "Ee type error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "Not support multi ees for only one model"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "Unknow ee type"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "The current configuration does not support ext_tool"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "Input ext_tool number is over range"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "The current configuration does not support hd_wobj"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "Input hd_wobj number is over range"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "The end combination number exceeds the set value"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "tg id error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "over index"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "The speed value must be between 1 and 100"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "inverse kinematics error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "inverse kinematics error : '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Ee id error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Tool id error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "ExTool id error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Wobj id error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "HdWobj id error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "param input error, only input axis, tool, wobj is allowed, base"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "GetJointPos error '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Not supported this config"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "GetCartPos error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "jointToCartPos error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "jointToCartPos error:"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "checkTargetPos error: '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "RobotTarget tool or wobj is not suitable"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "offRefTool error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Up to '{1}' threads are supported at most."
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Thread {1} is not loaded. It will be used after loading"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Duplicate project names"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Duplicate axis id"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Duplicate cart id"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "The thread has been occupied. Repeated calls are prohibited"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "The project named '{1}' cannot be found."
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "The thread_id exceeds the configured num"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "The program is running and cannot be unload"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "set_adj_limit"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "set_speed_limit"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Set param of coupling"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Start confdata check"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Stop confdata check"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Start sp"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Stop sp"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "The combination cannot be empty"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Modify ee_ids config"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Model '{1}' , Ee '{2}' robotTarget can not reach,check '{3}' and '{4}' "
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+#: ../../kaanh/src/package/force_module.cpp
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "name is not exist"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "force move param dimension is not the same with force sensor"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force binded EE error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "L_Rel targetpos can not reach check '{1}'"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "L_Rel param error,programm stop"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Tool or wobj of the middle and target points are inconsistent"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Simultaneous use of tools and external tools is not allowed"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "force move param size is not the same with force sensor"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Arch can not used in multimodel"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "The ascent and descent height is less than 0"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Acc set not correct"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Jerk set not correct"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Hmax too small"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Reinit"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "The parameters are unreasonable"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "This cmd does not apply to this type of EE"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid ""
+"hs too max,the ascent height is too great, exceeding the absolute limit "
+"height"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "The starting point is too close to the target point"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid ""
+"he too max,The descent altitude is too great, exceeding the absolute limit "
+"altitude"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "ManualMoveAbsJ"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "tool_id error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "wobj_id error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "Model error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "model_id error"
+msgstr ""
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Change model '{1}' base coordinate to '{2}'"
+msgstr ""
+
+#: ../../kaanh/src/package/ethercat_force_sensor.cpp
+msgid "current force sensor has setted invalid"
+msgstr ""
+
+#: ../../kaanh/src/package/ethercat_force_sensor.cpp
+msgid "current force sensor slave is virtual"
+msgstr ""
+
+#: ../../kaanh/src/package/ethercat_force_sensor.cpp
+msgid "current force sensor load has not calibrated"
+msgstr ""
+
+#: ../../kaanh/src/package/ethercat_force_sensor.cpp
+msgid "current force sensor status unnormal"
+msgstr ""
+
+#: ../../kaanh/src/package/force_guidance.cpp
+msgid "upper_limit cannot less than zero"
+msgstr ""
+
+#: ../../kaanh/src/package/force_guidance.cpp
+msgid "lower_limit cannot more than zero"
+msgstr ""
+
+#: ../../kaanh/src/package/force_guidance.cpp
+msgid "decelerate_distance cannot less than zero"
+msgstr ""
+
+#: ../../kaanh/src/package/force_guidance.cpp
+msgid "decelerate_distance is too large"
+msgstr ""
+
+#: ../../kaanh/src/package/force_guidance.cpp
+msgid "size out of range"
+msgstr ""
+
+#: ../../kaanh/src/package/force_guidance.cpp
+msgid "force sensor has more than one region"
+msgstr ""
+
+#: ../../kaanh/src/package/force_guidance.cpp
+msgid "all force sensor guidance switch are not opened "
+msgstr ""
+
+#: ../../kaanh/src/package/force_guidance.cpp
+msgid "other plan excuting"
+msgstr ""
+
+#: ../../kaanh/src/package/force_guidance.cpp
+msgid "Force sensor guidance start!"
+msgstr ""
+
+#: ../../kaanh/src/package/force_guidance.cpp
+msgid "Force sensor guidance finished!"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "save forcemove file failed"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "save assemble data file failed"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "save axis assemble file failed"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "save force guidance param file failed"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "save force guidance region param file failed"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "save force search param file failed"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force move params size error"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "forceSensor_data holding"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check forcesensor"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force binded model id out of range"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check and modify forceSensor_data binded ee_id"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force sensor only support pe/pq/pm type "
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force ee_id repeat"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force loadid out of range"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check and modify forceSensor_data binded load_id"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force sensor overload"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check force sensor load"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "current force sensor  choosen tool wobj error"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check force sensor protection choosen tool wobj"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "current force sensor choosen protection tool wobj error"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "current force sensor data output  choosen tool wobj error"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check force sensor data output  choosen tool wobj "
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid " invalid param "
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check param"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check forceSensor config/calibrate forceSensor and force control param;"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "forceSensor config error"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check config;"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "config open failed"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "call ForceMonitor before getMonitorForce;"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fc monitor not open"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check param;"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "save parameter failed"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check Robot Pos;"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "singular"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check param timeout;"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "overtime"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check param f_up_limit;"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "overload"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force control operator stop"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force assemble z_up or z_down param error"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "assemble param error"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "more than one force search"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force search param error"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force guidance param error"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "name"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "time"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "xoffset"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "yoffset"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "zoffset"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "rxoffset"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "ryoffset"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "rzoffset"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force_sensor_setup"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fmx"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fmy"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fmz"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fma"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fmb"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fmc"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "m"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fbx"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fby"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fbz"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fba"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fbb"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fbc"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "b"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fkx"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fky"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fkz"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fka"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fkb"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fkc"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "k"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fdzx"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fdzy"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fdzz"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fdza"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fdzb"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fdzc"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "f_dead_zone"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "ax"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "ay"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "az"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "aa"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "ab"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "ac"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "a_limit"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "vx"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "vy"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "vz"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "va"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "vb"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "vc"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "v_limit"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force id out of range"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "getMonitorForce"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "Force monitor function not open"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "out of range"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "setForceDataOutputTypeCoor param 'fs_id':"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "param 'type':raw tool wobj"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "setForceDataOutputTypeCoor  'type param'::"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "setForceDataOutputTypeCoor param 'coor':"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "coor_num should be zero when output type is raw"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "getForce param 'fs_id':"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "Force sensor does not open"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "getForceDataOutputType param 'fs_id':"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "getForceDataOutputCoor param 'fs_id':"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fsSwitchStatus param 'fs_id':"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fsProtectionSwitchStatus param 'fs_id':"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "cannot modify when robot enabled"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "input fs_id overrange"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "input load_id overrange"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set_force_sensor {1} with load_id {2}"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "input id overrange"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set_force_sensor {1} with ee_id {2}"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set_force_holding_detect_time"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "pose size must be multiple of 3"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fvalue size must be 18"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "must calibrate at tool0 and wobj0"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "calibrate failed, please teach again"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "calculate robot setup error"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "without force sensor"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set_fs {1} calibrate"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set_fs {1} raw limit"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "open force sensor protection"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "close force sensor protection"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "activate force sensor"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "deactivate force sensor"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set_fs {1} switch"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set_fs {1} guidance param"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "input fs_binded_load_id overrange"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set_fsg {1} is_open"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "stop_fsg"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set_fsg {1} region_is_open"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "input order overrange: select from 0 1 2"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "input fc overrange: smaller than 0"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "input ts overrange: smaller than 0"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set filter {1} param"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "file  not exist"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "default param cannot modify"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "name can only consist of letters and numbers"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "name is exist"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "new_config param dimension is not the same with forcesensor"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set force move param"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "name is  exist"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set force search param"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set force assemble param"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set force axisAssemble param"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set force_guidance_admit  param"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "current binded_ee_id out of range"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "{1}: input  overrange"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set_force_sensor_load_id"
+msgstr ""
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set_fs_limit under coordinate system {1}"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "index out of range"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "direction out of range"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "FCMonitor Plan"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "SaveProXml Plan"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "fcmonitor is close"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "ResetFCMoitor Plan"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "direciont val out of range 1-6"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "fc monitor data is not exist"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "fc monitor direction is not exist"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "fc monitor index is not exist"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "fc monitor file is not exist"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "SetFCMoitor Plan"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "force params size is not the same with forcesensor"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid " is_open params of  force assemble is false"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "other plan  excuting"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "Assemble"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "all force sensor guidance switch art not opened "
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "No force detected"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "Touch stopped"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "GearAssemble"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "Stop force control!"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "input vel percent out of range"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "open file failed"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "record file data size error"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "record data is null"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "Force sensor guidance trace start!"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "Force sensor guidance trace finished!"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "SetForceLoadId Plan"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "force sensor is using"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "input coordinate_num overrange"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "ForceMonitor Plan"
+msgstr ""
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "SetZero Plan"
+msgstr ""
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "Drag Force too small"
+msgstr ""
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "contact force percentage threshold is larger than 1"
+msgstr ""
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "contact force threshold is too small"
+msgstr ""
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "cc_deltaR is too small"
+msgstr ""
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "cc_rMax is too small"
+msgstr ""
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "search_vel is too small"
+msgstr ""
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "search_acc is too small"
+msgstr ""
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "search_jerk is too small"
+msgstr ""
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "dec_max_acc is too small"
+msgstr ""
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "dec_max_jerk is too small"
+msgstr ""
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "resume_max_vel is too small"
+msgstr ""
+
+#: ../../kaanh/src/package/force_search.cpp
+#: ../../kaanh/src/package/zig_zag_search.cpp
+msgid "Stop button pressed, searching stop"
+msgstr ""
+
+#: ../../kaanh/src/package/force_search.cpp
+#: ../../kaanh/src/package/zig_zag_search.cpp
+msgid "hole not find"
+msgstr ""
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "stop button pressed"
+msgstr ""
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "unhandled searching state"
+msgstr ""
+
+#: ../../kaanh/src/package/peg_in_hole.cpp
+msgid "Force sensor id invalid"
+msgstr ""
+
+#: ../../kaanh/src/package/peg_in_hole.cpp
+msgid "WRONG TOOL ID"
+msgstr ""
+
+#: ../../kaanh/src/package/peg_in_hole.cpp
+msgid "max_depth and max_time can not smaller than 0"
+msgstr ""
+
+#: ../../kaanh/src/package/peg_in_hole.cpp
+msgid "v max can not smaller than 0"
+msgstr ""
+
+#: ../../kaanh/src/package/peg_in_hole.cpp
+msgid "b below 100 is not recommended"
+msgstr ""
+
+#: ../../kaanh/src/package/peg_in_hole.cpp
+msgid "b can not exceeds 50000"
+msgstr ""
+
+#: ../../kaanh/src/package/peg_in_hole.cpp
+msgid "m exceeds 1000 is not recommended"
+msgstr ""
+
+#: ../../kaanh/src/package/peg_in_hole.cpp
+msgid "m can not smaller than 0"
+msgstr ""
+
+#: ../../kaanh/src/package/peg_in_hole.cpp
+msgid "max_f or max_tau can not smaller than 0"
+msgstr ""
+
+#: ../../kaanh/src/package/peg_in_hole.cpp
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "Stop button pressed, operation terminated"
+msgstr ""
+
+#: ../../kaanh/src/package/peg_in_hole.cpp
+msgid "PegInHole"
+msgstr ""
+
+#: ../../kaanh/src/protocol/modbus_tcp_client.cpp
+msgid "modbus tcp connect error"
+msgstr ""
+
+#: ../../kaanh/src/protocol/modbus_tcp_client.cpp
+msgid "client is not connected"
+msgstr ""
+
+#: ../../kaanh/src/protocol/modbus_tcp_client.cpp
+msgid "failed to set slave id"
+msgstr ""
+
+#: ../../kaanh/src/protocol/modbus_tcp_client.cpp
+msgid "read failed"
+msgstr ""
+
+#: ../../kaanh/src/protocol/modbus_tcp_client.cpp
+msgid "write failed"
+msgstr ""
+
+#: ../../kaanh/src/protocol/modbus_tcp_slave.cpp
+msgid "modbus_tcp_listen failed"
+msgstr ""
+
+#: ../../kaanh/src/protocol/modbus_tcp_slave.cpp
+msgid "socket setsockopt TCP_USER_TIMEOUT FAILED"
+msgstr ""
+
+#: ../../kaanh/src/protocol/modbus_tcp_slave.cpp
+msgid "socket setsockopt SO_KEEPALIVE FAILED"
+msgstr ""
+
+#: ../../kaanh/src/protocol/modbus_tcp_slave.cpp
+msgid "socket setsockopt TCP_KEEPIDLE FAILED"
+msgstr ""
+
+#: ../../kaanh/src/protocol/modbus_tcp_slave.cpp
+msgid "socket setsockopt TCP_KEEPINTVL FAILED"
+msgstr ""
+
+#: ../../kaanh/src/protocol/modbus_tcp_slave.cpp
+msgid "socket setsockopt TCP_KEEPCNT FAILED"
+msgstr ""
+
+#: ../../kaanh/src/protocol/modbus_tcp_slave.cpp
+msgid "setsockopt failed: SO_REUSEADDR"
+msgstr ""
+
+#: ../../kaanh/src/protocol/modbus_tcp_slave.cpp
+msgid "epoll_ctl FAILED"
+msgstr ""
+
+#: ../../kaanh/src/protocol/modbus_tcp_slave.cpp
+msgid "epoll_create FAILED"
+msgstr ""
+
+#: ../../kaanh/src/protocol/modbus_tcp_slave.cpp
+msgid "epoll_wait FAILED"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "max_pos"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "min_pos"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "max_vel"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "min_vel"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "max_acc"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "min_acc"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "max_pos_following_error"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "max_vel_following_error"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "unit_factor"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "feed_constant"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "gear_ratio"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "resolution"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "direction"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "motion_type"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "posFactor differs calulator by resolution and gear_ratio"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "encoder_pulse"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "actual_vel"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "atcual_current"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "actual_torque"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "deg/s"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "r/min"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "permillage"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "pu"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "percentage"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "params vec size out of range"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "stop record"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "sart record"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "motors number differs between params and system"
+msgstr ""
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "write_motor"
+msgstr ""
+
+#: ../../kaanh/src/robot/motor_config.cpp
+msgid "Position"
+msgstr ""
+
+#: ../../kaanh/src/robot/motor_config.cpp
+msgid "Velocity"
+msgstr ""
+
+#: ../../kaanh/src/robot/motor_config.cpp
+msgid "Torque"
+msgstr ""
+
+#: ../../kaanh/src/robot/motor_config.cpp
+msgid "'{1}'"
+msgstr ""
+
+#: ../../kaanh/src/robot/robot.cpp
+msgid "priority 0~10 required"
+msgstr ""
+
+#: ../../kaanh/src/robot/robot.cpp
+msgid "get node '{1}' has already existed"
+msgstr ""
+
+#: ../../kaanhbot/include/kaanhbot/area/unit.hpp
+msgid "length must be positive"
+msgstr ""
+
+#: ../../kaanhbot/include/kaanhbot/area/unit.hpp
+msgid "radius must be positive"
+msgstr ""
+
+#: ../../kaanhbot/include/kaanhbot/area/unit.hpp
+msgid "point can't coincide"
+msgstr ""
+
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "pos_factor differs between user and system"
+msgstr ""
+
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "max_pos differs between user and system"
+msgstr ""
+
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "min_pos differs between user and system"
+msgstr ""
+
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "max_vel differs between user and system"
+msgstr ""
+
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "min_vel differs between user and system"
+msgstr ""
+
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "max_acc differs between user and system"
+msgstr ""
+
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "min_acc differs between user and system"
+msgstr ""
+
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "max_pos_following_error differs between user and system"
+msgstr ""
+
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "max_vel_following_error differs between user and system"
+msgstr ""
+
+#: ../../kaanhbot/include/kaanhbot/conveyor/camera.hpp
+msgid "Trig time is can not small 0"
+msgstr ""
+
+#: ../../kaanhbot/include/kaanhbot/conveyor/camera.hpp
+msgid "Trig type is none"
+msgstr ""
+
+#: ../../kaanhbot/include/kaanhbot/conveyor/camera.hpp
+msgid "Connect type is none"
+msgstr ""
+
+#: ../../kaanhbot/include/kaanhbot/conveyor/camera.hpp
+msgid "Trig distance is can not small 0"
+msgstr ""
+
+#: ../../kaanhbot/include/kaanhbot/conveyor/conveyor.hpp
+msgid "Conveyor is not enable"
+msgstr ""
+
+#: ../../kaanhbot/include/kaanhbot/conveyor/conveyor.hpp
+msgid "Conveyor type is none"
+msgstr ""
+
+#: ../../kaanhbot/include/kaanhbot/conveyor/conveyor.hpp
+msgid "Can not control motor of robot"
+msgstr ""
+
+#: ../../kaanhbot/include/kaanhbot/functional/function_gather.hpp
+msgid "please open file before write"
+msgstr ""
+
+#: ../../kaanhbot/include/kaanhbot/functional/function_gather.hpp
+msgid "file size out of 1MB"
+msgstr ""
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "Area alarm"
+msgstr ""
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "Check the robot locale Settings and the current robot position"
+msgstr ""
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+#: ../../kaanhbot/src/functional/function_gather.cpp
+#: ../../kaanhbot/src/io/io_manager.cpp ../../kaanhbot/src/io/io_plan.cpp
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+msgid "index out of bounds"
+msgstr ""
+
+#: ../../kaanhbot/src/area/area_manager.cpp ../../kaanhbot/src/area/unit.cpp
+msgid "Unknown area shape"
+msgstr ""
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "activate all area"
+msgstr ""
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "unactivate all area"
+msgstr ""
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "open all area control"
+msgstr ""
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "close all area control"
+msgstr ""
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "activate area {1}"
+msgstr ""
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "unactivate area {1}"
+msgstr ""
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "open control on area {1}"
+msgstr ""
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "close control on area {1}"
+msgstr ""
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "illegal operation, area is active"
+msgstr ""
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "change area {1} type to {2}"
+msgstr ""
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "touch up area {1}"
+msgstr ""
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "manual set area {1}"
+msgstr ""
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "manual set TCP in area {1}"
+msgstr ""
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+#: ../../kaanhbot/src/conveyor/camera.cpp
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+#: ../../kaanhbot/src/system/about.cpp
+#: ../../kaanhbot/src/user/user_management.cpp
+#: ../../kaanhbot/src/user/user_slave.cpp
+msgid "unrecognized command name '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "No area can activable"
+msgstr ""
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "No area is active"
+msgstr ""
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "No controllable areas detected"
+msgstr ""
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "No freeable areas detected"
+msgstr ""
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "illegal operation, please select a area type"
+msgstr ""
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "illegal operation, area is not active"
+msgstr ""
+
+#: ../../kaanhbot/src/area/unit.cpp
+msgid "cross-arm area not yet supported"
+msgstr ""
+
+#: ../../kaanhbot/src/authority/authority.cpp
+msgid " and "
+msgstr ""
+
+#: ../../kaanhbot/src/authority/authority.cpp
+msgid "verification failed"
+msgstr ""
+
+#: ../../kaanhbot/src/authority/authority.cpp
+msgid "unknow character '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/authority/authority.cpp
+msgid "invalid rule"
+msgstr ""
+
+#: ../../kaanhbot/src/authority/authority.cpp
+msgid "unkown symble '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/authority/authority.cpp
+msgid "illegal rule"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "Point error，can not calib"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "cann't find tool node in kaanh.xml"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "calibration tool coordinate use two point"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "Input data error, the calculation process was aborted!"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "The teaching points are in line"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "cann't find wobj node in kaanh.xml"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "calibration wobj coordinate use tree point"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "Input data error,the calculation process was aborted!"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "calibration tool coordinate use four point"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "The calculation process was aborted!"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "manual set tool coordinate"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "set calib tool coordinate"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "model error"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "manual set wobj coordinate"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "set calib wobj coordinate"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "Wobj number must less than 33"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "Ex_tool number must bigger than 32"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+msgid "ScaraModel coupling parameters is wrong"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+msgid "This model is not currently supported"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+msgid "DH and zero backup succeeded"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+msgid "Perform backup operations first!"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+msgid "The ee id error!"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+msgid "The number of points does not meet the requirements"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+msgid "dim error"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+msgid "The size of the bit array does not meet requirements"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+msgid "The backup data of model DH does not exist"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+msgid "The calibration result file does not exist!"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+msgid "Without scaraModel coupling_mat parameter"
+msgstr ""
+
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+msgid "CMD：ZeroCalib --ret Modified dh"
+msgstr ""
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "axis coupling error"
+msgstr ""
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "Without WaferMachineModel DH parameters"
+msgstr ""
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "Without ExAxisModel parameters"
+msgstr ""
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "Without PumaModel DH parameters"
+msgstr ""
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "Without UrModel parameters"
+msgstr ""
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "Without ScaraModel parameters"
+msgstr ""
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "Without DeltaModel parameters"
+msgstr ""
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "No model node was found in xml"
+msgstr ""
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "Wrong format of models size"
+msgstr ""
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "AbenicsModel dh parameter size error"
+msgstr ""
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "WaferMachineModel dh parameter size error"
+msgstr ""
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "ExAxisModel dh parameter size error"
+msgstr ""
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "StandardSevenAxis dh parameter size error"
+msgstr ""
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "SevenAxis2Model dh parameter size error"
+msgstr ""
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "PumaModel dh parameter size error"
+msgstr ""
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "UrModel dh parameter size error"
+msgstr ""
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "ScaraModel dh parameter size error"
+msgstr ""
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "DeltaModel dh parameter size error"
+msgstr ""
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "Coupling param error"
+msgstr ""
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "write_dh"
+msgstr ""
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "camera id error"
+msgstr ""
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "connect error，please check net"
+msgstr ""
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Conveyor id error"
+msgstr ""
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Queue id error"
+msgstr ""
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "queue id error"
+msgstr ""
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Conveyor id over range"
+msgstr ""
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Start Conveyor '{1}'!"
+msgstr ""
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Stop Conveyor '{1}'!"
+msgstr ""
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Conveyor is running"
+msgstr ""
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Set param of conveyor '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Port need big than 1024"
+msgstr ""
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Ip error"
+msgstr ""
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Input id over range in Trig"
+msgstr ""
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Conveyor pos param error"
+msgstr ""
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Conveyor pluse calib"
+msgstr ""
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Photo success"
+msgstr ""
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Photo faild"
+msgstr ""
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Calib success"
+msgstr ""
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Calib faild"
+msgstr ""
+
+#: ../../kaanhbot/src/conveyor/conveyor_motion.cpp
+msgid "Conveyor is stop!"
+msgstr ""
+
+#: ../../kaanhbot/src/conveyor/conveyor_motion.cpp
+msgid "con_id over range"
+msgstr ""
+
+#: ../../kaanhbot/src/conveyor/conveyor_motion.cpp
+msgid "queue_id over range"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "project has binded external_auto_module"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "project has binded external_auto_module auto start"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "new_project has binded external_auto_module"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "external start load program {1}"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "external load program error"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "ref error info to modify program"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "external start program error"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "ref error info to check"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "external pause program error"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "external unload program error"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "external reset program error"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "project has loaded"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "id bigger than 7 or less than 0"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "id bigger than bind_program_num"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "program is running"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "pause singal is on"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "program unloaded or program has error ,can not start"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "robot disable"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "program has not run"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "program running"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "program running or program unloaded"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "The program loads too frequently"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "The programid is out of range"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "invalid param '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "program_bind: program_id_num '{1}' bind {2}"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "program_bind: program_id_num '{1}' unbind"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "program_bind: program_id_num  unbind all"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "set external_auto sema signal from IO successfully"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "set external_auto sema signal from Modbus successfully."
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "set external_auto_pgmvel sema signal from IO successfully"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "sheild servo_confirm_sema successfully"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "unsheild servo_confirm_sema successfully"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "set load program is {1} when start sys at external mode"
+msgstr ""
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "forbid start load program"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "No drive configuration file found"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "driver_break_is_released"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "check driver break status"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "The system configuration has been modified，please reboot system"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+#: ../../kaanhbot/src/system/system.cpp
+msgid "reboot system"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "driver has error"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "check driver  status"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "driver config error"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "check xml driver config"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "EthercatDriver init error"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "The synchronization period or interval is incorrectly set"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid ""
+"Synchronization cycle value should not be less than 0.1ms; The interval "
+"cannot be less than 0.1 times of the synchronization period and cannot be "
+"greater than 0.99 times"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "driver_has_error"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "driver_err_quiry"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "driver_err_clean"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "motion_id '{1}' out of range"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "motion_id '{1}' break release successfully"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "motion_id '{1}' break release failed"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "motion_id '{1}' break recover successfully"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "motion_id '{1}' break recover failed"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "motor {1} :This feature is not currently supported for this drive model"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "motion_id '{1}' is enabled ,cannot clean encoder"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "motion_id '{1}' encoder clean successfully"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "get sdo val not execute"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "motion_id '{1}' sdo index out of range"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "motion_id '{1}' is enabled ,cannot set sdo val"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "set sdo val not execute"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "motion_id '{1}' set sdo val successfully"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "The slave station number exceeds the limit"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "Please restart the program"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "file or directory '{1}' doesn't exist"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal operation"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+#: ../../kaanhbot/src/system/system.cpp
+msgid "'{1}' is not a regular file"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "'{1}' is not a directory"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "'{1}' doesn't exist"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "'{1}' has already exists"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "'{1}' open failed"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "'{1}' write failed"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "'{1}' delete failed"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "'{1}' rename failed"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "parent path '{1}' doesn't exist"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "directory '{1}' has already existed"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "directory '{1}' create failed"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "directory '{1}' delete failed"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "directory '{1}' rename failed"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "source must be directory or regular file"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "'{1}' copy and paste failed"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "'{1}' cut failed"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "content format error"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "create file '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "remove file '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "modify file '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "rename file '{1}' to '{2}'"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "create directory '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "remove directory '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "rename directory '{1}' to '{2}'"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "copy '{1}' to directory '{2}'"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "cut '{1}' to directory '{2}'"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "open xml failed"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "Unexpected IO type"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "io_name size is zero "
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "io_name:{1} is wrong "
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "save xml failed"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "num is less than 1"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "The number of deleted items is greater than the existing ones"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "check params"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "param is wrong"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "readPdo first param out of range"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "slave id start from 1"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "readPdo second param out of range"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "cant find this pdo"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "system command execute failed '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "ip 192.168.0 has used by system"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "Teacher's network is not allowed to modify!"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "Failed to change the ip address of the network port"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "modify robot ip {1} succussfully,network will restart"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "controller reboot"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "unrecognized mainborad id: "
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "networking restart"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "set start_default_pgm_speed {1} succussfully"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "scan xml"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "add  io module in xml successfully:{1}"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "delete  io failed '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "delete io module in xml successfully"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "get sample period ms"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "network file open failed"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "The network segment '{1}' is the same"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "'network file open failed'"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "invalid method 'DHCP'"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "invalid mask '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "unknown network '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "IP conflict '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "gateway conflict '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "network file write failed"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "invalid param"
+msgstr ""
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "interface '{1}' is a unknown interface"
+msgstr ""
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "illegal group id '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "illegal channel id '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+msgid "current channel is not editable"
+msgstr ""
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+msgid "current channel can't be enforced"
+msgstr ""
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+msgid "illegal operation, channel is binded"
+msgstr ""
+
+#: ../../kaanhbot/src/io/io_manager.cpp ../../kaanhbot/src/io/io_plan.cpp
+msgid "support max 32 channels"
+msgstr ""
+
+#: ../../kaanhbot/src/io/io_manager.cpp ../../kaanhbot/src/io/io_plan.cpp
+msgid "illegal parameters"
+msgstr ""
+
+#: ../../kaanhbot/src/io/io_manager.cpp ../../kaanhbot/src/io/io_plan.cpp
+msgid "illegal operation, channel {1} is binded"
+msgstr ""
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+msgid "output value must be greater than 0"
+msgstr ""
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+msgid "unforce all digital io"
+msgstr ""
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+msgid "description format error"
+msgstr ""
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+msgid "modify {1} {2} description"
+msgstr ""
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+msgid " close"
+msgstr ""
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+msgid " open"
+msgstr ""
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+msgid "enforce {1} {2} {3}"
+msgstr ""
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+msgid "unforce {1} {2}"
+msgstr ""
+
+#: ../../kaanhbot/src/io/io_plan.cpp
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+msgid "The time parameter cannot be set to 0"
+msgstr ""
+
+#: ../../kaanhbot/src/io/io_plan.cpp
+msgid "illegal operation, channel has been binded"
+msgstr ""
+
+#: ../../kaanhbot/src/io/io_plan.cpp
+msgid "The value cannot be less than -1"
+msgstr ""
+
+#: ../../kaanhbot/src/io/io_plan.cpp
+msgid "group index out of bounds"
+msgstr ""
+
+#: ../../kaanhbot/src/io/io_plan.cpp
+msgid "channel index out of bounds"
+msgstr ""
+
+#: ../../kaanhbot/src/io/io_plan.cpp
+msgid "manual close"
+msgstr ""
+
+#: ../../kaanhbot/src/io/io_plan.cpp
+msgid "manual open"
+msgstr ""
+
+#: ../../kaanhbot/src/log/log.cpp
+msgid "system log db may be malformed, backup and create new db instead"
+msgstr ""
+
+#: ../../kaanhbot/src/log/log.cpp
+msgid "'true' of 'false' required on '{1}' parameter"
+msgstr ""
+
+#: ../../kaanhbot/src/log/log.cpp
+msgid "illegal datetime format '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/log/log.cpp ../../kaanhcode/src/pgm_calculator.cpp
+msgid "unrecognized symbol '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/log/log.cpp
+msgid "illegal parameter format '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/log/log.cpp
+msgid "integer required on 'start' and 'offset' parameter"
+msgstr ""
+
+#: ../../kaanhbot/src/log/log.cpp
+msgid "unsigned integer required on 'id'parameter"
+msgstr ""
+
+#: ../../kaanhbot/src/motion/move_find.cpp
+msgid "input id over range in mvl_find"
+msgstr ""
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "force sensor binded ee id not found"
+msgstr ""
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "TIME OUT CANNOT LESS THAN 0"
+msgstr ""
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "input id over range in screw_i"
+msgstr ""
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "ng signal, operation terminated"
+msgstr ""
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "retract distance must larger than 0"
+msgstr ""
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "input id over range in screw_o"
+msgstr ""
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "anf ignore time must larger than 0"
+msgstr ""
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "fft size must be power of 2"
+msgstr ""
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "anf f upper limit must larger than 0"
+msgstr ""
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "anf f lower limit must larger than 0"
+msgstr ""
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "anf f upper limit must larger than f lower limit"
+msgstr ""
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "anf window size must larger than 0"
+msgstr ""
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "anf step size must larger than 0"
+msgstr ""
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "anf step size must smaller than window size"
+msgstr ""
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "anf center freq must larger than 0"
+msgstr ""
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "anf bandwidth must larger than 0"
+msgstr ""
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "anf bandwidth must smaller than 1"
+msgstr ""
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "input id over range in screw_if"
+msgstr ""
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "retract distance cannot less than 0"
+msgstr ""
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "input id over range in screw_v"
+msgstr ""
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "delay distance cannot less than 0"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "x_num/y_num/z_num/disc_num is lower or queal zero!"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "A point does not need to be palletized!"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "Point latitude anomaly!"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "The latitude of the end point of palletizing is abnormal!"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "The tool job number at the Px point is different from P0!"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "Failed to solve the center and radius"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "This palletizing type does not support initialization circles"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "type error"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "Palletizing data not found!"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "getPalletPos error: {1}"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "Get successfully"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "'{1}' pallet does not exist"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "current pallet nums is more than 10"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "{1} pallet already exists"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "New successfully"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "Save successfully"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "{1} pallet does not exist"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "At least one palletizing file is required"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "Delete successfully"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pkg_manager.cpp
+msgid "There exists a template named {1}"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pkg_manager.cpp
+msgid "There is no subfunction with the same name as the expected template"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pkg_manager.cpp
+msgid "System error, cannot open file"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pkg_manager.cpp
+msgid "Add program template{1}"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pkg_manager.cpp
+msgid "delete program template{1}"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pkg_manager.cpp
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "there is no project or program loaded"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pkg_manager.cpp
+msgid "There exists a src named {1}"
+msgstr ""
+
+#: ../../kaanhbot/src/package/pkg_manager.cpp
+msgid "insert pgm template'{1}' to program '{2}'"
+msgstr ""
+
+#: ../../kaanhbot/src/package/traj_fc.cpp
+msgid "can't find trajextract0.txt"
+msgstr ""
+
+#: ../../kaanhbot/src/package/traj_fc.cpp
+msgid "not set fcrange"
+msgstr ""
+
+#: ../../kaanhbot/src/package/traj_fc.cpp
+msgid "not set program name"
+msgstr ""
+
+#: ../../kaanhbot/src/package/traj_fc.cpp
+msgid "not set space of time "
+msgstr ""
+
+#: ../../kaanhbot/src/package/traj_fc.cpp
+msgid "not set distance"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/modbus_rtu_poll.cpp
+msgid "The modbus slave station {1} address is empty!"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/modbus_rtu_poll.cpp
+msgid "The connection to modbus slave station {1} failed!"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/modbus_rtu_poll.cpp
+msgid "disconnected, reconnecting..."
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/modbus_rtu_poll.cpp
+msgid "The register address does not exist"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/modbus_rtu_poll.cpp
+msgid "The slave id does not exist "
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+msgid "modbus tcp server is not started"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+msgid "can't change, current node is system node"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+msgid "failed to start modbus tcp server -- {1}"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+msgid "A maximum of 10 can be written simultaneously"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+msgid "modbus tcp write only nodes have been reset"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+msgid "modbus tcp read only nodes have been reset"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+msgid "modbus tcp write read nodes have been reset"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+msgid "modify {1} description"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+msgid "illegal operation, node is not editable"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+msgid "id overrun"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "'start' can't be negative"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "'start' can't be bigger than str size"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "'pos' can't be negative"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "'pos' can't be bigger than str size"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "one dec, hex and bin supported"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "string to number failed"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "negative number is not supported in base 16 or base 2"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "'precision' must be positive"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "'length' can't be negative"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "find failed"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "match failed"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "can't change when connected"
+msgstr ""
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "connection is not established or has losed"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/robot.cpp
+msgid "illegal reciving command in Robot module"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "user is none"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "Teacher Emergency"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "check penda Emergency"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "External Emergency"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "check external Emergency"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "Raster is triggered"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "check raster io"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "Gate is triggered"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "check gate io"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "lose ethercat slave connection"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "check ethercat net cable"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "driver STO is triggered"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "check driver Sto"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "modbus_connect_is_lost"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "check modbus connect"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "two objects both in interference area"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "waiting one boject go out"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "enable command overtime"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "check driver status"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "slave config is not match current device"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "check xml config and slave device"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "Some virtual slave exist, but not all"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "auto_en"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "auto_ds"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "manual_en"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "manual_ds"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "shield --gate"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "shield --raster"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "shield --modbus_disconnect_alarm"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "unshield --gate"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "unshield --raster"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "unshield --modbus_disconnect_alarm"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "tool num out of range"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "wobj num out of range"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "set pose sema param"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "set force sensor sema param"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "The slave station is disconnected:"
+msgstr ""
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "The slave station status changed:"
+msgstr ""
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "The groupid of modbus is incorrect."
+msgstr ""
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "The NodeType of modbus is incorrect."
+msgstr ""
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "there is no semaphore named '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "current semaphore doesn't support change binding"
+msgstr ""
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "bind failed, choosen channel has been binded"
+msgstr ""
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "signal type not supported"
+msgstr ""
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "bind input semaphore '{1}' to channel {2}"
+msgstr ""
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "bind output semaphore '{1}' to channel {2}"
+msgstr ""
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "Only the Bool signal binding IO and ModbusTcp are supported"
+msgstr ""
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "Only Int signal binding ModbusTcp is supported"
+msgstr ""
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "unbind input semaphore '{1}' from channel {2}"
+msgstr ""
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "unbind output semaphore '{1}' from channel {2}"
+msgstr ""
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "The I/O signal of type Int is not supported"
+msgstr ""
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "The I/O signal of type Float is not supported"
+msgstr ""
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "Unsupported signal type"
+msgstr ""
+
+#: ../../kaanhbot/src/system/about.cpp
+msgid "{1}  version in xml not match running. xml:{2}库 :{3}"
+msgstr ""
+
+#: ../../kaanhbot/src/system/about.cpp
+msgid "{1}  description in xml not match running. xml:{2}runing :{3}"
+msgstr ""
+
+#: ../../kaanhbot/src/system/about.cpp
+msgid "About module _system_version_vec config error in xml"
+msgstr ""
+
+#: ../../kaanhbot/src/system/about.cpp
+msgid "name dumplicated"
+msgstr ""
+
+#: ../../kaanhbot/src/system/about.cpp
+msgid "illegal parameter"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "Project"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "ErrorCode"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "change system time"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "reset language to '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "'reboot' is not supported"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "The directory of U-disk doesn't exist!"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "cannot find u-disk!"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "failed to query!"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "clear successfully!"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "failed to clear!"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "failed to find directory:'{1}'!"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "cannot find {1}!"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "The pathname is invalid!"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "The {1} is not a folder!"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "Successful replication!"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "{1} already exists!"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "{1} cannot be changed!"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "Rename/Move successfully!"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "{1} cannot be deleted!"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "delete successfully!"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "Successfully transmitted!"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "File'{1}' doesn't existed!"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "File checked!"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "File corrupted!"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "Failed to open file '{1}'!"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "failed to create directory:'{1}'!"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "successfully export the system log"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "failed to export the system log"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "successful delete the system log"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "failed to delete the system log"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "system time reset"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "file '{1}' doesn't exist"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "'{1}' is exist and cannot be removed"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "directory '{1}' doesn't exist"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "failed to create directory '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "successfully import projects"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "failed to import projects"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "import projects: "
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "failed to export projects"
+msgstr ""
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "successfully export projects"
+msgstr ""
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "invalid user name '{1}'"
+msgstr ""
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "Operator"
+msgstr ""
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "Engineer"
+msgstr ""
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "Administrator"
+msgstr ""
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "Manufacturer"
+msgstr ""
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "Developer"
+msgstr ""
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "None"
+msgstr ""
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "a user has logged in currently, please logout first"
+msgstr ""
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "please select a legal user"
+msgstr ""
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "wrong password"
+msgstr ""
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid " {1} login"
+msgstr ""
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "{1} logout"
+msgstr ""
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "{1} can't reset password"
+msgstr ""
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "illegal reset password"
+msgstr ""
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "{1} reset {2} password"
+msgstr ""
+
+#: ../../kaanhbot/src/utility/kaanh.cpp
+msgid "Motor{1},Slave{2}"
+msgstr ""
+
+#: ../../kaanhbot/src/utility/kaanh.cpp
+msgid "set home position"
+msgstr ""
+
+#: ../../kaanhbot/src/utility/kaanh.cpp
+msgid "savehome failed, please make sure robot is disabled!"
+msgstr ""
+
+#: ../../kaanhbot/src/utility/kaanh.cpp
+msgid "cs is running, please stop the cs using cs_stop!"
+msgstr ""
+
+#: ../../kaanhbot/src/utility/kaanh.cpp
+msgid "Savexml failed, please check input parameter!"
+msgstr ""
+
+#: ../../kaanhbot/src/utility/kaanh.cpp
+msgid "save xml"
+msgstr ""
+
+#: ../../kaanhbot/src/utility/kaanh.cpp
+msgid "set xml"
+msgstr ""
+
+#: ../../kaanhbot/src/utility/kaanh.cpp
+msgid "Tool dim not match to model"
+msgstr ""
+
+#: ../../kaanhbot/src/utility/kaanh.cpp
+msgid "Wobj dim not match to model"
+msgstr ""
+
+#: ../../kaanhbot/src/utility/kaanh.cpp
+msgid "value dim error"
+msgstr ""
+
+#: ../../kaanhbot/src/utility/kaanh.cpp
+msgid "value type error"
+msgstr ""
+
+#: ../../kaanhbot/src/utility/kaanh.cpp
+msgid "set dh"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "noe-zero dimension required"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "array required"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "illegal string value access"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "array index out of bounds"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "class type required"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "can't cast from '{1}' to '{2}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "illegal value initialization for array"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "array items is not all the same type"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "member count incompatible"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "type '{1}' is incompatible with member type '{2}' of class '{3}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "class required"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "non-null rvalue required"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "can't convert type '{1}' to '{2}' in assignment"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "bad call of funciton '{1}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "class '{1}' lvalue required"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "bad call of member function '{1}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "unsupported unary operator '{1}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "bad call of operator '{1}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "unsupported binary operator '{1}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "variable pointer is null"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "variable '{1}' duplicated in namespace '{2}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "variable '{1}' doesn't exist in namespace '{2}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "variable named '{1}' already exists in namespace '{2}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "non-null namespace pointer required"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "namespace named '{1}' duplicated"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "namespace named '{1}' doesn't exist"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "stack is empty"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "too many initializers for '{1}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "array index must be positive"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "bad call of function '{1}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "type '{1}' has no member or function named '{2}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "class '{1}' has no member or function named '{2}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "type '{1}' is not array"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "array index must be integer"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "can't convert '{1}' to '{2}' in assignment"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "no match for operator '{1}' (operand types are '{2}' and '{3}')"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "no match for operator '{1}' (operand types is '{2}')"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "no match for operator '{1}' (operand types is '{2}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "dividend can not be negative for operator '%'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "divisor must be positive for operator '%'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "left shfit count can not be negative"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "right shfit count can not be negative"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "no match for operator '~' (operand type is '{1}')"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "no match for operator '++' (operand type is '{1}')"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "no match for operator '--' (operand type is '{1}')"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "variable definition required"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "illegal expression '{1}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "none empty expression required"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "illegal space stack"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "illegal operation -- there has project loaded"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't switch to backward in continuous mode"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "there has project or program loaded currently"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "there has ar in system without ar exec callback"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "backward mode is not supported yet"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "enable interrupt"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't change run mode when program is running"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't change run direction when program is running"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't set pc when program is running"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't reset when program is running"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't unload when program is running"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't operate variable when program is running"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't operate statements when program is running"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't insert program when program is running"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't sync arp to mrp when program is running"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "project root path '{1}' doesn't exist"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "project named '{1}' has existed"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "illegal name '{1}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "'main' is system key word"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't delete project when loaded"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "prject named '{1}' doesn't exist"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "prject named '{1}' has already existed"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't rename project when loaded"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "project name '{1}' doesn't exist"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't create program when project is loaded"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "program named '{1}' has already existed"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't delete program when project is loaded"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't rename program when project is loaded"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "program named '{1}' doesn't exist"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal statement type id '{1}', only support 51~100"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "unrecognized statement '{1}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal variable name '{1}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal variable name, '{1}' is system keyword"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal statement line '{1}' in program '{2}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "there is no 'FUNCTION' named '{1}' in program '{2}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "there is no program named '{1}' in project '{2}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "'{1}' format error"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "redefinition of 'MAIN'{1}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "redefinition of 'FUNCTION {1}'{2}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "LABEL '{1}' already exists{2}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal project name '{1}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "{1}{2}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal program name '{1}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "program name can't be same with project name"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "please contain a function at least in source file -- src file '{1}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "missing 'MAIN' statement in project '{1}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "invalid statement '{1}'{2}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "one 'MAIN' or 'FUNCTION' required at least in program '{1}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "missing 'END_MAIN' for 'MAIN' statement{1}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "missing 'END_FUNCTION' for 'FUNCTION' statement{1}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal 'CALL', unrecognized program name '{1}'{2}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal 'CALL', unrecognized function name '{1}' in program '{2}'{3}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal 'CALL', recursive call is not supported{1}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal statement '{1}'{2}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "'ELIF' branch must be before 'ELSE' branch{1}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "'IF' statement has more than 1 'ELSE' branch{1}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "missing 'END_IF' for 'IF' statement{1}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "expression '{1}' can't cast to type '{2}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "'CASE' branch must be before 'DEFAULT' branch{1}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "'SWITCH' statement has more than 1 'DEFAULT' branch{1}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "missing 'END_SWITCH' for 'SWITCH' statement{1}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"'SWITCH' statement must be followed by 'CASE', 'DEFAULT' or 'END_SWITCH'{1}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "'CASE' label '{1}' dumplicates"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "missing 'END_WHILE' for 'WHILE' statement{1}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "missing 'END_LOOP' for 'LOOP' statement{1}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal 'CONTINUE' statement{1}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal 'BREAK' statement{1}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "unrecognized LABEL '{1}'{2}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal 'GOTO', can't goto other branch{1}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal 'GOTO' statement, can't goto other branch{1}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "no execute cbk for statement type id '{1}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "no program named '{1}' in project '{2}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal 'CALL' statement, because program '{1}' is not loaded"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal 'CALL' statement, recursive call is forbidden"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "statement '{1}' doesn't support backward"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal set PC, no program named '{1}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal set PC, program '{1}' is not loaded"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal set PC, can't set PC to empty line or comment line"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't add variable to namespace '{1}', there is no project or program loaded"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't add variable to namespace '{1}', there is no program named '{2}' in "
+"project '{3}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "can't add variable to namespace '{1}', no program named '{2}' is loaded"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't update variable in namespace '{1}', there is no project or program "
+"loaded"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't update variable in namespace '{1}', there is no program named '{2}' in "
+"project '{3}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't update variable in namespace '{1}', no program named '{2}' is loaded"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't delete variable in namespace '{1}', there is no project or program "
+"loaded"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't delete variable in namespace '{1}', there is no program named '{2}' in "
+"project '{3}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't delete variable in namespace '{1}', no program named '{2}' is loaded"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"variable named '{1}' in namespace '{2}' is being used in program '{3}', line "
+"{4}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't rename variable in namespace '{1}', there is no project or program "
+"loaded"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't rename variable in namespace '{1}', there is no program named '{2}' in "
+"project '{3}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't rename variable in namespace '{1}', no program named '{2}' is loaded"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "no project or program is loaded"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "program '{1}' is not loaded"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"'SWITCH' statement must be followed by 'CASE', 'DEFAULT' or 'END_SWITCH'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal insert operation"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal remove operation"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "'MAIN' can't be removed"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "program must have one 'FUNCTION' or 'MAIN' at least"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "FUNCTION '{1}' is being called in program '{2}', line {3}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "LABEL '{1}' is used in program '{2}', line {3}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal update operation"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal update operation, statement '{1}' can't be updated"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal update operation, incompitable statement type"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"illegal update operation, FUNCTION '{1}' is used in program '{2}', line {3}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal update operation, FUNCTION '{1}' has already existed"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "'CASE' label dumplicated"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"illegal update operation, LABEL '{1}' is used in program '{2}', line {3}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal comment statements operation, bad paremeter"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "statement '{1}' is not a comment{2}"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"there already has program named '{1}' loaded, can't insert program which "
+"name is dumplicated"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't get data definition content from namespace '{1}', there is no project "
+"or program loaded"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't get data definition content from namespace '{1}', there is no program "
+"named '{2}' in project '{3}'"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't get data definition content from namespace '{1}', no program named "
+"'{2}' is loaded"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "No project or program is loaded"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "there is no project loaded"
+msgstr ""
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "current statement '{1}' doesn't support break point"
+msgstr ""

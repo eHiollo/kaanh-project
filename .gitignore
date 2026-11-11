@@ -1,0 +1,15 @@
+# Local build output and runtime logs
+/build/
+/log/
+/syslog.db
+/syslog.db-*
+
+# Python caches and editor backup files
+__pycache__/
+*.py[cod]
+*~
+
+# Local agent settings and credentials
+/.aws/
+/.codex/
+/.agents/

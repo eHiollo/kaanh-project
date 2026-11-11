@@ -1,0 +1,24 @@
+{
+  "checked_utc": "2026-11-02T08:20:40.988123+00:00",
+  "release_tests": {
+    "passed": 16,
+    "skipped": 1,
+    "failed": 0,
+    "skipped_test": "runtime_recorder_sdk_adapter",
+    "reason": "Network socket creation is denied in this environment"
+  },
+  "sanitizer_core_tests": {
+    "passed": 10,
+    "failed": 0,
+    "instrumentation": "AddressSanitizer + UndefinedBehaviorSanitizer",
+    "notes": "Non-PIE test executable; LeakSanitizer disabled because this environment prohibits its process inspection",
+    "applies_to_library_sha256": "dfc063b72b8c0e2a2fdc90951cc5d4c38b2da6bd2a02ac1fc8103d603e6291fa",
+    "scope": "Baseline before timestamp naming update; not rerun for naming-only change"
+  },
+  "deployed_library_sha256": "6c9c1c43079b6d4d71622a083a3480c98855a256fcb59b66e33ed7e664ba903b",
+  "protected_files_unchanged": true,
+  "controller_started_or_restarted": false,
+  "hardware_feedback_or_power_cut_tested": false,
+  "filename_format": "YYYY-MM-DD_HH-MM-SS.mmm+ZZZZ-p<pid>-n<unique>-<segment:04>.rlog",
+  "filename_clock": "controller local time, currently UTC+08:00; timestamp fixed at recording start"
+}

@@ -1,0 +1,5484 @@
+# Chinese translations for PACKAGE package.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# ryan <ryan@ubuntu>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-04 19:38+0800\n"
+"PO-Revision-Date: 2026-06-01 17:33+0800\n"
+"Last-Translator: ryan <ryan@ubuntu>\n"
+"Language-Team: Chinese (simplified)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 2.3\n"
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "joint_jerk must be bigger than 0 and less than 1000000"
+msgstr "关节加加速度倍率必须大于 0 且小于 1000000"
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "cart_line_acc must be bigger than 0 and less than 100"
+msgstr "末端直线加速度倍率必须大于 0 且小于 100"
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "cart_line_jerk must be bigger than 0 and less than 1000000"
+msgstr "末端直线加加速度倍率必须大于 0 且小于 1000000"
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "cart_angle_acc must be bigger than 0 and less than 100"
+msgstr "末端姿态加速度倍率必须大于 0 且小于 100"
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "cart_angle_jerk must be bigger than 0 and less than 1000000"
+msgstr "末端姿态加加速度倍率必须大于 0 且小于 1000000"
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "v_tcp_max must be bigger than 0 and less than 10000mm/s"
+msgstr "末端先速度上限必须大于 0 且小于 10000mm/s"
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "v_tcp_min must be bigger than 0"
+msgstr "末端线速度下限必须大于 0"
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "w_tcp_max must be bigger than 0 and less than 3600deg/s"
+msgstr "末端角速度上限必须大于 0 且小于 3600deg/s"
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "w_tcp_min must be bigger than 0"
+msgstr "末端角速度下限必须大于 0"
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "max_manual_line_speed must be bigger than 0 and less than 500mm/s"
+msgstr "手动模式最大线速度必须大于 0 且小于 500mm/s"
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "max_manual_angle_speed must be bigger than 0 and less than 100"
+msgstr "手动模式最大角速度必须大于 0 且小于 100"
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "dis_max must be bigger than 0 and less than 100mm"
+msgstr "转弯距离上限必须大于 0 且小于 100mm"
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "dis_min must be bigger than 0"
+msgstr "转弯距离下限必须大于 0"
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "per_max must be bigger than 0 and less than 50"
+msgstr "转弯百分比上限必须大于 0 且小于 50"
+
+#: ../../kaanh/include/kaanh/multi_motion/motion_config.hpp
+msgid "per_min must be bigger than 0"
+msgstr "转弯百分比下限必须大于 0"
+
+#: ../../kaanh/include/kaanh/package/ethercat_force_sensor.hpp
+#: ../../kaanh/include/kaanh/package/force_algorithm.hpp
+#: ../../kaanh/include/kaanh/package/force_param.hpp
+msgid "M cannot less than zero"
+msgstr "M 不能小于零"
+
+#: ../../kaanh/include/kaanh/package/ethercat_force_sensor.hpp
+#: ../../kaanh/include/kaanh/package/force_algorithm.hpp
+#: ../../kaanh/include/kaanh/package/force_param.hpp
+msgid "M larger than 10 is not recommended"
+msgstr "M 大于 10 不推荐"
+
+#: ../../kaanh/include/kaanh/package/ethercat_force_sensor.hpp
+msgid "translation B smaller than 400 is not recommended"
+msgstr "平移 B 小于 400 不推荐"
+
+#: ../../kaanh/include/kaanh/package/ethercat_force_sensor.hpp
+msgid "rotation B smaller than  is not recommended"
+msgstr "旋转 B 小于  不推荐"
+
+#: ../../kaanh/include/kaanh/package/ethercat_force_sensor.hpp
+#: ../../kaanh/include/kaanh/package/force_param.hpp
+msgid "param cannot less than zero"
+msgstr "参数不能小于零"
+
+#: ../../kaanh/include/kaanh/package/ethercat_force_sensor.hpp
+#: ../../kaanh/include/kaanh/package/force_algorithm.hpp
+#: ../../kaanh/include/kaanh/package/force_param.hpp
+msgid "B smaller than 400 is not recommended"
+msgstr "B 小于 400 不推荐"
+
+#: ../../kaanh/include/kaanh/package/force_algorithm.hpp
+msgid "{1} cannot less than zero"
+msgstr "{1} 不能小于零"
+
+#: ../../kaanh/include/kaanh/package/force_algorithm.hpp
+msgid "B smaller than 1000 is not recommended"
+msgstr "B 小于 1000 不推荐"
+
+#: ../../kaanh/include/kaanh/package/force_search.hpp
+msgid "contact_force_percentage cannot less than zero"
+msgstr "contact_force_percentage 不能小于零"
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanh/src/robot/config_module.cpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "motion_type must be rotatory or linear"
+msgstr "motion_type 必须为 rotatory 或 linear"
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "max_pos must be bigger than min pos"
+msgstr "最大位置必须大于最小位置"
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "max_vel must be bigger than min vel"
+msgstr "最大速度必须大于最小速度"
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "max_acc must be bigger than min acc"
+msgstr "最大加速度必须大于最小加速度"
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "max_pos_following_error must be positive"
+msgstr "最大位置跟随误差必须为正"
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "max_vel_following_error must be positive"
+msgstr "最大速度跟随误差必须为正"
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "unit_factor must be positive"
+msgstr "单位因子必须为正"
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "feed_constant must be positive"
+msgstr "进给常数必须为正"
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "gear_ratio must be positive"
+msgstr "齿轮比必须为正"
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "resolution must be positive"
+msgstr "分辨率必须为正"
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "direction must be 1 or -1"
+msgstr "方向必须为 1 或 -1"
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "rotatory axis's unit_factor must close to 57.295779513"
+msgstr "旋转轴的单位因子应接近 57.295779513"
+
+#: ../../kaanh/include/kaanh/robot/motor_config.hpp
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "linear axis's unit_factor must close to 1000.0"
+msgstr "直线轴的单位因子应接近 1000.0"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Start calib_dyn_par!"
+msgstr "开始标定动力学参数！"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Current calib stop"
+msgstr "电流标定停止"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Calibrate dynamic parameters!"
+msgstr "标定动态参数中！"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "start current control!"
+msgstr "开始电流控制！"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Start current control successful!"
+msgstr "启动电流控制成功！"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Stop current control successful!"
+msgstr "停止电流控制成功！"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Cur_is_calibrated size error"
+msgstr "电流环是否标定维数错误"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "collision_detection_switch size error"
+msgstr "碰撞检测是否需要开启维数错误"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Max_static_vel size error"
+msgstr "静摩擦速度维数错误"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Max_static_vel error"
+msgstr "静摩擦速度必须大于0"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Fr_static_index error"
+msgstr "静摩擦系数维数错误"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Fr_dynamic_index error"
+msgstr "动摩擦系数维数错误"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "collision_detection_sensitivity error"
+msgstr "碰撞检测灵敏度维数错误"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Open collision detection switch"
+msgstr "开启碰撞检测开关"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Close collision detection switch"
+msgstr "关闭碰撞检测开关"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "rated_torque '{1}'"
+msgstr "额定扭矩 '{1}'"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "max_static_vel '{1}'"
+msgstr "最大静态速度 '{1}'"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "fr_static_index '{1}'"
+msgstr "fr_static_index '{1}'"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "fr_dynamic_index '{1}'"
+msgstr "fr_dynamic_index '{1}'"
+
+#: ../../kaanh/src/current/current.cpp
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+#: ../../kaanhbot/src/conveyor/camera.cpp
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Invalid command '{1}'"
+msgstr "无效命令 '{1}'"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Without torque parameters, please configure"
+msgstr "缺少扭矩参数，请配置"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "torque size error"
+msgstr "输入力矩参数维数错误"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "write_torque"
+msgstr "写入扭矩"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Max_static_vel data error"
+msgstr "输入静摩擦速度数值错误"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Write_max_static_vel"
+msgstr "写入最大静态速度"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Fr_static_index size error"
+msgstr "输入静摩擦系数维数错误"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Fr_static_index data error"
+msgstr "输入静摩擦系数数值错误"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "write_fr_static_index"
+msgstr "设定静摩擦系数"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Fr_dynamic_index size error"
+msgstr "输入动摩擦系数维数错误"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "write_fr_dynamic_index"
+msgstr "设定动摩擦系数"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Collision detection switch is true,modification is not allowed"
+msgstr "碰撞检测开关为开启，禁止修改"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Collision detection sensitivity size error"
+msgstr "碰撞检测灵敏度 大小错误"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Write collision detection sensitivity"
+msgstr "写入碰撞检测灵敏度"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Start collision detection"
+msgstr "开始碰撞检测"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Stop collision detection"
+msgstr "停止碰撞检测"
+
+#: ../../kaanh/src/current/current.cpp
+msgid "Stop current control!"
+msgstr "停止电流控制！"
+
+#: ../../kaanh/src/follower/udpFollower.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Input speed.v_tcp is out of range"
+msgstr "线速度超限"
+
+#: ../../kaanh/src/follower/udpFollower.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Input speed.w_tcp is out of range"
+msgstr "角速度超限"
+
+#: ../../kaanh/src/follower/udpFollower.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "ext vel is out of range"
+msgstr "外部速度超出范围"
+
+#: ../../kaanh/src/follower/udpFollower.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Robot '{1}'"
+msgstr "机器人 '{1}'"
+
+#: ../../kaanh/src/follower/udpFollower.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Not supported this mode"
+msgstr "不支持此模式"
+
+#: ../../kaanh/src/follower/udpFollower.cpp
+#: ../../kaanh/src/module/pgm_controller.cpp
+#: ../../kaanh/src/module/splc_controller.cpp
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+#: ../../kaanh/src/package/force_module.cpp
+#: ../../kaanh/src/package/rt_data_record.cpp
+#: ../../kaanh/src/robot/config_module.cpp
+#: ../../kaanhbot/src/area/area_manager.cpp
+#: ../../kaanhbot/src/config/robotconfig.cpp
+#: ../../kaanhbot/src/config/webmodel3D.cpp
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+#: ../../kaanhbot/src/functional/driver.cpp
+#: ../../kaanhbot/src/functional/file_operator.cpp
+#: ../../kaanhbot/src/functional/function_gather.cpp
+#: ../../kaanhbot/src/functional/get.cpp
+#: ../../kaanhbot/src/functional/time_counter.cpp
+#: ../../kaanhbot/src/io/io_manager.cpp ../../kaanhbot/src/log/log.cpp
+#: ../../kaanhbot/src/package/pallet_3.cpp
+#: ../../kaanhbot/src/package/pkg_manager.cpp
+#: ../../kaanhbot/src/package/traj_fc.cpp
+#: ../../kaanhbot/src/protocol/modbus_rtu_poll.cpp
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+#: ../../kaanhbot/src/robot/system_sema.cpp
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+#: ../../kaanhbot/src/system/about.cpp
+#: ../../kaanhbot/src/user/user_management.cpp
+#: ../../kaanhbot/src/user/user_slave.cpp
+msgid "invalid command '{1}'"
+msgstr "无效命令 '{1}'"
+
+#: ../../kaanh/src/follower/udpFollower.cpp
+msgid "start follower"
+msgstr "启动跟随器"
+
+#: ../../kaanh/src/follower/udpFollower.cpp
+msgid "stop follower"
+msgstr "停止跟随器"
+
+#: ../../kaanh/src/follower/udpFollower.cpp
+msgid "Not currently supporting the use of external tools"
+msgstr "当前不支持使用外部工具"
+
+#: ../../kaanh/src/log/log.cpp
+msgid "error code '{1}' has already existed"
+msgstr "错误代码 '{1}' 已存在"
+
+#: ../../kaanh/src/log/log.cpp
+msgid "error code '{1}' doesn`t existed"
+msgstr "错误代码 '{1}' 不存在"
+
+#: ../../kaanh/src/log/log.cpp
+msgid "Unexpected error"
+msgstr "意外错误"
+
+#: ../../kaanh/src/log/log.cpp
+msgid "/doc/eError.csv"
+msgstr "/doc/eError.csv"
+
+#: ../../kaanh/src/log/log.cpp
+msgid "null"
+msgstr "null"
+
+#: ../../kaanh/src/log/log.cpp
+msgid "No error handling measures are available"
+msgstr "没有可用的错误处理措施"
+
+#: ../../kaanh/src/log/log.cpp
+msgid "state code '{1}' has already existed"
+msgstr "状态代码 '{1}' 已存在"
+
+#: ../../kaanh/src/log/log.cpp
+msgid "state '{1}' has been triggered"
+msgstr "状态 '{1}' 已被触发"
+
+#: ../../kaanh/src/log/log.cpp
+msgid "state '{1}' has disappeared"
+msgstr "状态 '{1}' 已消失"
+
+#: ../../kaanh/src/log/log.cpp
+msgid "there is no state named '{1}'"
+msgstr "没有名为 '{1}' 的状态"
+
+#: ../../kaanh/src/middleware/shell.cpp
+msgid "No module named '{1}'"
+msgstr "没有名为 '{1}' 的模块"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "global data file line '{1}', '{2}' and modify to annotation"
+msgstr "全局数据文件第 '{1}','{2}' 行已改为注释"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "The axis_id exceeds the configured num"
+msgstr "axis_id 超出配置数量"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "The cart_id exceeds the configured num"
+msgstr "cart_id 超出配置数量"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "parameter '{1}' type incompitable, '{2}' can't cast to '{3}'"
+msgstr "参数 '{1}' 类型不兼容，'{2}' 无法转换为 '{3}'"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "program is changed to auto save"
+msgstr "程序已更改为自动保存"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "program is changed to manual save"
+msgstr "程序已更改为手动保存"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "'true' or 'false' required"
+msgstr "需要 'true' 或 'false'"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "program is changed to step mode"
+msgstr "程序已更改为逐步模式"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "program is changed to continuous mode"
+msgstr "程序已更改为连续模式"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "program is changed to forward mode"
+msgstr "程序已更改为前进模式"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "program is changed to backward mode"
+msgstr "程序已更改为后退模式"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "reset program"
+msgstr "重置程序"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "project '{1}' is loaded"
+msgstr "项目 '{1}' 已加载"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "unload project"
+msgstr "卸载项目"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "start program"
+msgstr "启动程序"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "stop program"
+msgstr "停止程序"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "paremeter 'content' doesn't match format '^\\{([\\s\\S]*)\\}$'"
+msgstr "参数 'content' 不符合格式 '^\\{([\\s\\S]*)\\}$'"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "save program"
+msgstr "保存程序"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "create project '{1}'"
+msgstr "创建项目 '{1}'"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "delete project '{1}'"
+msgstr "删除项目 '{1}'"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "rename project '{1}' to '{2}'"
+msgstr "将项目 '{1}' 重命名为 '{2}'"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "create program '{1}' in project '{2}'"
+msgstr "在项目 '{2}' 中创建程序 '{1}'"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "delete program '{1}' in project '{2}'"
+msgstr "删除项目 '{2}' 中的程序 '{1}'"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "rename program '{1}' to '{2}' in project '{3}'"
+msgstr "将项目 '{3}' 中的程序 '{1}' 重命名为 '{2}'"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "global data file line '{1}','{2}' and modify to annotation "
+msgstr "全局数据文件第 '{1}','{2}' 行已改为注释"
+
+#: ../../kaanh/src/module/pgm_controller.cpp
+msgid "Refresh global data"
+msgstr "刷新全局数据"
+
+#: ../../kaanh/src/module/pgm_translator.cpp
+msgid "Unrecognized plan name '{1}'"
+msgstr "未识别的计划名 '{1}'"
+
+#: ../../kaanh/src/module/pgm_translator.cpp
+msgid "Parameter count incompatible in plan '{1}' "
+msgstr "指令 '{1}' 中参数数量不兼容"
+
+#: ../../kaanh/src/module/pgm_translator.cpp
+msgid "Missing parameter '{1}' in plan '{2}'"
+msgstr "指令 '{2}' 中缺少参数 '{1}'"
+
+#: ../../kaanh/src/module/pgm_translator.cpp
+msgid "Parameter count incompatible in plan'{1}'"
+msgstr "指令'{1}' 中参数数量不兼容"
+
+#: ../../kaanh/src/module/pgm_translator.cpp
+msgid "missing parameter '{1}' in plan '{1}'"
+msgstr "指令 '{1}' 中缺少参数 '{1}'"
+
+#: ../../kaanh/src/module/pgm_translator.cpp
+msgid "missing parameter '{1}' in plan '{2}'"
+msgstr "指令 '{2}' 中缺少参数 '{1}'"
+
+#: ../../kaanh/src/module/pgm_translator.cpp
+msgid "Plan '{1}' format is illegal"
+msgstr "指令 '{1}' 格式不合法"
+
+#: ../../kaanh/src/module/pgm_translator.cpp
+msgid "Parameter '{1}' duplicates in plan '{2}'"
+msgstr "参数 '{1}' 在计划 '{2}' 中重复"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "global data file load failed"
+msgstr "全局数据文件加载失败"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "error code must be negative"
+msgstr "错误代码必须为负数"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "application error: '{1}'"
+msgstr "应用错误：'{1}'"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "input can't be negative"
+msgstr "输入不能为负"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "precision must be greater than 1"
+msgstr "精度必须大于 1"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "'splcSleep' is only supported in soft PLC"
+msgstr "'splcSleep' 仅在软 PLC 中受支持"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "time can't be negative"
+msgstr "时间不能为负"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "application warning: '{1}'"
+msgstr "应用警告：'{1}'"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "soft plc select failed -- there is no project named '{1}'"
+msgstr "软 PLC 选择失败 —— 没有名为 '{1}' 的项目"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "soft plc '{1}' select failed -- '{1}'"
+msgstr "软 PLC '{1}' 选择失败 —— '{1}'"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "soft plc starts failed -- '{1}'"
+msgstr "软 PLC 启动失败 —— '{1}'"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "project '{1}' is selected as soft plc"
+msgstr "项目 '{1}' 已被选为软 PLC"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "unselect soft plc"
+msgstr "取消选择软 PLC"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "start soft plc"
+msgstr "启动软 PLC"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "stop soft plc"
+msgstr "停止软 PLC"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "set soft plc auto start"
+msgstr "设置软 PLC 自动启动"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "set soft plc not auto start"
+msgstr "设置软 PLC 非自动启动"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "project named '{1}' doesn't exist"
+msgstr "名为 '{1}' 的项目不存在"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "illegal select operation, because project has been loaded"
+msgstr "非法选择操作，因为项目已被加载"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "soft plc can't call commmand -- '{1}','{2}'"
+msgstr "软 PLC 无法调用命令 —— '{1}','{2}'"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "there is no project selected"
+msgstr "当前未选择任何项目"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "there has project selected currently"
+msgstr "当前已有项目被选中"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "can't unselect, project is running"
+msgstr "无法取消选择，项目正在运行"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "can't restart, project is running"
+msgstr "无法重启，项目正在运行"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "illegal start operation"
+msgstr "非法启动操作"
+
+#: ../../kaanh/src/module/splc_controller.cpp
+msgid "illegal restart operation"
+msgstr "非法重启操作"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Jogj_vel_ size error"
+msgstr "轴速度维度错误"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Jogj_acc_ size error"
+msgstr "轴加速度维度错误"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Jogj_dec_ size error"
+msgstr "轴减速度维度错误"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Jogc_vel_ size error"
+msgstr "空间速度维度错误"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Jogc_acc_ size error"
+msgstr "空间加速度维度错误"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Jogc_dec_ size error"
+msgstr "空间减速度维度错误"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "jogj_vel {1} vel(0.1~1)"
+msgstr "轴 {1} 速度(0.1~1)"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "jogj_acc {1} acc(0.1~1)"
+msgstr "轴 {1} 加速度(0.1~1)"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "jogj_dec {1} dec(0.1~1)"
+msgstr "轴 {1} 减速度(0.1~1)"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "jogj_jerk {1} jerk(1~10000)"
+msgstr "轴 {1} 加加速度(1~10000)"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "jogc_vel {1} vel(100~1000mm/s)"
+msgstr "笛卡尔 {1} 速度(100~1000mm/s)"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "jogc_acc {1} acc(100~5000mm/s2)"
+msgstr "笛卡尔 {1} 加速度(100~5000mm/s²)"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "jogc_dec {1} dev(100~5000mm/s2)"
+msgstr "笛卡尔 {1} 减速度(100~5000mm/s²)"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "jogc_jerk '{1} jerk(1~10000)'"
+msgstr "笛卡尔'{1}' 加加速度倍率(1~10000)"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "jogc_vel {1} vel(5~50deg/s)"
+msgstr "笛卡尔 {1} 速度(5~50deg/s)"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "jogc_acc {1} acc(5~250deg/s2)"
+msgstr "笛卡尔 {1} 加速度(5~250deg/s²)"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "jogc_dec {1} dec(5~250deg/s2)"
+msgstr "笛卡尔 {1} 减速度(5~250deg/s²)"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "jogc_jerk {1} jerk(1~10000)"
+msgstr "笛卡尔 {1} 加加速度(1~10000)"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "model id error"
+msgstr "模型 id 错误"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogj_vel size error"
+msgstr "输入轴点动速度维度错误"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogj_vel"
+msgstr "修改轴点动速度"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogj_acc size error"
+msgstr "输入轴点动加速度维度错误"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogj_acc"
+msgstr "修改轴点动加速度"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogj_dec size error"
+msgstr "输入轴点动减速度维度错误"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogj_dec"
+msgstr "修改轴点动减速度"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogj_jerk size error"
+msgstr "输入轴点动加加速度维度错误"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogj_jerk"
+msgstr "修改轴点动加加速度"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogc_vel size error"
+msgstr "输入空间点动速度维度错误"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogc_vel"
+msgstr "修改空间点动速度"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "ee id error"
+msgstr "输入末端号错误"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogc_acc size error"
+msgstr "输入空间点动加速度维度错误"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogc_acc"
+msgstr "修改空间点动加速度"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogc_dec size error"
+msgstr "输入空间点动减速度维度错误"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogc_dec"
+msgstr "修改空间点动减速度"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Write_jogc_jerk size error"
+msgstr "输入空间点动加加速度维度错误"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Set multi jog ids error"
+msgstr "点动耦合末端数大于所有末端数"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "set_multi_jog_ids"
+msgstr "修改点动耦合末端"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "set_jog_mode '{1}'"
+msgstr "设置点动模式为 '{1}'"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "motion dim error"
+msgstr "运动维度错误"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "dimdir error"
+msgstr "维度方向错误"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Close to singular, can not jogc"
+msgstr "接近奇异点，无法执行 jogc"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid ""
+"Approaching the singularity, the speed begins to decrease and then stops."
+msgstr "接近奇异点，速度开始下降然后停止。"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "ee type error"
+msgstr "末端执行器类型错误"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid "Close to singular, can not jogs"
+msgstr "接近奇异点，无法执行 jogs"
+
+#: ../../kaanh/src/multi_motion/jog_plan.cpp
+msgid ""
+"Approaching the singularity, the speed begins to decrease and then stops"
+msgstr "接近奇异点，速度开始下降然后停止"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Cheac slave state"
+msgstr "检查从站状态"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor is at ethercat INIT status"
+msgstr "电机处于 ethercat INIT 状态"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor is at ethercat PREP_OP status"
+msgstr "电机处于 ethercat PREP_OP 状态"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor is at ethercat SAFE_OP status"
+msgstr "电机处于 ethercat SAFE_OP 状态"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor is at disabled status"
+msgstr "电机处于禁用状态"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Please enable motor"
+msgstr "请启用电机"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check motor limit parameters and joint position"
+msgstr "检查电机限位参数和关节位置"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor has exceeded minimum position"
+msgstr "电机已超过最小位置"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor has exceeded maximum position"
+msgstr "电机已超过最大位置"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid ""
+"Check motor speed parameters, command speed parameters, and whether the "
+"robot is near the singularity"
+msgstr "检查电机速度参数、指令速度参数，以及机器人是否接近奇异点"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor position is not continuous"
+msgstr "电机位置不连续"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check motor acceleration parameters and command acceleration parameters"
+msgstr "检查电机加速度参数和指令加速度参数"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor position second order is not continuous"
+msgstr "电机位置二阶导数不连续"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid ""
+"Check whether the motor can follow the control value normally or the "
+"following error check value is set too small"
+msgstr "检查电机是否能正常跟随控制值，或跟随误差检查值是否设置过小"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor position following error is too large"
+msgstr "电机位置跟随误差过大"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid ""
+"Check whether the motor speed control value is too large or the check value "
+"is too small"
+msgstr "检查电机速度控制值是否过大或检查值是否过小"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor velocity has exceeded minimum value"
+msgstr "电机速度低于最小值"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor velocity has exceeded maximum value"
+msgstr "电机速度已超过最大值"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check whether the motor speed control value is reasonable"
+msgstr "检查电机速度控制值是否合理"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor velocity is not continuous"
+msgstr "电机速度不连续"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid ""
+"Check whether the motor can follow the control speed normally or the "
+"following speed check value is set too small"
+msgstr "检查电机是否能正常跟随控制速度，或跟随速度检查值是否设置过小"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Motor velocity following error is too large"
+msgstr "电机速度跟随误差过大"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Choose tool error"
+msgstr "选择工具错误"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Please choose tool 1~16"
+msgstr "请选择tool1到tool16之间的工具坐标系"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Choose wobj error"
+msgstr "选择工件坐标系错误"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Please choose wobj 0~32"
+msgstr "请选择wobj0到wobj32之间的工件坐标系"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Please choose normal tool and wobj"
+msgstr "请选择正常的工具工件"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Tool and Wobj mode error"
+msgstr "工具工件模式错误"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check that the dimensions of the instruction parameters are correct"
+msgstr "检查指令参数的维度是否正确"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+#: ../../kaanh/src/package/force_module.cpp
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "Input data error"
+msgstr "输入数据错误"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Can not change tool0"
+msgstr "不能选择tool0"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Modify to another tool coordinate"
+msgstr "修改为另一个工具坐标"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check the entered hdswobj number"
+msgstr "检查输入夹持工件号"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Hd_wobj number must bigger than 32"
+msgstr "夹持工件号必须大于 32"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Can not change wobj0"
+msgstr "无法更改 wobj0"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Modify to another wobj coordinate"
+msgstr "修改到其他工件坐标系"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Can not find wobj node in partPool GetWobj"
+msgstr "获取wobj节点失败"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "System error. Contact R&D"
+msgstr "系统错误。请联系研发"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check the entered tool number"
+msgstr "检查输入的工具号"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "Input tool number is over range"
+msgstr "输入的工具编号超出范围"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check the entered wobj number"
+msgstr "检查输入工件号"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "Input wobj number is over range"
+msgstr "输入工件号超限"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check instruction input parameters"
+msgstr "检查指令输入参数"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Input data error in CalibDynPar"
+msgstr "CalibDynPar 输入数据错误"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Current not calibrated"
+msgstr "电流未标定"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "The current loop is calibrated before opening the drag"
+msgstr "在开启拖动之前电流回路已被标定"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid ""
+"Check whether the robot has hit an obstacle or the calibration parameters "
+"are set too small"
+msgstr "检查机器人是否撞到障碍物或标定参数设置过小"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Current overloaded"
+msgstr "电流过载"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Not set rated torque"
+msgstr "未设置额定扭矩"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Set motor torque"
+msgstr "设置电机扭矩"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Current guidance param error"
+msgstr "电流引导参数错误"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check robot position"
+msgstr "检查机器人位置"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Close to singular points"
+msgstr "接近奇异点"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+#: ../../kaanh/src/package/force_guidance.cpp
+msgid "Inverse kinematics error"
+msgstr "逆运动学错误"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Forward kinematics error"
+msgstr "正运动学错误"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Can not jogc"
+msgstr "无法执行 jogc"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid ""
+"Check that the target position is in the work space and that the hand tie is "
+"consistent with the current position"
+msgstr "检查目标位置是否在工作空间且末端位姿与当前位置一致"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Target point is unreachable"
+msgstr "目标点不可达"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Ee ID over range"
+msgstr "末端号超出范围"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid ""
+"Can not jog in joint coordinate when jog_coordinate is kBase,kWobj,kTool"
+msgstr "当 jog_coordinate 为 kBase、kWobj、kTool 时无法在关节坐标系中 jog"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Can not jog in joint coordinate"
+msgstr "无法在关节坐标系中 jog"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check input parameter"
+msgstr "检查输入参数"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "JogC param error"
+msgstr "JogC 参数错误"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "JogS param error"
+msgstr "JogS 参数错误"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Input param error:"
+msgstr "输入参数错误："
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid ""
+"Check whether the C command starting point, transition point, and target "
+"point are collinear"
+msgstr "检查 C 指令的起点、过渡点与目标点是否共线"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Three points in line in movec"
+msgstr "C令三点共线"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check that the begin_pos and end_pos heights are higher than hmax"
+msgstr "检查 begin_pos 与 end_pos 的高度是否高于 hmax"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Input hmax is too small in mv_arch"
+msgstr "门型指令输入的 hmax 过小"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Not scara model in mv_archp"
+msgstr "mv_archp 中非 scara 模型"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Input hmax is out of range in mv_archp"
+msgstr "mv_archp 中输入的 hmax 超出范围"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Modify the maximum absolute limit height to an appropriate value"
+msgstr "将最大绝对限高修改为合适的值"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Input hmax is too small in mv_archp"
+msgstr "mv_archp 中输入的 hmax 过小"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid ""
+"Check whether the input value exceeds the range that the type can represent"
+msgstr "检查输入值是否超出类型可表示的范围"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Input parameter value is over range"
+msgstr "输入参数值超出范围"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid ""
+"Check whether the entered id exceeds the number of user-defined slave "
+"stations"
+msgstr "检查输入的 id 是否超出用户定义从站数量"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Input parameter id is over range"
+msgstr "输入参数 id 超出范围"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Invalid mode, controller only support mode 8,9,10"
+msgstr "无效模式，控制器仅支持模式 8、9、10"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Enter a time parameter greater than 0"
+msgstr "请输入大于 0 的时间参数"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Input data error in sleep"
+msgstr "sleep 中输入数据错误"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Perform operations after the system service is stop"
+msgstr "在系统服务停止后执行操作"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Server is running, can't set xml"
+msgstr "服务器正在运行，无法设置 xml"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Reset xml failed in SetXml"
+msgstr "在 SetXml 中重置 xml 失败"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check mode faild"
+msgstr "检查模式失败"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check pdo config or Driver,check Pdo(0x6060和0x6061)"
+msgstr "检查 pdo 配置或驱动，检查 Pdo(0x6060和0x6061)"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "motor params is not correctly"
+msgstr "电机参数不正确"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "Check the motor parameter configuration"
+msgstr "检查电机参数配置"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "joint_jerk(0~1000000)"
+msgstr "关节加加速度倍率(0~1000000)"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "cart_line_acc(0~100)"
+msgstr "末端直线加速度倍率(0~100)"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "cart_line_jerk(0~1000000)"
+msgstr "末端直线加加速度倍率(0~1000000)"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "cart_angle_acc(0~100)"
+msgstr "末端姿态加速度倍率(0~100)"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "cart_angle_jerk(0~1000000)"
+msgstr "末端直线加加速度倍率(0~1000000)"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "v_tcp_max(0~10000mm/s)"
+msgstr "末端线速度上限(0~10000mm/s)"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "w_tcp_max(0~3600deg/s)"
+msgstr "末端角速度上限(0~3600deg/s)"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "max manual_line_speed(0~500)"
+msgstr "末端手动模式最大线速度(0~500)"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "max manual_angle_speed_per(0~100)"
+msgstr "关节手动模式最大速度百分比(0~100)"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "The 'eeids' parameter cannot be left blank"
+msgstr "参数 'eeids' 不能为空"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "eeids num over range"
+msgstr "eeids 数量超出范围"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "eeid over range"
+msgstr "eeid 超出范围"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Error in assigning parameter dimensions"
+msgstr "赋值参数维度错误"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "vecToRobottarget error:"
+msgstr "笛卡尔点位赋值失败："
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "'{1}' is not legal end element type"
+msgstr "'{1}' 不是合法的结束元素类型"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "unsupported EEType '{1}'"
+msgstr "不支持的末端类型 '{1}'"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "end element's data dimension is not matched"
+msgstr "末端数据维数不匹配"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "unsupported type '{1}'"
+msgstr "不支持的类型 '{1}'"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "'{1}' is not legal joint target type"
+msgstr "'{1}' 不是合法的关节目标类型"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "unkown motion type"
+msgstr "未知的运动类型"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "'{1}' is not legal Speed type"
+msgstr "'{1}' 不是合法的速度类型"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "'percent' must be 1~100"
+msgstr "'percent' 必须为 1~100"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "The speed cannot be 0"
+msgstr "速度不能为 0"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "'{1}' is not legal Zone type"
+msgstr "'{1}' 不是合法的 Zone 类型"
+
+#: ../../kaanh/src/multi_motion/motion_config.cpp
+msgid "'{1}' is not legal Offset type"
+msgstr "'{1}' 不是合法的 Offset 类型"
+
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "XYZT model error"
+msgstr "XYZT 模型错误"
+
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "XYZ model error"
+msgstr "XYZ 模型错误"
+
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "Unknow model"
+msgstr "未知模型"
+
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "Ee type error"
+msgstr "末端类型错误"
+
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "Not support multi ees for only one model"
+msgstr "单一模型不支持多个 ee"
+
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "Unknow ee type"
+msgstr "未知的末端类型"
+
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "The current configuration does not support ext_tool"
+msgstr "当前配置不支持外部工具"
+
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "Input ext_tool number is over range"
+msgstr "输入外部工具号超限"
+
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "The current configuration does not support hd_wobj"
+msgstr "当前配置不支持手持工件"
+
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "Input hd_wobj number is over range"
+msgstr "输入手持工件号超限"
+
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "The end combination number exceeds the set value"
+msgstr "结束组合编号超过设定值"
+
+#: ../../kaanh/src/multi_motion/motion_manager.cpp
+msgid "tg id error"
+msgstr "tg id错误,关节指令使用地卡尔组合或地卡尔指令使用关节组合"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "over index"
+msgstr "索引越界"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "The speed value must be between 1 and 100"
+msgstr "速度值必须在 1 到 100 之间"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "inverse kinematics error"
+msgstr "逆运动学失败"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "inverse kinematics error : '{1}'"
+msgstr "逆运动学失败：'{1}'"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Ee id error"
+msgstr "输入末端号错误"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Tool id error"
+msgstr "工具号超限"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "ExTool id error"
+msgstr "外部工具号超限"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Wobj id error"
+msgstr "工件号超限"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "HdWobj id error"
+msgstr "手持工件号超限"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "param input error, only input axis, tool, wobj is allowed, base"
+msgstr "参数输入错误，仅允许输入 axis、tool、wobj、base"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "GetJointPos error '{1}'"
+msgstr "获取JointTarget失败 '{1}'"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Not supported this config"
+msgstr "不支持该配置"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "GetCartPos error"
+msgstr "获取RobotTarget失败"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "jointToCartPos error"
+msgstr "关节点位转坐标点位失败"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "jointToCartPos error:"
+msgstr "笛卡尔点位转关节失败"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "checkTargetPos error: '{1}'"
+msgstr "checkTargetPos 错误：'{1}'"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "RobotTarget tool or wobj is not suitable"
+msgstr "RobotTarget 的 tool 或 wobj 不适用"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "offRefTool error"
+msgstr "offRefTool 错误"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Up to '{1}' threads are supported at most."
+msgstr "最多支持 '{1}' 个线程。"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Thread {1} is not loaded. It will be used after loading"
+msgstr "线程 {1} 尚未加载，加载后方可使用"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Duplicate project names"
+msgstr "项目名称重复"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Duplicate axis id"
+msgstr "轴 id 重复"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Duplicate cart id"
+msgstr "cart id 重复"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "The thread has been occupied. Repeated calls are prohibited"
+msgstr "线程已被占用，禁止重复调用"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "The project named '{1}' cannot be found."
+msgstr "找不到名为 '{1}' 的工程"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "The thread_id exceeds the configured num"
+msgstr "线程ID超出配置数量"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "The program is running and cannot be unload"
+msgstr "程序正在运行，无法卸载"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "set_adj_limit"
+msgstr "修改加减速度"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "set_speed_limit"
+msgstr "修改速度"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Set param of coupling"
+msgstr "设置耦合参数"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Start confdata check"
+msgstr "开始 confdata 检查"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Stop confdata check"
+msgstr "停止 confdata 检查"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Start sp"
+msgstr "开始 sp"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Stop sp"
+msgstr "停止 sp"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "The combination cannot be empty"
+msgstr "组合不能为空"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Modify ee_ids config"
+msgstr "修改 ee_ids 配置"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Model '{1}' , Ee '{2}' robotTarget can not reach,check '{3}' and '{4}' "
+msgstr "模型 '{1}'，Ee '{2}' 的 robotTarget 无法到达，请检查 '{3}' 和 '{4}'"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+#: ../../kaanh/src/package/force_module.cpp
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "name is not exist"
+msgstr "名称不存在"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "force move param dimension is not the same with force sensor"
+msgstr "force move 参数维度与力传感器不一致"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force binded EE error"
+msgstr "force 绑定的 EE 错误"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "L_Rel targetpos can not reach check '{1}'"
+msgstr "L_Rel 目标位置不可达，请检查 '{1}'"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "L_Rel param error,programm stop"
+msgstr "L_Rel 参数错误，程序停止"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Tool or wobj of the middle and target points are inconsistent"
+msgstr "中间点与目标点的 tool 或 wobj 不一致"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Simultaneous use of tools and external tools is not allowed"
+msgstr "不允许同时使用 tool 和外部工具"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "force move param size is not the same with force sensor"
+msgstr "force move 参数大小与力传感器不一致"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Arch can not used in multimodel"
+msgstr "Arch 无法在多模型中使用"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "The ascent and descent height is less than 0"
+msgstr "上升或下降高度小于 0"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Acc set not correct"
+msgstr "加速度设置不正确"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Jerk set not correct"
+msgstr "jerk 设置不正确"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Hmax too small"
+msgstr "Hmax 过小"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Reinit"
+msgstr "重新初始化"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "The parameters are unreasonable"
+msgstr "参数不合理"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "This cmd does not apply to this type of EE"
+msgstr "该命令不适用于此类型的 EE"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid ""
+"hs too max,the ascent height is too great, exceeding the absolute limit "
+"height"
+msgstr "hs 过大，上升高度超过绝对限高"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "The starting point is too close to the target point"
+msgstr "起点距离目标点过近"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid ""
+"he too max,The descent altitude is too great, exceeding the absolute limit "
+"altitude"
+msgstr "he 过大，下降高度超过绝对限高"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "ManualMoveAbsJ"
+msgstr "到达指令"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "tool_id error"
+msgstr "工具号错误"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "wobj_id error"
+msgstr "工件号错误"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "Model error"
+msgstr "模型错误"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "model_id error"
+msgstr "模型号错误"
+
+#: ../../kaanh/src/multi_motion/motion_plan.cpp
+msgid "Change model '{1}' base coordinate to '{2}'"
+msgstr "将模型 '{1}' 的基坐标更改为 '{2}'"
+
+#: ../../kaanh/src/package/ethercat_force_sensor.cpp
+msgid "current force sensor has setted invalid"
+msgstr "当前力传感器设置无效"
+
+#: ../../kaanh/src/package/ethercat_force_sensor.cpp
+msgid "current force sensor slave is virtual"
+msgstr "当前力传感器从站为虚拟"
+
+#: ../../kaanh/src/package/ethercat_force_sensor.cpp
+msgid "current force sensor load has not calibrated"
+msgstr "当前力传感器负载未校准"
+
+#: ../../kaanh/src/package/ethercat_force_sensor.cpp
+msgid "current force sensor status unnormal"
+msgstr "当前力传感器状态异常"
+
+#: ../../kaanh/src/package/force_guidance.cpp
+msgid "upper_limit cannot less than zero"
+msgstr "区域限定上限不能小于0"
+
+#: ../../kaanh/src/package/force_guidance.cpp
+msgid "lower_limit cannot more than zero"
+msgstr "区域限定下限不能大于0"
+
+#: ../../kaanh/src/package/force_guidance.cpp
+msgid "decelerate_distance cannot less than zero"
+msgstr "减速区域不能小于0"
+
+#: ../../kaanh/src/package/force_guidance.cpp
+msgid "decelerate_distance is too large"
+msgstr "减速区域过大"
+
+#: ../../kaanh/src/package/force_guidance.cpp
+msgid "size out of range"
+msgstr "大小超出范围"
+
+#: ../../kaanh/src/package/force_guidance.cpp
+msgid "force sensor has more than one region"
+msgstr "力传感器有多个区域"
+
+#: ../../kaanh/src/package/force_guidance.cpp
+msgid "all force sensor guidance switch are not opened "
+msgstr "所有力传感器引导开关都未打开 "
+
+#: ../../kaanh/src/package/force_guidance.cpp
+msgid "other plan excuting"
+msgstr "其他计划正在执行"
+
+#: ../../kaanh/src/package/force_guidance.cpp
+msgid "Force sensor guidance start!"
+msgstr "开启力传感器拖拽功能"
+
+#: ../../kaanh/src/package/force_guidance.cpp
+msgid "Force sensor guidance finished!"
+msgstr "力传感器引导结束！"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "save forcemove file failed"
+msgstr "保存 forcemove 文件失败"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "save assemble data file failed"
+msgstr "保存组装数据文件失败"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "save axis assemble file failed"
+msgstr "保存轴组装文件失败"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "save force guidance param file failed"
+msgstr "保存力引导参数文件失败"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "save force guidance region param file failed"
+msgstr "保存力引导区域参数文件失败"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "save force search param file failed"
+msgstr "保存力搜索参数文件失败"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force move params size error"
+msgstr "力移动参数大小错误"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "forceSensor_data holding"
+msgstr "力传感器数据保持"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check forcesensor"
+msgstr "检查力传感器"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force binded model id out of range"
+msgstr "力绑定的模型 ID 超出范围"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check and modify forceSensor_data binded ee_id"
+msgstr "检查并修改力传感器数据绑定的 ee_id"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force sensor only support pe/pq/pm type "
+msgstr "力传感器仅支持 pe/pq/pm 类型"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force ee_id repeat"
+msgstr "力 ee_id 重复"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force loadid out of range"
+msgstr "力 loadid 超出范围"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check and modify forceSensor_data binded load_id"
+msgstr "检查并修改力传感器数据绑定的 load_id"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force sensor overload"
+msgstr "力传感器过载"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check force sensor load"
+msgstr "检查力传感器负载"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "current force sensor  choosen tool wobj error"
+msgstr "当前力传感器选择的工具/工件坐标系错误"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check force sensor protection choosen tool wobj"
+msgstr "检查力传感器保护中选择的工具/工件坐标系"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "current force sensor choosen protection tool wobj error"
+msgstr "当前力传感器选择的保护工具/工件坐标系错误"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "current force sensor data output  choosen tool wobj error"
+msgstr "当前力传感器数据输出选择的工具/工件坐标系错误"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check force sensor data output  choosen tool wobj "
+msgstr "检查力传感器数据输出选择的工具/工件坐标系"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid " invalid param "
+msgstr "无效参数"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check param"
+msgstr "检查参数"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check forceSensor config/calibrate forceSensor and force control param;"
+msgstr "检查力传感器配置/标定力传感器及力控制参数；"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "forceSensor config error"
+msgstr "力传感器配置错误"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check config;"
+msgstr "检查配置；"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "config open failed"
+msgstr "配置打开失败"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "call ForceMonitor before getMonitorForce;"
+msgstr "在 getMonitorForce 之前调用 ForceMonitor；"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fc monitor not open"
+msgstr "fc 监视器未打开"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check param;"
+msgstr "检查参数；"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "save parameter failed"
+msgstr "保存参数失败"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check Robot Pos;"
+msgstr "检查机器人位置；"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "singular"
+msgstr "奇异"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check param timeout;"
+msgstr "检查参数超时；"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "overtime"
+msgstr "超时"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "check param f_up_limit;"
+msgstr "检查参数 f_up_limit；"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "overload"
+msgstr "过载"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force control operator stop"
+msgstr "力控制操作已停止"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force assemble z_up or z_down param error"
+msgstr "force 装配 z_up 或 z_down 参数错误"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "assemble param error"
+msgstr "装配参数错误"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "more than one force search"
+msgstr "多于一个 force search"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force search param error"
+msgstr "force search 参数错误"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force guidance param error"
+msgstr "force 引导参数错误"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "name"
+msgstr "名称"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "time"
+msgstr "时间"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "xoffset"
+msgstr "xoffset"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "yoffset"
+msgstr "yoffset"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "zoffset"
+msgstr "zoffset"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "rxoffset"
+msgstr "rxoffset"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "ryoffset"
+msgstr "ryoffset"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "rzoffset"
+msgstr "rzoffset"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force_sensor_setup"
+msgstr "force_sensor_setup"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fmx"
+msgstr "fmx"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fmy"
+msgstr "fmy"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fmz"
+msgstr "fmz"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fma"
+msgstr "fma"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fmb"
+msgstr "fmb"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fmc"
+msgstr "fmc"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "m"
+msgstr "m"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fbx"
+msgstr "fbx"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fby"
+msgstr "fby"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fbz"
+msgstr "fbz"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fba"
+msgstr "fba"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fbb"
+msgstr "fbb"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fbc"
+msgstr "fbc"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "b"
+msgstr "b"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fkx"
+msgstr "fkx"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fky"
+msgstr "fky"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fkz"
+msgstr "fkz"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fka"
+msgstr "fka"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fkb"
+msgstr "fkb"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fkc"
+msgstr "fkc"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "k"
+msgstr "k"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fdzx"
+msgstr "fdzx"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fdzy"
+msgstr "fdzy"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fdzz"
+msgstr "fdzz"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fdza"
+msgstr "fdza"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fdzb"
+msgstr "fdzb"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fdzc"
+msgstr "fdzc"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "f_dead_zone"
+msgstr "f_dead_zone"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "ax"
+msgstr "ax"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "ay"
+msgstr "ay"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "az"
+msgstr "az"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "aa"
+msgstr "aa"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "ab"
+msgstr "ab"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "ac"
+msgstr "ac"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "a_limit"
+msgstr "a_limit"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "vx"
+msgstr "vx"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "vy"
+msgstr "vy"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "vz"
+msgstr "vz"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "va"
+msgstr "va"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "vb"
+msgstr "vb"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "vc"
+msgstr "vc"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "v_limit"
+msgstr "v_limit"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "force id out of range"
+msgstr "force id 超出范围"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "getMonitorForce"
+msgstr "getMonitorForce"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "Force monitor function not open"
+msgstr "Force 监视功能未打开"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "out of range"
+msgstr "超出范围"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "setForceDataOutputTypeCoor param 'fs_id':"
+msgstr "setForceDataOutputTypeCoor 参数 'fs_id'："
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "param 'type':raw tool wobj"
+msgstr "param 'type'：raw tool wobj"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "setForceDataOutputTypeCoor  'type param'::"
+msgstr "setForceDataOutputTypeCoor  'type param'::"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "setForceDataOutputTypeCoor param 'coor':"
+msgstr "setForceDataOutputTypeCoor 参数 'coor'："
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "coor_num should be zero when output type is raw"
+msgstr "当输出类型为 raw 时 coor_num 应为零"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "getForce param 'fs_id':"
+msgstr "getForce 参数 'fs_id'："
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "Force sensor does not open"
+msgstr "力传感器未打开"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "getForceDataOutputType param 'fs_id':"
+msgstr "getForceDataOutputType 参数 'fs_id'："
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "getForceDataOutputCoor param 'fs_id':"
+msgstr "getForceDataOutputCoor 参数 'fs_id'："
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fsSwitchStatus param 'fs_id':"
+msgstr "fsSwitchStatus 参数 'fs_id'："
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fsProtectionSwitchStatus param 'fs_id':"
+msgstr "fsProtectionSwitchStatus 参数 'fs_id'："
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "cannot modify when robot enabled"
+msgstr "机器人使能时无法修改"
+
+#: ../../kaanh/src/package/force_module.cpp
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "input fs_id overrange"
+msgstr "输入 fs_id 超出范围"
+
+#: ../../kaanh/src/package/force_module.cpp
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "input load_id overrange"
+msgstr "输入 load_id 超出范围"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set_force_sensor {1} with load_id {2}"
+msgstr "set_force_sensor {1} 使用 load_id {2}"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "input id overrange"
+msgstr "输入 id 超出范围"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set_force_sensor {1} with ee_id {2}"
+msgstr "set_force_sensor {1} 使用 ee_id {2}"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set_force_holding_detect_time"
+msgstr "set_force_holding_detect_time"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "pose size must be multiple of 3"
+msgstr "pose 大小必须为 3 的倍数"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "fvalue size must be 18"
+msgstr "fvalue 大小必须为 18"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "must calibrate at tool0 and wobj0"
+msgstr "必须在 tool0 和 wobj0 处校准"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "calibrate failed, please teach again"
+msgstr "校准失败，请重新示教"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "calculate robot setup error"
+msgstr "计算机器人安装误差"
+
+#: ../../kaanh/src/package/force_module.cpp
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "without force sensor"
+msgstr "没有 force 传感器"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set_fs {1} calibrate"
+msgstr "set_fs {1} 校准"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set_fs {1} raw limit"
+msgstr "set_fs {1} raw 限制"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "open force sensor protection"
+msgstr "开启力传感器保护"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "close force sensor protection"
+msgstr "关闭力传感器保护"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "activate force sensor"
+msgstr "激活力传感器"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "deactivate force sensor"
+msgstr "停用力传感器"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set_fs {1} switch"
+msgstr "set_fs {1} switch"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set_fs {1} guidance param"
+msgstr "set_fs {1} guidance param"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "input fs_binded_load_id overrange"
+msgstr "输入 fs_binded_load_id 超出范围"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set_fsg {1} is_open"
+msgstr "set_fsg {1} is_open"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "stop_fsg"
+msgstr "stop_fsg"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set_fsg {1} region_is_open"
+msgstr "set_fsg {1} region_is_open"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "input order overrange: select from 0 1 2"
+msgstr "输入 order 超出范围：请选择 0 1 2"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "input fc overrange: smaller than 0"
+msgstr "输入 fc 超出范围：小于 0"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "input ts overrange: smaller than 0"
+msgstr "输入 ts 超出范围：小于 0"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set filter {1} param"
+msgstr "设置过滤器 {1} 参数"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "file  not exist"
+msgstr "文件不存在"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "default param cannot modify"
+msgstr "默认参数无法修改"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "name can only consist of letters and numbers"
+msgstr "名称只能由字母和数字组成"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "name is exist"
+msgstr "名称已存在"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "new_config param dimension is not the same with forcesensor"
+msgstr "new_config 参数维度与 forcesensor 不同"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set force move param"
+msgstr "设置 force move 参数"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "name is  exist"
+msgstr "名称已存在"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set force search param"
+msgstr "设置 force search 参数"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set force assemble param"
+msgstr "设置 force assemble 参数"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set force axisAssemble param"
+msgstr "设置 force axisAssemble 参数"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set force_guidance_admit  param"
+msgstr "设置 force_guidance_admit 参数"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "current binded_ee_id out of range"
+msgstr "当前绑定的 ee_id 超出范围"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "{1}: input  overrange"
+msgstr "{1}：输入超出范围"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set_force_sensor_load_id"
+msgstr "set_force_sensor_load_id"
+
+#: ../../kaanh/src/package/force_module.cpp
+msgid "set_fs_limit under coordinate system {1}"
+msgstr "在坐标系 {1} 下设置 fs_limit"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "index out of range"
+msgstr "索引超出范围"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "direction out of range"
+msgstr "方向超出范围"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "FCMonitor Plan"
+msgstr "FCMonitor 指令"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "SaveProXml Plan"
+msgstr "SaveProXml 指令"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "fcmonitor is close"
+msgstr "fcmonitor 已关闭"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "ResetFCMoitor Plan"
+msgstr "ResetFCMoitor 指令"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "direciont val out of range 1-6"
+msgstr "方向值超出范围 1-6"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "fc monitor data is not exist"
+msgstr "fc monitor 数据不存在"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "fc monitor direction is not exist"
+msgstr "fc monitor 方向不存在"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "fc monitor index is not exist"
+msgstr "fc monitor 索引不存在"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "fc monitor file is not exist"
+msgstr "fc monitor 文件不存在"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "SetFCMoitor Plan"
+msgstr "SetFCMoitor 指令"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "force params size is not the same with forcesensor"
+msgstr "force 参数大小与 forcesensor 不同"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid " is_open params of  force assemble is false"
+msgstr "force assemble 的 is_open 参数为 false"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "other plan  excuting"
+msgstr "其他计划正在执行"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "Assemble"
+msgstr "Assemble"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "all force sensor guidance switch art not opened "
+msgstr "所有力传感器引导开关未打开 "
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "No force detected"
+msgstr "未检测到力"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "Touch stopped"
+msgstr "触碰停止"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "GearAssemble"
+msgstr "GearAssemble"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "Stop force control!"
+msgstr "停止力控制！"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "input vel percent out of range"
+msgstr "输入 vel 百分比超出范围"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "open file failed"
+msgstr "打开文件失败"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "record file data size error"
+msgstr "记录文件数据大小错误"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "record data is null"
+msgstr "记录数据为空"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "Force sensor guidance trace start!"
+msgstr "力传感器引导轨迹开始！"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "Force sensor guidance trace finished!"
+msgstr "力传感器引导轨迹结束！"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "SetForceLoadId Plan"
+msgstr "SetForceLoadId 指令"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "force sensor is using"
+msgstr "力传感器正在使用"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "input coordinate_num overrange"
+msgstr "输入 coordinate_num 超出范围"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "ForceMonitor Plan"
+msgstr "ForceMonitor 指令"
+
+#: ../../kaanh/src/package/force_plan.cpp
+msgid "SetZero Plan"
+msgstr "SetZero 指令"
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "Drag Force too small"
+msgstr "拖力过小"
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "contact force percentage threshold is larger than 1"
+msgstr "接触力百分比阈值大于 1"
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "contact force threshold is too small"
+msgstr "接触力阈值过小"
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "cc_deltaR is too small"
+msgstr "cc_deltaR 过小"
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "cc_rMax is too small"
+msgstr "cc_rMax 过小"
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "search_vel is too small"
+msgstr "search_vel 过小"
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "search_acc is too small"
+msgstr "search_acc 过小"
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "search_jerk is too small"
+msgstr "search_jerk 过小"
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "dec_max_acc is too small"
+msgstr "dec_max_acc 过小"
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "dec_max_jerk is too small"
+msgstr "dec_max_jerk 过小"
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "resume_max_vel is too small"
+msgstr "resume_max_vel 过小"
+
+#: ../../kaanh/src/package/force_search.cpp
+#: ../../kaanh/src/package/zig_zag_search.cpp
+msgid "Stop button pressed, searching stop"
+msgstr "按下停止按钮，搜索停止"
+
+#: ../../kaanh/src/package/force_search.cpp
+#: ../../kaanh/src/package/zig_zag_search.cpp
+msgid "hole not find"
+msgstr "未找到孔"
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "stop button pressed"
+msgstr "停止按钮被按下"
+
+#: ../../kaanh/src/package/force_search.cpp
+msgid "unhandled searching state"
+msgstr "未处理的搜索状态"
+
+#: ../../kaanh/src/package/peg_in_hole.cpp
+msgid "Force sensor id invalid"
+msgstr "Force 传感器 ID 无效"
+
+#: ../../kaanh/src/package/peg_in_hole.cpp
+msgid "WRONG TOOL ID"
+msgstr "错误的工具 ID"
+
+#: ../../kaanh/src/package/peg_in_hole.cpp
+msgid "max_depth and max_time can not smaller than 0"
+msgstr "max_depth 和 max_time 不能小于 0"
+
+#: ../../kaanh/src/package/peg_in_hole.cpp
+msgid "v max can not smaller than 0"
+msgstr "v max 不能小于 0"
+
+#: ../../kaanh/src/package/peg_in_hole.cpp
+msgid "b below 100 is not recommended"
+msgstr "b 小于 100 不推荐"
+
+#: ../../kaanh/src/package/peg_in_hole.cpp
+msgid "b can not exceeds 50000"
+msgstr "b 不能超过 50000"
+
+#: ../../kaanh/src/package/peg_in_hole.cpp
+msgid "m exceeds 1000 is not recommended"
+msgstr "m 超过 1000 不推荐"
+
+#: ../../kaanh/src/package/peg_in_hole.cpp
+msgid "m can not smaller than 0"
+msgstr "m 不能小于 0"
+
+#: ../../kaanh/src/package/peg_in_hole.cpp
+msgid "max_f or max_tau can not smaller than 0"
+msgstr "max_f 或 max_tau 不能小于 0"
+
+#: ../../kaanh/src/package/peg_in_hole.cpp
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "Stop button pressed, operation terminated"
+msgstr "按下停止按钮，操作终止"
+
+#: ../../kaanh/src/package/peg_in_hole.cpp
+msgid "PegInHole"
+msgstr "PegInHole"
+
+#: ../../kaanh/src/protocol/modbus_tcp_client.cpp
+msgid "modbus tcp connect error"
+msgstr "modbus tcp 连接错误"
+
+#: ../../kaanh/src/protocol/modbus_tcp_client.cpp
+msgid "client is not connected"
+msgstr "客户端未连接"
+
+#: ../../kaanh/src/protocol/modbus_tcp_client.cpp
+msgid "failed to set slave id"
+msgstr "设置从站 ID 失败"
+
+#: ../../kaanh/src/protocol/modbus_tcp_client.cpp
+msgid "read failed"
+msgstr "读取失败"
+
+#: ../../kaanh/src/protocol/modbus_tcp_client.cpp
+msgid "write failed"
+msgstr "写入失败"
+
+#: ../../kaanh/src/protocol/modbus_tcp_slave.cpp
+msgid "modbus_tcp_listen failed"
+msgstr "modbus_tcp_listen 失败"
+
+#: ../../kaanh/src/protocol/modbus_tcp_slave.cpp
+msgid "socket setsockopt TCP_USER_TIMEOUT FAILED"
+msgstr "socket setsockopt TCP_USER_TIMEOUT 失败"
+
+#: ../../kaanh/src/protocol/modbus_tcp_slave.cpp
+msgid "socket setsockopt SO_KEEPALIVE FAILED"
+msgstr "socket setsockopt SO_KEEPALIVE 失败"
+
+#: ../../kaanh/src/protocol/modbus_tcp_slave.cpp
+msgid "socket setsockopt TCP_KEEPIDLE FAILED"
+msgstr "socket setsockopt TCP_KEEPIDLE 失败"
+
+#: ../../kaanh/src/protocol/modbus_tcp_slave.cpp
+msgid "socket setsockopt TCP_KEEPINTVL FAILED"
+msgstr "socket setsockopt TCP_KEEPINTVL 失败"
+
+#: ../../kaanh/src/protocol/modbus_tcp_slave.cpp
+msgid "socket setsockopt TCP_KEEPCNT FAILED"
+msgstr "socket setsockopt TCP_KEEPCNT 失败"
+
+#: ../../kaanh/src/protocol/modbus_tcp_slave.cpp
+msgid "setsockopt failed: SO_REUSEADDR"
+msgstr "setsockopt 失败：SO_REUSEADDR"
+
+#: ../../kaanh/src/protocol/modbus_tcp_slave.cpp
+msgid "epoll_ctl FAILED"
+msgstr "epoll_ctl 失败"
+
+#: ../../kaanh/src/protocol/modbus_tcp_slave.cpp
+msgid "epoll_create FAILED"
+msgstr "epoll_create 失败"
+
+#: ../../kaanh/src/protocol/modbus_tcp_slave.cpp
+msgid "epoll_wait FAILED"
+msgstr "epoll_wait 失败"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "max_pos"
+msgstr "最大位置"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "min_pos"
+msgstr "最小位置"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "max_vel"
+msgstr "最大速度"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "min_vel"
+msgstr "最小速度"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "max_acc"
+msgstr "最大加速度"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "min_acc"
+msgstr "最小加速度"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "max_pos_following_error"
+msgstr "最大位置跟随误差"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "max_vel_following_error"
+msgstr "最大速度跟随误差"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "unit_factor"
+msgstr "单位因子"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "feed_constant"
+msgstr "进给常数"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "gear_ratio"
+msgstr "齿轮比"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "resolution"
+msgstr "分辨率"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "direction"
+msgstr "方向"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "motion_type"
+msgstr "运动类型"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "posFactor differs calulator by resolution and gear_ratio"
+msgstr "posFactor 与 resolution 和 gear_ratio 的计算方式不同"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "encoder_pulse"
+msgstr "编码器脉冲"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "actual_vel"
+msgstr "实际速度"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "atcual_current"
+msgstr "实际电流"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "actual_torque"
+msgstr "实际扭矩"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "deg/s"
+msgstr "deg/s"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "r/min"
+msgstr "r/min"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "permillage"
+msgstr "千分比"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "pu"
+msgstr "pu"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "percentage"
+msgstr "百分比"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "params vec size out of range"
+msgstr "参数向量大小超出范围"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "stop record"
+msgstr "停止记录"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "sart record"
+msgstr "开始记录"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "motors number differs between params and system"
+msgstr "参数中电机数量与系统不一致"
+
+#: ../../kaanh/src/robot/config_module.cpp
+msgid "write_motor"
+msgstr "写入电机"
+
+#: ../../kaanh/src/robot/motor_config.cpp
+msgid "Position"
+msgstr "位置"
+
+#: ../../kaanh/src/robot/motor_config.cpp
+msgid "Velocity"
+msgstr "速度"
+
+#: ../../kaanh/src/robot/motor_config.cpp
+msgid "Torque"
+msgstr "扭矩"
+
+#: ../../kaanh/src/robot/motor_config.cpp
+msgid "'{1}'"
+msgstr "'{1}'"
+
+#: ../../kaanh/src/robot/robot.cpp
+msgid "priority 0~10 required"
+msgstr "需要优先级 0~10"
+
+#: ../../kaanh/src/robot/robot.cpp
+msgid "get node '{1}' has already existed"
+msgstr "获取节点 '{1}' 已存在"
+
+#: ../../kaanhbot/include/kaanhbot/area/unit.hpp
+msgid "length must be positive"
+msgstr "长度必须为正"
+
+#: ../../kaanhbot/include/kaanhbot/area/unit.hpp
+msgid "radius must be positive"
+msgstr "半径必须为正"
+
+#: ../../kaanhbot/include/kaanhbot/area/unit.hpp
+msgid "point can't coincide"
+msgstr "点不能重合"
+
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "pos_factor differs between user and system"
+msgstr "用户与系统的位置因子不一致"
+
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "max_pos differs between user and system"
+msgstr "用户与系统的最大位置不一致"
+
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "min_pos differs between user and system"
+msgstr "用户与系统的最小位置不一致"
+
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "max_vel differs between user and system"
+msgstr "用户与系统的最大速度不一致"
+
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "min_vel differs between user and system"
+msgstr "用户与系统的最小速度不一致"
+
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "max_acc differs between user and system"
+msgstr "用户与系统的最大加速度不一致"
+
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "min_acc differs between user and system"
+msgstr "用户与系统的最小加速度不一致"
+
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "max_pos_following_error differs between user and system"
+msgstr "用户与系统的最大位置跟随误差不一致"
+
+#: ../../kaanhbot/include/kaanhbot/config/robotconfig.hpp
+msgid "max_vel_following_error differs between user and system"
+msgstr "用户与系统的最大速度跟随误差不一致"
+
+#: ../../kaanhbot/include/kaanhbot/conveyor/camera.hpp
+msgid "Trig time is can not small 0"
+msgstr "触发时间不能小于 0"
+
+#: ../../kaanhbot/include/kaanhbot/conveyor/camera.hpp
+msgid "Trig type is none"
+msgstr "触发类型为空"
+
+#: ../../kaanhbot/include/kaanhbot/conveyor/camera.hpp
+msgid "Connect type is none"
+msgstr "连接类型为空"
+
+#: ../../kaanhbot/include/kaanhbot/conveyor/camera.hpp
+msgid "Trig distance is can not small 0"
+msgstr "触发距离不能小于 0"
+
+#: ../../kaanhbot/include/kaanhbot/conveyor/conveyor.hpp
+msgid "Conveyor is not enable"
+msgstr "传送带未使能"
+
+#: ../../kaanhbot/include/kaanhbot/conveyor/conveyor.hpp
+msgid "Conveyor type is none"
+msgstr "传送带类型为空"
+
+#: ../../kaanhbot/include/kaanhbot/conveyor/conveyor.hpp
+msgid "Can not control motor of robot"
+msgstr "无法控制机器人的电机"
+
+#: ../../kaanhbot/include/kaanhbot/functional/function_gather.hpp
+msgid "please open file before write"
+msgstr "写入前请先打开文件"
+
+#: ../../kaanhbot/include/kaanhbot/functional/function_gather.hpp
+msgid "file size out of 1MB"
+msgstr "文件大小超过 1MB"
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "Area alarm"
+msgstr "区域警报"
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "Check the robot locale Settings and the current robot position"
+msgstr "检查机器人本地设置和当前位置"
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+#: ../../kaanhbot/src/functional/function_gather.cpp
+#: ../../kaanhbot/src/io/io_manager.cpp ../../kaanhbot/src/io/io_plan.cpp
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+msgid "index out of bounds"
+msgstr "索引越界"
+
+#: ../../kaanhbot/src/area/area_manager.cpp ../../kaanhbot/src/area/unit.cpp
+msgid "Unknown area shape"
+msgstr "未知的区域形状"
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "activate all area"
+msgstr "激活所有区域"
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "unactivate all area"
+msgstr "取消激活所有区域"
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "open all area control"
+msgstr "打开全部区域控制"
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "close all area control"
+msgstr "关闭全部区域控制"
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "activate area {1}"
+msgstr "激活区域 {1}"
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "unactivate area {1}"
+msgstr "取消激活区域 {1}"
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "open control on area {1}"
+msgstr "打开区域 {1} 的控制"
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "close control on area {1}"
+msgstr "关闭区域 {1} 的控制"
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "illegal operation, area is active"
+msgstr "非法操作，区域已激活"
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "change area {1} type to {2}"
+msgstr "将区域 {1} 类型更改为 {2}"
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "touch up area {1}"
+msgstr "微调区域 {1}"
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "manual set area {1}"
+msgstr "手动设置区域 {1}"
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "manual set TCP in area {1}"
+msgstr "在区域 {1} 手动设置 TCP"
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+#: ../../kaanhbot/src/conveyor/camera.cpp
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+#: ../../kaanhbot/src/system/about.cpp
+#: ../../kaanhbot/src/user/user_management.cpp
+#: ../../kaanhbot/src/user/user_slave.cpp
+msgid "unrecognized command name '{1}'"
+msgstr "未识别的命令名 '{1}'"
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "No area can activable"
+msgstr "没有区域可激活"
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "No area is active"
+msgstr "没有区域处于激活状态"
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "No controllable areas detected"
+msgstr "未检测到可控区域"
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "No freeable areas detected"
+msgstr "未检测到可释放区域"
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "illegal operation, please select a area type"
+msgstr "非法操作，请选择区域类型"
+
+#: ../../kaanhbot/src/area/area_manager.cpp
+msgid "illegal operation, area is not active"
+msgstr "非法操作，区域未激活"
+
+#: ../../kaanhbot/src/area/unit.cpp
+msgid "cross-arm area not yet supported"
+msgstr "暂不支持跨臂区域"
+
+#: ../../kaanhbot/src/authority/authority.cpp
+msgid " and "
+msgstr "和"
+
+#: ../../kaanhbot/src/authority/authority.cpp
+msgid "verification failed"
+msgstr "验证失败"
+
+#: ../../kaanhbot/src/authority/authority.cpp
+msgid "Literal"
+msgstr "文字"
+
+#: ../../kaanhbot/src/authority/authority.cpp
+msgid "RobotStatus"
+msgstr "机械臂状态"
+
+#: ../../kaanhbot/src/authority/authority.cpp
+msgid "RobotOpMode"
+msgstr "操作模式"
+
+#: ../../kaanhbot/src/authority/authority.cpp
+msgid "RobotActivate"
+msgstr "使能状态"
+
+#: ../../kaanhbot/src/authority/authority.cpp
+msgid "RobotMotion"
+msgstr "电机状态"
+
+#: ../../kaanhbot/src/authority/authority.cpp
+msgid "PgmState"
+msgstr "程序状态"
+
+#: ../../kaanhbot/src/authority/authority.cpp
+msgid "User"
+msgstr "用户等级"
+
+#: ../../kaanhbot/src/authority/authority.cpp
+msgid "unknow character '{1}'"
+msgstr "未知字符 '{1}'"
+
+#: ../../kaanhbot/src/authority/authority.cpp
+msgid "invalid rule"
+msgstr "无效规则"
+
+#: ../../kaanhbot/src/authority/authority.cpp
+msgid "unkown symble '{1}'"
+msgstr "未知符号 '{1}'"
+
+#: ../../kaanhbot/src/authority/authority.cpp
+msgid "illegal rule"
+msgstr "非法规则"
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "Point error，can not calib"
+msgstr "点误差，无法校准"
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "cann't find tool node in kaanh.xml"
+msgstr "无法在 kaanh.xml 中找到工具节点"
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "calibration tool coordinate use two point"
+msgstr "标定工具坐标使用两个点"
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "Input data error, the calculation process was aborted!"
+msgstr "输入数据错误，计算过程已中止！"
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "The teaching points are in line"
+msgstr "教学点在一条直线上"
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "cann't find wobj node in kaanh.xml"
+msgstr "无法在 kaanh.xml 中找到 wobj 节点"
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "calibration wobj coordinate use tree point"
+msgstr "标定 wobj 坐标使用三个点"
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "Input data error,the calculation process was aborted!"
+msgstr "输入数据错误，计算过程已中止！"
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "calibration tool coordinate use four point"
+msgstr "标定工具坐标使用四个点"
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "The calculation process was aborted!"
+msgstr "计算过程已中止！"
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "manual set tool coordinate"
+msgstr "手动设置工具坐标"
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "set calib tool coordinate"
+msgstr "自动设置标定工具坐标"
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "model error"
+msgstr "模型错误"
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "manual set wobj coordinate"
+msgstr "手动设置工件坐标"
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "set calib wobj coordinate"
+msgstr "自动设置标定工件坐标"
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "Wobj number must less than 33"
+msgstr "Wobj 数量必须小于 33"
+
+#: ../../kaanhbot/src/calibration/calibration.cpp
+msgid "Ex_tool number must bigger than 32"
+msgstr "Ex_tool 数量必须大于 32"
+
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+msgid "ScaraModel coupling parameters is wrong"
+msgstr "ScaraModel 耦合参数错误"
+
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+msgid "This model is not currently supported"
+msgstr "当前模型暂不支持"
+
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+msgid "DH and zero backup succeeded"
+msgstr "DH 和零点备份成功"
+
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+msgid "Perform backup operations first!"
+msgstr "请先执行备份操作！"
+
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+msgid "The ee id error!"
+msgstr "ee id 错误！"
+
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+msgid "The number of points does not meet the requirements"
+msgstr "点数不满足要求"
+
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+msgid "dim error"
+msgstr "维度错误"
+
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+msgid "The size of the bit array does not meet requirements"
+msgstr "位数组大小不满足要求"
+
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+msgid "The backup data of model DH does not exist"
+msgstr "模型 DH 的备份数据不存在"
+
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+msgid "The calibration result file does not exist!"
+msgstr "标定结果文件不存在！"
+
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+msgid "Without scaraModel coupling_mat parameter"
+msgstr "缺少 scaraModel coupling_mat 参数"
+
+#: ../../kaanhbot/src/calibration/zero_calib.cpp
+msgid "CMD：ZeroCalib --ret Modified dh"
+msgstr "CMD：ZeroCalib --ret 修改后的 dh"
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "axis coupling error"
+msgstr "轴耦合错误"
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "Without WaferMachineModel DH parameters"
+msgstr "缺少 WaferMachineModel DH 参数"
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "Without ExAxisModel parameters"
+msgstr "缺少 ExAxisModel 参数"
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "Without PumaModel DH parameters"
+msgstr "缺少 PumaModel DH 参数"
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "Without UrModel parameters"
+msgstr "缺少 UrModel 参数"
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "Without ScaraModel parameters"
+msgstr "缺少 ScaraModel 参数"
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "Without DeltaModel parameters"
+msgstr "缺少 DeltaModel 参数"
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "No model node was found in xml"
+msgstr "在 xml 中未找到模型节点"
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "Wrong format of models size"
+msgstr "模型大小格式错误"
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "AbenicsModel dh parameter size error"
+msgstr "AbenicsModel dh 参数大小错误"
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "WaferMachineModel dh parameter size error"
+msgstr "WaferMachineModel dh 参数大小错误"
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "ExAxisModel dh parameter size error"
+msgstr "ExAxisModel dh 参数大小错误"
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "StandardSevenAxis dh parameter size error"
+msgstr "StandardSevenAxis dh 参数大小错误"
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "SevenAxis2Model dh parameter size error"
+msgstr "SevenAxis2Model dh 参数大小错误"
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "PumaModel dh parameter size error"
+msgstr "PumaModel dh 参数大小错误"
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "UrModel dh parameter size error"
+msgstr "UrModel dh 参数大小错误"
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "ScaraModel dh parameter size error"
+msgstr "ScaraModel dh 参数大小错误"
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "DeltaModel dh parameter size error"
+msgstr "DeltaModel dh 参数大小错误"
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "Coupling param error"
+msgstr "耦合参数错误"
+
+#: ../../kaanhbot/src/config/robotconfig.cpp
+msgid "write_dh"
+msgstr "写入 DH 参数"
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "camera id error"
+msgstr "摄像头 ID 错误"
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "connect error，please check net"
+msgstr "连接错误，请检查网络"
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Conveyor id error"
+msgstr "传送带 ID 错误"
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Queue id error"
+msgstr "队列 ID 错误"
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "queue id error"
+msgstr "队列 ID 错误"
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Conveyor id over range"
+msgstr "传送带 ID 超出范围"
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Start Conveyor '{1}'!"
+msgstr "启动传送带 '{1}'！"
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Stop Conveyor '{1}'!"
+msgstr "停止传送带 '{1}'！"
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Conveyor is running"
+msgstr "传送带正在运行"
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Set param of conveyor '{1}'"
+msgstr "设置传送带 '{1}' 参数"
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Port need big than 1024"
+msgstr "端口需要大于 1024"
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Ip error"
+msgstr "IP 错误"
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Input id over range in Trig"
+msgstr "Trig 中输入 ID 超出范围"
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Conveyor pos param error"
+msgstr "传送带位置参数错误"
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Conveyor pluse calib"
+msgstr "传送带脉冲校准"
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Photo success"
+msgstr "拍照成功"
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Photo faild"
+msgstr "拍照失败"
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Calib success"
+msgstr "校准成功"
+
+#: ../../kaanhbot/src/conveyor/conveyor_manager.cpp
+msgid "Calib faild"
+msgstr "校准失败"
+
+#: ../../kaanhbot/src/conveyor/conveyor_motion.cpp
+msgid "Conveyor is stop!"
+msgstr "传送带已停止！"
+
+#: ../../kaanhbot/src/conveyor/conveyor_motion.cpp
+msgid "con_id over range"
+msgstr "con_id 超出范围"
+
+#: ../../kaanhbot/src/conveyor/conveyor_motion.cpp
+msgid "queue_id over range"
+msgstr "queue_id 超出范围"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "project has binded external_auto_module"
+msgstr "项目已绑定 external_auto_module"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "project has binded external_auto_module auto start"
+msgstr "项目已绑定 external_auto_module 自动启动"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "new_project has binded external_auto_module"
+msgstr "new_project 已绑定 external_auto_module"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "external start load program {1}"
+msgstr "外部启动加载程序 {1}"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "external load program error"
+msgstr "外部加载程序错误"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "ref error info to modify program"
+msgstr "参考错误信息以修改程序"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "external start program error"
+msgstr "外部启动程序错误"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "ref error info to check"
+msgstr "参考错误信息以检查"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "external pause program error"
+msgstr "外部暂停程序错误"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "external unload program error"
+msgstr "外部卸载程序错误"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "external reset program error"
+msgstr "外部重置程序错误"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "project has loaded"
+msgstr "项目已加载"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "id bigger than 7 or less than 0"
+msgstr "id 大于 7 或小于 0"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "id bigger than bind_program_num"
+msgstr "id 大于 bind_program_num"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "program is running"
+msgstr "程序正在运行"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "pause singal is on"
+msgstr "暂停信号已开启"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "program unloaded or program has error ,can not start"
+msgstr "程序已卸载或程序出错，无法启动"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "robot disable"
+msgstr "机器人已禁用"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "program has not run"
+msgstr "程序尚未运行"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "program running"
+msgstr "程序正在运行"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "program running or program unloaded"
+msgstr "程序正在运行或程序已卸载"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "The program loads too frequently"
+msgstr "程序加载频率过高"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "The programid is out of range"
+msgstr "programid 超出范围"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "invalid param '{1}'"
+msgstr "无效参数 '{1}'"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "program_bind: program_id_num '{1}' bind {2}"
+msgstr "program_bind：program_id_num '{1}' 绑定 {2}"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "program_bind: program_id_num '{1}' unbind"
+msgstr "program_bind：program_id_num '{1}' 取消绑定"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "program_bind: program_id_num  unbind all"
+msgstr "program_bind：program_id_num 取消绑定全部"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "set external_auto sema signal from IO successfully"
+msgstr "已成功从 IO 设置 external_auto 信号"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "set external_auto sema signal from Modbus successfully."
+msgstr "已成功从 Modbus 设置 external_auto 信号。"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "set external_auto_pgmvel sema signal from IO successfully"
+msgstr "已成功从 IO 设置 external_auto_pgmvel 信号"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "sheild servo_confirm_sema successfully"
+msgstr "已成功屏蔽 servo_confirm_sema"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "unsheild servo_confirm_sema successfully"
+msgstr "已成功取消屏蔽 servo_confirm_sema"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "set load program is {1} when start sys at external mode"
+msgstr "在外部模式启动系统时设置加载程序为 {1}"
+
+#: ../../kaanhbot/src/external_auto/external_auto.cpp
+msgid "forbid start load program"
+msgstr "禁止启动加载程序"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "No drive configuration file found"
+msgstr "未找到驱动配置文件"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "driver_break_is_released"
+msgstr "驱动器制动已释放"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "check driver break status"
+msgstr "检查驱动器制动状态"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "The system configuration has been modified，please reboot system"
+msgstr "系统配置已修改，请重启系统"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+#: ../../kaanhbot/src/system/system.cpp
+msgid "reboot system"
+msgstr "重启系统"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "driver has error"
+msgstr "驱动器发生错误"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "check driver  status"
+msgstr "检查驱动器状态"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "driver config error"
+msgstr "驱动器配置错误"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "check xml driver config"
+msgstr "检查 XML 驱动配置"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "EthercatDriver init error"
+msgstr "EthercatDriver 初始化错误"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "The synchronization period or interval is incorrectly set"
+msgstr "同步周期或间隔设置不正确"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid ""
+"Synchronization cycle value should not be less than 0.1ms; The interval "
+"cannot be less than 0.1 times of the synchronization period and cannot be "
+"greater than 0.99 times"
+msgstr ""
+"同步周期值不得小于 0.1 毫秒；间隔不得小于同步周期的 0.1 倍，且不得大于 0.99 "
+"倍"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "driver_has_error"
+msgstr "驱动器有错误"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "driver_err_quiry"
+msgstr "驱动器错误查询"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "driver_err_clean"
+msgstr "驱动器错误清除"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "motion_id '{1}' out of range"
+msgstr "电机号 '{1}' 超出范围"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "motion_id '{1}' break release successfully"
+msgstr "电机号 '{1}' 制动释放成功"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "motion_id '{1}' break release failed"
+msgstr "电机号 '{1}' 制动释放失败"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "motion_id '{1}' break recover successfully"
+msgstr "电机号 '{1}' 制动恢复成功"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "motion_id '{1}' break recover failed"
+msgstr "电机号 '{1}' 制动恢复失败"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "motor {1} :This feature is not currently supported for this drive model"
+msgstr "电机 {1}：该驱动型号当前不支持此功能"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "motion_id '{1}' is enabled ,cannot clean encoder"
+msgstr "电机号 '{1}' 已启用，无法清除编码器"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "motion_id '{1}' encoder clean successfully"
+msgstr "电机号 '{1}' 编码器清除成功"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "get sdo val not execute"
+msgstr "获取 SDO 值未执行"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "motion_id '{1}' sdo index out of range"
+msgstr "电机号 '{1}' 的 SDO 索引超出范围"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "motion_id '{1}' is enabled ,cannot set sdo val"
+msgstr "电机号 '{1}' 已启用，无法设置 SDO 值"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "set sdo val not execute"
+msgstr "设置 SDO 值未执行"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "motion_id '{1}' set sdo val successfully"
+msgstr "电机号'{1}' 设置 SDO 值成功"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "The slave station number exceeds the limit"
+msgstr "从站号超出限制"
+
+#: ../../kaanhbot/src/functional/driver.cpp
+msgid "Please restart the program"
+msgstr "请重启程序"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "file or directory '{1}' doesn't exist"
+msgstr "文件或目录 '{1}' 不存在"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal operation"
+msgstr "非法操作"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+#: ../../kaanhbot/src/system/system.cpp
+msgid "'{1}' is not a regular file"
+msgstr "'{1}' 不是普通文件"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "'{1}' is not a directory"
+msgstr "'{1}' 不是目录"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "'{1}' doesn't exist"
+msgstr "'{1}' 不存在"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "'{1}' has already exists"
+msgstr "'{1}' 已存在"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "'{1}' open failed"
+msgstr "'{1}' 打开失败"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "'{1}' write failed"
+msgstr "'{1}' 写入失败"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "'{1}' delete failed"
+msgstr "'{1}' 删除失败"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "'{1}' rename failed"
+msgstr "'{1}' 重命名失败"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "parent path '{1}' doesn't exist"
+msgstr "父路径 '{1}' 不存在"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "directory '{1}' has already existed"
+msgstr "目录 '{1}' 已存在"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "directory '{1}' create failed"
+msgstr "目录 '{1}' 创建失败"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "directory '{1}' delete failed"
+msgstr "目录 '{1}' 删除失败"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "directory '{1}' rename failed"
+msgstr "目录 '{1}' 重命名失败"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "source must be directory or regular file"
+msgstr "源必须是目录或普通文件"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "'{1}' copy and paste failed"
+msgstr "'{1}' 复制粘贴失败"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "'{1}' cut failed"
+msgstr "'{1}' 剪切失败"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "content format error"
+msgstr "内容格式错误"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "create file '{1}'"
+msgstr "创建文件 '{1}'"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "remove file '{1}'"
+msgstr "删除文件 '{1}'"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "modify file '{1}'"
+msgstr "修改文件 '{1}'"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "rename file '{1}' to '{2}'"
+msgstr "将文件 '{1}' 重命名为 '{2}'"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "create directory '{1}'"
+msgstr "创建目录 '{1}'"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "remove directory '{1}'"
+msgstr "删除目录 '{1}'"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "rename directory '{1}' to '{2}'"
+msgstr "将目录 '{1}' 重命名为 '{2}'"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "copy '{1}' to directory '{2}'"
+msgstr "复制 '{1}' 到目录 '{2}'"
+
+#: ../../kaanhbot/src/functional/file_operator.cpp
+msgid "cut '{1}' to directory '{2}'"
+msgstr "剪切 '{1}' 到目录 '{2}'"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "open xml failed"
+msgstr "打开 XML 失败"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "Unexpected IO type"
+msgstr "非预期的 IO 类型"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "io_name size is zero "
+msgstr "io_name 大小为 0"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "io_name:{1} is wrong "
+msgstr "io_name:{1} 错误"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "save xml failed"
+msgstr "保存 XML 失败"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "num is less than 1"
+msgstr "数量小于 1"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "The number of deleted items is greater than the existing ones"
+msgstr "删除项数量大于现有数量"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "check params"
+msgstr "检查参数"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "param is wrong"
+msgstr "参数错误"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "readPdo first param out of range"
+msgstr "readPdo 第一个参数超出范围"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "slave id start from 1"
+msgstr "从站 ID 从 1 开始"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "readPdo second param out of range"
+msgstr "readPdo 第二个参数超出范围"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "cant find this pdo"
+msgstr "找不到此 pdo"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "system command execute failed '{1}'"
+msgstr "系统命令执行失败 '{1}'"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "ip 192.168.0 has used by system"
+msgstr "IP 192.168.0 已被系统使用"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "Teacher's network is not allowed to modify!"
+msgstr "不允许修改示教器网络！"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "Failed to change the ip address of the network port"
+msgstr "更改网口 IP 地址失败"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "modify robot ip {1} succussfully,network will restart"
+msgstr "修改机器人 IP {1} 成功，网络将重启"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "controller reboot"
+msgstr "控制器重启"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "unrecognized mainborad id: "
+msgstr "未识别的主板 ID："
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "networking restart"
+msgstr "网络重启"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "set start_default_pgm_speed {1} succussfully"
+msgstr "成功设置 start_default_pgm_speed {1}"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "scan xml"
+msgstr "扫描 XML"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "add  io module in xml successfully:{1}"
+msgstr "在 XML 中成功添加 IO 模块：{1}"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "delete  io failed '{1}'"
+msgstr "删除 IO 失败 '{1}'"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "delete io module in xml successfully"
+msgstr "在 XML 中成功删除 IO 模块"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "get sample period ms"
+msgstr "获取采样周期 ms"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "network file open failed"
+msgstr "网络文件打开失败"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "The network segment '{1}' is the same"
+msgstr "网段 '{1}' 相同"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "'network file open failed'"
+msgstr "'network file open failed'"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "invalid method 'DHCP'"
+msgstr "无效方法 'DHCP'"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "invalid mask '{1}'"
+msgstr "无效掩码 '{1}'"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "unknown network '{1}'"
+msgstr "未知网络 '{1}'"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "IP conflict '{1}'"
+msgstr "IP 冲突 '{1}'"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "gateway conflict '{1}'"
+msgstr "网关冲突 '{1}'"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "network file write failed"
+msgstr "网络文件写入失败"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "invalid param"
+msgstr "无效参数"
+
+#: ../../kaanhbot/src/functional/function_gather.cpp
+msgid "interface '{1}' is a unknown interface"
+msgstr "接口 '{1}' 是未知接口"
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "illegal group id '{1}'"
+msgstr "组 ID '{1}' 非法"
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "illegal channel id '{1}'"
+msgstr "通道 ID '{1}' 非法"
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+msgid "current channel is not editable"
+msgstr "当前通道不可编辑"
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+msgid "current channel can't be enforced"
+msgstr "当前通道无法强制"
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+msgid "illegal operation, channel is binded"
+msgstr "非法操作，通道已绑定"
+
+#: ../../kaanhbot/src/io/io_manager.cpp ../../kaanhbot/src/io/io_plan.cpp
+msgid "support max 32 channels"
+msgstr "最多支持 32 个通道"
+
+#: ../../kaanhbot/src/io/io_manager.cpp ../../kaanhbot/src/io/io_plan.cpp
+msgid "illegal parameters"
+msgstr "非法参数"
+
+#: ../../kaanhbot/src/io/io_manager.cpp ../../kaanhbot/src/io/io_plan.cpp
+msgid "illegal operation, channel {1} is binded"
+msgstr "非法操作，通道 {1} 已绑定"
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+msgid "output value must be greater than 0"
+msgstr "输出值必须大于 0"
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+msgid "unforce all digital io"
+msgstr "取消强制所有数字 IO"
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+msgid "description format error"
+msgstr "描述格式错误"
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+msgid "modify {1} {2} description"
+msgstr "修改 {1} {2} 描述"
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+msgid " close"
+msgstr "  关闭"
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+msgid " open"
+msgstr "  打开"
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+msgid "enforce {1} {2} {3}"
+msgstr "强制 {1} {2} {3}"
+
+#: ../../kaanhbot/src/io/io_manager.cpp
+msgid "unforce {1} {2}"
+msgstr "取消强制 {1} {2}"
+
+#: ../../kaanhbot/src/io/io_plan.cpp
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+msgid "The time parameter cannot be set to 0"
+msgstr "时间参数不能设为 0"
+
+#: ../../kaanhbot/src/io/io_plan.cpp
+msgid "illegal operation, channel has been binded"
+msgstr "非法操作，通道已绑定"
+
+#: ../../kaanhbot/src/io/io_plan.cpp
+msgid "The value cannot be less than -1"
+msgstr "值不能小于 -1"
+
+#: ../../kaanhbot/src/io/io_plan.cpp
+msgid "group index out of bounds"
+msgstr "组索引越界"
+
+#: ../../kaanhbot/src/io/io_plan.cpp
+msgid "channel index out of bounds"
+msgstr "通道索引越界"
+
+#: ../../kaanhbot/src/io/io_plan.cpp
+msgid "manual close"
+msgstr "手动关闭"
+
+#: ../../kaanhbot/src/io/io_plan.cpp
+msgid "manual open"
+msgstr "手动打开"
+
+#: ../../kaanhbot/src/log/log.cpp
+msgid "system log db may be malformed, backup and create new db instead"
+msgstr "系统日志数据库可能损坏，备份并创建新数据库"
+
+#: ../../kaanhbot/src/log/log.cpp
+msgid "'true' of 'false' required on '{1}' parameter"
+msgstr "'{1}' 参数需要 'true' 或 'false'"
+
+#: ../../kaanhbot/src/log/log.cpp
+msgid "illegal datetime format '{1}'"
+msgstr "日期时间格式非法 '{1}'"
+
+#: ../../kaanhbot/src/log/log.cpp ../../kaanhcode/src/pgm_calculator.cpp
+msgid "unrecognized symbol '{1}'"
+msgstr "未识别的符号 '{1}'"
+
+#: ../../kaanhbot/src/log/log.cpp
+msgid "illegal parameter format '{1}'"
+msgstr "参数格式非法 '{1}'"
+
+#: ../../kaanhbot/src/log/log.cpp
+msgid "integer required on 'start' and 'offset' parameter"
+msgstr "参数 'start' 和 'offset' 需要整数"
+
+#: ../../kaanhbot/src/log/log.cpp
+msgid "unsigned integer required on 'id'parameter"
+msgstr "参数 'id' 需要无符号整数"
+
+#: ../../kaanhbot/src/motion/move_find.cpp
+msgid "input id over range in mvl_find"
+msgstr "mvl_find 中输入 id 超出范围"
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "force sensor binded ee id not found"
+msgstr "找不到力传感器绑定的 ee id"
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "TIME OUT CANNOT LESS THAN 0"
+msgstr "超时不能小于 0"
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "input id over range in screw_i"
+msgstr "screw_i 中输入 id 超出范围"
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "ng signal, operation terminated"
+msgstr "NG 信号，操作终止"
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "retract distance must larger than 0"
+msgstr "回退距离必须大于 0"
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "input id over range in screw_o"
+msgstr "screw_o 中输入 id 超出范围"
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "anf ignore time must larger than 0"
+msgstr "ANF 忽略时间必须大于 0"
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "fft size must be power of 2"
+msgstr "FFT 大小必须为 2 的幂"
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "anf f upper limit must larger than 0"
+msgstr "ANF 频率上限必须大于 0"
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "anf f lower limit must larger than 0"
+msgstr "ANF 频率下限必须大于 0"
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "anf f upper limit must larger than f lower limit"
+msgstr "ANF 频率上限必须大于频率下限"
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "anf window size must larger than 0"
+msgstr "ANF 窗口大小必须大于 0"
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "anf step size must larger than 0"
+msgstr "ANF 步长必须大于 0"
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "anf step size must smaller than window size"
+msgstr "ANF 步长必须小于窗口大小"
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "anf center freq must larger than 0"
+msgstr "ANF 中心频率必须大于 0"
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "anf bandwidth must larger than 0"
+msgstr "ANF 带宽必须大于 0"
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "anf bandwidth must smaller than 1"
+msgstr "ANF 带宽必须小于 1"
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "input id over range in screw_if"
+msgstr "screw_if 中输入 id 超出范围"
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "retract distance cannot less than 0"
+msgstr "回退距离不能小于 0"
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "input id over range in screw_v"
+msgstr "screw_v 中输入 id 超出范围"
+
+#: ../../kaanhbot/src/motion/screw_io.cpp
+msgid "delay distance cannot less than 0"
+msgstr "延迟距离不能小于 0"
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "x_num/y_num/z_num/disc_num is lower or queal zero!"
+msgstr "x_num/y_num/z_num/disc_num 小于或等于零！"
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "A point does not need to be palletized!"
+msgstr "A 点不需要码垛！"
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "Point latitude anomaly!"
+msgstr "点维度异常！"
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "The latitude of the end point of palletizing is abnormal!"
+msgstr "码垛终点的纬度异常！"
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "The tool job number at the Px point is different from P0!"
+msgstr "Px 点的工具编号与 P0 不同！"
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "Failed to solve the center and radius"
+msgstr "求解圆心和半径失败"
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "This palletizing type does not support initialization circles"
+msgstr "该码垛类型不支持初始化圆"
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "type error"
+msgstr "类型错误"
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "Palletizing data not found!"
+msgstr "未找到码垛数据！"
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "getPalletPos error: {1}"
+msgstr "getPalletPos 错误：{1}"
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "Get successfully"
+msgstr "获取成功"
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "'{1}' pallet does not exist"
+msgstr "码垛 '{1}' 不存在"
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "current pallet nums is more than 10"
+msgstr "当前码垛数量超过 10"
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "{1} pallet already exists"
+msgstr "码垛 {1} 已存在"
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "New successfully"
+msgstr "新建成功"
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "Save successfully"
+msgstr "保存成功"
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "{1} pallet does not exist"
+msgstr "码垛 {1} 不存在"
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "At least one palletizing file is required"
+msgstr "至少需要一个码垛文件"
+
+#: ../../kaanhbot/src/package/pallet_3.cpp
+msgid "Delete successfully"
+msgstr "删除成功"
+
+#: ../../kaanhbot/src/package/pkg_manager.cpp
+msgid "There exists a template named {1}"
+msgstr "已存在名为 {1} 的模板"
+
+#: ../../kaanhbot/src/package/pkg_manager.cpp
+msgid "There is no subfunction with the same name as the expected template"
+msgstr "没有与预期模板同名的子函数"
+
+#: ../../kaanhbot/src/package/pkg_manager.cpp
+msgid "System error, cannot open file"
+msgstr "系统错误，无法打开文件"
+
+#: ../../kaanhbot/src/package/pkg_manager.cpp
+msgid "Add program template{1}"
+msgstr "添加程序模板 {1}"
+
+#: ../../kaanhbot/src/package/pkg_manager.cpp
+msgid "delete program template{1}"
+msgstr "删除程序模板 {1}"
+
+#: ../../kaanhbot/src/package/pkg_manager.cpp
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "there is no project or program loaded"
+msgstr "没有加载项目或程序"
+
+#: ../../kaanhbot/src/package/pkg_manager.cpp
+msgid "There exists a src named {1}"
+msgstr "已存在名为 {1} 的 src"
+
+#: ../../kaanhbot/src/package/pkg_manager.cpp
+msgid "insert pgm template'{1}' to program '{2}'"
+msgstr "将程序模板 '{1}' 插入到程序 '{2}'"
+
+#: ../../kaanhbot/src/package/traj_fc.cpp
+msgid "can't find trajextract0.txt"
+msgstr "找不到 trajextract0.txt"
+
+#: ../../kaanhbot/src/package/traj_fc.cpp
+msgid "not set fcrange"
+msgstr "未设置 fcrange"
+
+#: ../../kaanhbot/src/package/traj_fc.cpp
+msgid "not set program name"
+msgstr "未设置程序名称"
+
+#: ../../kaanhbot/src/package/traj_fc.cpp
+msgid "not set space of time "
+msgstr "未设置时间间隔"
+
+#: ../../kaanhbot/src/package/traj_fc.cpp
+msgid "not set distance"
+msgstr "未设置距离"
+
+#: ../../kaanhbot/src/protocol/modbus_rtu_poll.cpp
+msgid "The modbus slave station {1} address is empty!"
+msgstr "Modbus 从站 {1} 地址为空！"
+
+#: ../../kaanhbot/src/protocol/modbus_rtu_poll.cpp
+msgid "The connection to modbus slave station {1} failed!"
+msgstr "连接到 Modbus 从站 {1} 失败！"
+
+#: ../../kaanhbot/src/protocol/modbus_rtu_poll.cpp
+msgid "disconnected, reconnecting..."
+msgstr "已断开，正在重连..."
+
+#: ../../kaanhbot/src/protocol/modbus_rtu_poll.cpp
+msgid "The register address does not exist"
+msgstr "寄存器地址不存在"
+
+#: ../../kaanhbot/src/protocol/modbus_rtu_poll.cpp
+msgid "The slave id does not exist "
+msgstr "从站 ID 不存在"
+
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+msgid "modbus tcp server is not started"
+msgstr "Modbus TCP 服务器未启动"
+
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+msgid "can't change, current node is system node"
+msgstr "无法更改，当前节点为系统节点"
+
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+msgid "failed to start modbus tcp server -- {1}"
+msgstr "启动 Modbus TCP 服务器失败 -- {1}"
+
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+msgid "A maximum of 10 can be written simultaneously"
+msgstr "最多同时写入 10 个"
+
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+msgid "modbus tcp write only nodes have been reset"
+msgstr "Modbus TCP 只写节点已重置"
+
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+msgid "modbus tcp read only nodes have been reset"
+msgstr "Modbus TCP 只读节点已重置"
+
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+msgid "modbus tcp write read nodes have been reset"
+msgstr "Modbus TCP 读写节点已重置"
+
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+msgid "modify {1} description"
+msgstr "修改 {1} 描述"
+
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+msgid "illegal operation, node is not editable"
+msgstr "非法操作，节点不可编辑"
+
+#: ../../kaanhbot/src/protocol/modbus_tcp_server.cpp
+msgid "id overrun"
+msgstr "ID 溢出"
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "'start' can't be negative"
+msgstr "'start' 不能为负"
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "'start' can't be bigger than str size"
+msgstr "'start' 不能大于字符串长度"
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "'pos' can't be negative"
+msgstr "'pos' 不能为负"
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "'pos' can't be bigger than str size"
+msgstr "'pos' 不能大于字符串长度"
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "one dec, hex and bin supported"
+msgstr "支持十进制、十六进制和二进制"
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "string to number failed"
+msgstr "字符串转数字失败"
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "negative number is not supported in base 16 or base 2"
+msgstr "十六进制或二进制不支持负数"
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "'precision' must be positive"
+msgstr "'precision' 必须为正数"
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "'length' can't be negative"
+msgstr "'length' 不能为负"
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "find failed"
+msgstr "查找失败"
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "match failed"
+msgstr "匹配失败"
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "can't change when connected"
+msgstr "连接时无法更改"
+
+#: ../../kaanhbot/src/protocol/socket_wrapper.cpp
+msgid "connection is not established or has losed"
+msgstr "连接未建立或已丢失"
+
+#: ../../kaanhbot/src/robot/robot.cpp
+msgid "illegal reciving command in Robot module"
+msgstr "Robot 模块中收到非法命令"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "user is none"
+msgstr "用户为空"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "Teacher Emergency"
+msgstr "示教器急停"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "check penda Emergency"
+msgstr "检查示教器急停"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "External Emergency"
+msgstr "外部急停"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "check external Emergency"
+msgstr "检查外部急停"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "Raster is triggered"
+msgstr "光栅被触发"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "check raster io"
+msgstr "检查光栅 IO"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "Gate is triggered"
+msgstr "安全门被触发"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "check gate io"
+msgstr "检查安全门 IO"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "lose ethercat slave connection"
+msgstr "EtherCAT 从站连接丢失"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "check ethercat net cable"
+msgstr "检查 EtherCAT 网线"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "driver STO is triggered"
+msgstr "驱动器 STO 被触发"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "check driver Sto"
+msgstr "检查驱动器 STO"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "modbus_connect_is_lost"
+msgstr "Modbus 连接丢失"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "check modbus connect"
+msgstr "检查 Modbus 连接"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "two objects both in interference area"
+msgstr "两个物体均在干涉区"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "waiting one boject go out"
+msgstr "等待一个物体离开"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "enable command overtime"
+msgstr "使能命令超时"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "check driver status"
+msgstr "检查驱动器状态"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "slave config is not match current device"
+msgstr "从站配置与当前设备不匹配"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "check xml config and slave device"
+msgstr "检查 XML 配置和从站设备"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "Some virtual slave exist, but not all"
+msgstr "存在部分虚拟从站，并非全部"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "auto_en"
+msgstr "自动使能"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "auto_ds"
+msgstr "自动禁用"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "manual_en"
+msgstr "手动使能"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "manual_ds"
+msgstr "手动禁用"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "shield --gate"
+msgstr "屏蔽 -- 安全门"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "shield --raster"
+msgstr "屏蔽 -- 光栅"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "shield --modbus_disconnect_alarm"
+msgstr "屏蔽 -- Modbus 断线报警"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "unshield --gate"
+msgstr "取消屏蔽 -- 安全门"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "unshield --raster"
+msgstr "取消屏蔽 -- 光栅"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "unshield --modbus_disconnect_alarm"
+msgstr "取消屏蔽 -- Modbus 断线报警"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "tool num out of range"
+msgstr "工具编号超出范围"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "wobj num out of range"
+msgstr "工件坐标系编号超出范围"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "set pose sema param"
+msgstr "设置位姿信号参数"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "set force sensor sema param"
+msgstr "设置力传感器信号参数"
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "The slave station is disconnected:"
+msgstr "从站已断开："
+
+#: ../../kaanhbot/src/robot/system_sema.cpp
+msgid "The slave station status changed:"
+msgstr "从站状态已改变："
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "The groupid of modbus is incorrect."
+msgstr "Modbus 的 groupid 不正确。"
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "The NodeType of modbus is incorrect."
+msgstr "Modbus 的 NodeType 不正确。"
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "there is no semaphore named '{1}'"
+msgstr "没有名为 '{1}' 的信号量"
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "current semaphore doesn't support change binding"
+msgstr "当前信号量不支持更改绑定"
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "bind failed, choosen channel has been binded"
+msgstr "绑定失败，所选通道已被绑定"
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "signal type not supported"
+msgstr "不支持该信号类型"
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "bind input semaphore '{1}' to channel {2}"
+msgstr "将输入信号量 '{1}' 绑定到通道 {2}"
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "bind output semaphore '{1}' to channel {2}"
+msgstr "将输出信号量 '{1}' 绑定到通道 {2}"
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "Only the Bool signal binding IO and ModbusTcp are supported"
+msgstr "仅支持 Bool 信号绑定 IO 和 ModbusTCP"
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "Only Int signal binding ModbusTcp is supported"
+msgstr "仅支持 Int 信号绑定 ModbusTCP"
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "unbind input semaphore '{1}' from channel {2}"
+msgstr "将输入信号量 '{1}' 从通道 {2} 解绑"
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "unbind output semaphore '{1}' from channel {2}"
+msgstr "将输出信号量 '{1}' 从通道 {2} 解绑"
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "The I/O signal of type Int is not supported"
+msgstr "不支持 Int 类型的 I/O 信号"
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "The I/O signal of type Float is not supported"
+msgstr "不支持 Float 类型的 I/O 信号"
+
+#: ../../kaanhbot/src/semaphore/sema_manager.cpp
+msgid "Unsupported signal type"
+msgstr "不支持的信号类型"
+
+#: ../../kaanhbot/src/system/about.cpp
+msgid "{1}  version in xml not match running. xml:{2}库 :{3}"
+msgstr "{1} 版本在 xml 中与运行时不匹配。xml:{2} 库:{3}"
+
+#: ../../kaanhbot/src/system/about.cpp
+msgid "{1}  description in xml not match running. xml:{2}runing :{3}"
+msgstr "{1} 描述在 xml 中与运行时不匹配。xml:{2} 运行时:{3}"
+
+#: ../../kaanhbot/src/system/about.cpp
+msgid "About module _system_version_vec config error in xml"
+msgstr "About 模块中 _system_version_vec 配置错误（xml）"
+
+#: ../../kaanhbot/src/system/about.cpp
+msgid "name dumplicated"
+msgstr "名称重复"
+
+#: ../../kaanhbot/src/system/about.cpp
+msgid "illegal parameter"
+msgstr "非法参数"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "Project"
+msgstr "项目"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "ErrorCode"
+msgstr "错误代码"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "change system time"
+msgstr "更改系统时间"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "reset language to '{1}'"
+msgstr "将语言重置为 '{1}'"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "'reboot' is not supported"
+msgstr "不支持 'reboot'"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "The directory of U-disk doesn't exist!"
+msgstr "U 盘目录不存在！"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "cannot find u-disk!"
+msgstr "找不到 U 盘！"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "failed to query!"
+msgstr "查询失败！"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "clear successfully!"
+msgstr "清除成功！"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "failed to clear!"
+msgstr "清除失败！"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "failed to find directory:'{1}'!"
+msgstr "找不到目录：'{1}'！"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "cannot find {1}!"
+msgstr "找不到 {1}！"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "The pathname is invalid!"
+msgstr "路径名无效！"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "The {1} is not a folder!"
+msgstr "{1} 不是文件夹！"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "Successful replication!"
+msgstr "复制成功！"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "{1} already exists!"
+msgstr "{1} 已存在！"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "{1} cannot be changed!"
+msgstr "{1} 无法更改！"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "Rename/Move successfully!"
+msgstr "重命名/移动成功！"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "{1} cannot be deleted!"
+msgstr "{1} 无法删除！"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "delete successfully!"
+msgstr "删除成功！"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "Successfully transmitted!"
+msgstr "传输成功！"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "File'{1}' doesn't existed!"
+msgstr "文件 '{1}' 不存在！"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "File checked!"
+msgstr "文件已检查！"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "File corrupted!"
+msgstr "文件损坏！"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "Failed to open file '{1}'!"
+msgstr "打开文件 '{1}' 失败！"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "failed to create directory:'{1}'!"
+msgstr "创建目录 '{1}' 失败！"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "successfully export the system log"
+msgstr "成功导出系统日志"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "failed to export the system log"
+msgstr "导出系统日志失败"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "successful delete the system log"
+msgstr "成功删除系统日志"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "failed to delete the system log"
+msgstr "删除系统日志失败"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "system time reset"
+msgstr "系统时间已重置"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "file '{1}' doesn't exist"
+msgstr "文件 '{1}' 不存在"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "'{1}' is exist and cannot be removed"
+msgstr "'{1}' 已存在且无法删除"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "directory '{1}' doesn't exist"
+msgstr "目录 '{1}' 不存在"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "failed to create directory '{1}'"
+msgstr "创建目录 '{1}' 失败"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "successfully import projects"
+msgstr "成功导入项目"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "failed to import projects"
+msgstr "导入项目失败"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "import projects: "
+msgstr "导入项目："
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "failed to export projects"
+msgstr "导出项目失败"
+
+#: ../../kaanhbot/src/system/system.cpp
+msgid "successfully export projects"
+msgstr "成功导出项目"
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "invalid user name '{1}'"
+msgstr "无效的用户名 '{1}'"
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "Operator"
+msgstr "操作员"
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "Engineer"
+msgstr "工程师"
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "Administrator"
+msgstr "管理员"
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "Manufacturer"
+msgstr "厂家"
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "Developer"
+msgstr "开发者"
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "None"
+msgstr "无"
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "a user has logged in currently, please logout first"
+msgstr "当前已有用户登录，请先注销"
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "please select a legal user"
+msgstr "请选择一个合法用户"
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "wrong password"
+msgstr "密码错误"
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid " {1} login"
+msgstr "{1} 登录"
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "{1} logout"
+msgstr "{1} 注销"
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "{1} can't reset password"
+msgstr "{1} 不能重置密码"
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "illegal reset password"
+msgstr "非法重置密码"
+
+#: ../../kaanhbot/src/user/user_management.cpp
+msgid "{1} reset {2} password"
+msgstr "{1} 重置 {2} 的密码"
+
+#: ../../kaanhbot/src/utility/kaanh.cpp
+msgid "Motor{1},Slave{2}"
+msgstr "电机 {1}，从站 {2}"
+
+#: ../../kaanhbot/src/utility/kaanh.cpp
+msgid "set home position"
+msgstr "设置零点位置"
+
+#: ../../kaanhbot/src/utility/kaanh.cpp
+msgid "savehome failed, please make sure robot is disabled!"
+msgstr "保存零点失败，请确保机器人已禁用！"
+
+#: ../../kaanhbot/src/utility/kaanh.cpp
+msgid "cs is running, please stop the cs using cs_stop!"
+msgstr "连续伺服正在运行，请使用 cs_stop 停止！"
+
+#: ../../kaanhbot/src/utility/kaanh.cpp
+msgid "Savexml failed, please check input parameter!"
+msgstr "保存 XML 失败，请检查输入参数！"
+
+#: ../../kaanhbot/src/utility/kaanh.cpp
+msgid "save xml"
+msgstr "保存 XML"
+
+#: ../../kaanhbot/src/utility/kaanh.cpp
+msgid "set xml"
+msgstr "设置 XML"
+
+#: ../../kaanhbot/src/utility/kaanh.cpp
+msgid "Tool dim not match to model"
+msgstr "工具维度与模型不匹配"
+
+#: ../../kaanhbot/src/utility/kaanh.cpp
+msgid "Wobj dim not match to model"
+msgstr "工件坐标系维度与模型不匹配"
+
+#: ../../kaanhbot/src/utility/kaanh.cpp
+msgid "value dim error"
+msgstr "值维度错误"
+
+#: ../../kaanhbot/src/utility/kaanh.cpp
+msgid "value type error"
+msgstr "值类型错误"
+
+#: ../../kaanhbot/src/utility/kaanh.cpp
+msgid "set dh"
+msgstr "设置 DH 参数"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "noe-zero dimension required"
+msgstr "需要非零维度"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "array required"
+msgstr "需要数组"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "illegal string value access"
+msgstr "非法字符串值访问"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "array index out of bounds"
+msgstr "数组索引越界"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "class type required"
+msgstr "需要类类型"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "can't cast from '{1}' to '{2}'"
+msgstr "无法从 '{1}' 转换为 '{2}'"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "illegal value initialization for array"
+msgstr "数组的值初始化非法"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "array items is not all the same type"
+msgstr "数组项类型不完全相同"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "member count incompatible"
+msgstr "成员数量不兼容"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "type '{1}' is incompatible with member type '{2}' of class '{3}'"
+msgstr "类型 '{1}' 与类 '{3}' 的成员类型 '{2}' 不兼容"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "class required"
+msgstr "需要类"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "non-null rvalue required"
+msgstr "需要非空右值"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "can't convert type '{1}' to '{2}' in assignment"
+msgstr "赋值时无法将类型 '{1}' 转换为 '{2}'"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "bad call of funciton '{1}'"
+msgstr "函数 '{1}' 调用错误"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "class '{1}' lvalue required"
+msgstr "需要类 '{1}' 的左值"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "bad call of member function '{1}'"
+msgstr "成员函数 '{1}' 调用错误"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "unsupported unary operator '{1}'"
+msgstr "不支持的一元运算符 '{1}'"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "bad call of operator '{1}'"
+msgstr "运算符 '{1}' 调用错误"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "unsupported binary operator '{1}'"
+msgstr "不支持的二元运算符 '{1}'"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "variable pointer is null"
+msgstr "变量指针为空"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "variable '{1}' duplicated in namespace '{2}'"
+msgstr "变量 '{1}' 在命名空间 '{2}' 中重复"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "variable '{1}' doesn't exist in namespace '{2}'"
+msgstr "变量 '{1}' 在命名空间 '{2}' 中不存在"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "variable named '{1}' already exists in namespace '{2}'"
+msgstr "名为 '{1}' 的变量已在命名空间 '{2}' 中存在"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "non-null namespace pointer required"
+msgstr "需要非空命名空间指针"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "namespace named '{1}' duplicated"
+msgstr "名为 '{1}' 的命名空间重复"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "namespace named '{1}' doesn't exist"
+msgstr "名为 '{1}' 的命名空间不存在"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "stack is empty"
+msgstr "栈为空"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "too many initializers for '{1}'"
+msgstr "为 '{1}' 提供的初始值过多"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "array index must be positive"
+msgstr "数组索引必须为正数"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "bad call of function '{1}'"
+msgstr "函数 '{1}' 调用错误"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "type '{1}' has no member or function named '{2}'"
+msgstr "类型 '{1}' 没有名为 '{2}' 的成员或函数"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "class '{1}' has no member or function named '{2}'"
+msgstr "类 '{1}' 没有名为 '{2}' 的成员或函数"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "type '{1}' is not array"
+msgstr "类型 '{1}' 不是数组"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "array index must be integer"
+msgstr "数组索引必须为整数"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "can't convert '{1}' to '{2}' in assignment"
+msgstr "赋值时无法将 '{1}' 转换为 '{2}'"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "no match for operator '{1}' (operand types are '{2}' and '{3}')"
+msgstr "没有匹配的运算符 '{1}'（操作数类型为 '{2}' 和 '{3}'）"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "no match for operator '{1}' (operand types is '{2}')"
+msgstr "没有匹配的运算符 '{1}'（操作数类型为 '{2}'）"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "no match for operator '{1}' (operand types is '{2}'"
+msgstr "没有匹配的运算符 '{1}'（操作数类型为 '{2}'）"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "dividend can not be negative for operator '%'"
+msgstr "运算符 '%' 的被除数不能为负"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "divisor must be positive for operator '%'"
+msgstr "运算符 '%' 的除数必须为正"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "left shfit count can not be negative"
+msgstr "左移位数不能为负"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "right shfit count can not be negative"
+msgstr "右移位数不能为负"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "no match for operator '~' (operand type is '{1}')"
+msgstr "没有匹配的运算符 '~'（操作数类型为 '{1}'）"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "no match for operator '++' (operand type is '{1}')"
+msgstr "没有匹配的运算符 '++'（操作数类型为 '{1}'）"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "no match for operator '--' (operand type is '{1}')"
+msgstr "没有匹配的运算符 '--'（操作数类型为 '{1}'）"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "variable definition required"
+msgstr "需要变量定义"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "illegal expression '{1}'"
+msgstr "非法表达式 '{1}'"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "none empty expression required"
+msgstr "需要非空表达式"
+
+#: ../../kaanhcode/src/pgm_calculator.cpp
+msgid "illegal space stack"
+msgstr "非法空间栈"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "illegal operation -- there has project loaded"
+msgstr "非法操作 -- 已有项目加载"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't switch to backward in continuous mode"
+msgstr "连续模式下无法切换到后退"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "there has project or program loaded currently"
+msgstr "当前已有项目或程序加载"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "there has ar in system without ar exec callback"
+msgstr "系统中存在 ar 但没有 ar 执行回调"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "backward mode is not supported yet"
+msgstr "后退模式尚未支持"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "enable interrupt"
+msgstr "启用中断"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't change run mode when program is running"
+msgstr "程序运行时无法更改运行模式"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't change run direction when program is running"
+msgstr "程序运行时无法更改运行方向"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't set pc when program is running"
+msgstr "程序运行时无法设置 PC"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't reset when program is running"
+msgstr "程序运行时无法重置"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't unload when program is running"
+msgstr "程序运行时无法卸载"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't operate variable when program is running"
+msgstr "程序运行时无法操作变量"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't operate statements when program is running"
+msgstr "程序运行时无法操作语句"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't insert program when program is running"
+msgstr "程序运行时无法插入程序"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't sync arp to mrp when program is running"
+msgstr "程序运行时无法将 ARP 同步到 MRP"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "project root path '{1}' doesn't exist"
+msgstr "项目根路径 '{1}' 不存在"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "project named '{1}' has existed"
+msgstr "名为 '{1}' 的项目已存在"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "illegal name '{1}'"
+msgstr "非法名称 '{1}'"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "'main' is system key word"
+msgstr "'main' 是系统关键字"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't delete project when loaded"
+msgstr "加载时无法删除项目"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "prject named '{1}' doesn't exist"
+msgstr "名为 '{1}' 的项目不存在"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "prject named '{1}' has already existed"
+msgstr "名为 '{1}' 的项目已存在"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't rename project when loaded"
+msgstr "加载时无法重命名项目"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "project name '{1}' doesn't exist"
+msgstr "项目名称 '{1}' 不存在"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't create program when project is loaded"
+msgstr "项目加载时无法创建程序"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "program named '{1}' has already existed"
+msgstr "名为 '{1}' 的程序已存在"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't delete program when project is loaded"
+msgstr "项目加载时无法删除程序"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "can't rename program when project is loaded"
+msgstr "项目加载时无法重命名程序"
+
+#: ../../kaanhcode/src/pgm_controller.cpp
+msgid "program named '{1}' doesn't exist"
+msgstr "名为 '{1}' 的程序不存在"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal statement type id '{1}', only support 51~100"
+msgstr "非法语句类型 ID '{1}'，仅支持 51~100"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "unrecognized statement '{1}'"
+msgstr "未识别的语句 '{1}'"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal variable name '{1}'"
+msgstr "非法变量名 '{1}'"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal variable name, '{1}' is system keyword"
+msgstr "非法变量名，'{1}' 是系统关键字"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal statement line '{1}' in program '{2}'"
+msgstr "程序 '{2}' 中的语句行 '{1}' 非法"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "there is no 'FUNCTION' named '{1}' in program '{2}'"
+msgstr "程序 '{2}' 中没有名为 '{1}' 的 'FUNCTION'"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "there is no program named '{1}' in project '{2}'"
+msgstr "项目 '{2}' 中没有名为 '{1}' 的程序"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "'{1}' format error"
+msgstr "'{1}' 格式错误"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "redefinition of 'MAIN'{1}"
+msgstr "'MAIN' 重复定义 {1}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "redefinition of 'FUNCTION {1}'{2}"
+msgstr "'FUNCTION {1}' 重复定义 {2}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "LABEL '{1}' already exists{2}"
+msgstr "LABEL '{1}' 已存在 {2}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal project name '{1}'"
+msgstr "非法项目名 '{1}'"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "{1}{2}"
+msgstr "{1}{2}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal program name '{1}'"
+msgstr "非法程序名 '{1}'"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "program name can't be same with project name"
+msgstr "程序名不能与项目名相同"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "please contain a function at least in source file -- src file '{1}'"
+msgstr "源文件中至少包含一个函数 -- src 文件 '{1}'"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "missing 'MAIN' statement in project '{1}'"
+msgstr "项目 '{1}' 中缺少 'MAIN' 语句"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "invalid statement '{1}'{2}"
+msgstr "无效语句 '{1}'{2}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "one 'MAIN' or 'FUNCTION' required at least in program '{1}'"
+msgstr "程序 '{1}' 中至少需要一个 'MAIN' 或 'FUNCTION'"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "missing 'END_MAIN' for 'MAIN' statement{1}"
+msgstr "'MAIN' 语句缺少 'END_MAIN'{1}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "missing 'END_FUNCTION' for 'FUNCTION' statement{1}"
+msgstr "'FUNCTION' 语句缺少 'END_FUNCTION'{1}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal 'CALL', unrecognized program name '{1}'{2}"
+msgstr "非法 'CALL'，未识别的程序名 '{1}'{2}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal 'CALL', unrecognized function name '{1}' in program '{2}'{3}"
+msgstr "非法 'CALL'，程序 '{2}' 中未识别的函数名 '{1}'{3}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal 'CALL', recursive call is not supported{1}"
+msgstr "非法 'CALL'，不支持递归调用{1}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal statement '{1}'{2}"
+msgstr "非法语句 '{1}'{2}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "'ELIF' branch must be before 'ELSE' branch{1}"
+msgstr "'ELIF' 分支必须在 'ELSE' 分支之前{1}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "'IF' statement has more than 1 'ELSE' branch{1}"
+msgstr "'IF' 语句有超过 1 个 'ELSE' 分支{1}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "missing 'END_IF' for 'IF' statement{1}"
+msgstr "'IF' 语句缺少 'END_IF'{1}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "expression '{1}' can't cast to type '{2}'"
+msgstr "表达式 '{1}' 无法转换为类型 '{2}'"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "'CASE' branch must be before 'DEFAULT' branch{1}"
+msgstr "'CASE' 分支必须在 'DEFAULT' 分支之前{1}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "'SWITCH' statement has more than 1 'DEFAULT' branch{1}"
+msgstr "'SWITCH' 语句有超过 1 个 'DEFAULT' 分支{1}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "missing 'END_SWITCH' for 'SWITCH' statement{1}"
+msgstr "'SWITCH' 语句缺少 'END_SWITCH'{1}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"'SWITCH' statement must be followed by 'CASE', 'DEFAULT' or 'END_SWITCH'{1}"
+msgstr "'SWITCH' 语句后必须跟随 'CASE'、'DEFAULT' 或 'END_SWITCH'{1}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "'CASE' label '{1}' dumplicates"
+msgstr "'CASE' 标签 '{1}' 重复"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "missing 'END_WHILE' for 'WHILE' statement{1}"
+msgstr "'WHILE' 语句缺少 'END_WHILE'{1}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "missing 'END_LOOP' for 'LOOP' statement{1}"
+msgstr "'LOOP' 语句缺少 'END_LOOP'{1}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal 'CONTINUE' statement{1}"
+msgstr "非法 'CONTINUE' 语句{1}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal 'BREAK' statement{1}"
+msgstr "非法 'BREAK' 语句{1}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "unrecognized LABEL '{1}'{2}"
+msgstr "未识别的 LABEL '{1}'{2}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal 'GOTO', can't goto other branch{1}"
+msgstr "非法 'GOTO'，无法跳转到其他分支{1}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal 'GOTO' statement, can't goto other branch{1}"
+msgstr "非法 'GOTO' 语句，无法跳转到其他分支{1}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "no execute cbk for statement type id '{1}'"
+msgstr "语句类型 ID '{1}' 没有执行回调"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "no program named '{1}' in project '{2}'"
+msgstr "项目 '{2}' 中没有名为 '{1}' 的程序"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal 'CALL' statement, because program '{1}' is not loaded"
+msgstr "非法 'CALL' 语句，因为程序 '{1}' 未加载"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal 'CALL' statement, recursive call is forbidden"
+msgstr "非法 'CALL' 语句，禁止递归调用"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "statement '{1}' doesn't support backward"
+msgstr "语句 '{1}' 不支持后退"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal set PC, no program named '{1}'"
+msgstr "非法设置 PC，没有名为 '{1}' 的程序"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal set PC, program '{1}' is not loaded"
+msgstr "非法设置 PC，程序 '{1}' 未加载"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal set PC, can't set PC to empty line or comment line"
+msgstr "非法设置 PC，无法将 PC 设置为空行或注释行"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't add variable to namespace '{1}', there is no project or program loaded"
+msgstr "无法向命名空间 '{1}' 添加变量，没有加载项目或程序"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't add variable to namespace '{1}', there is no program named '{2}' in "
+"project '{3}'"
+msgstr "无法向命名空间 '{1}' 添加变量，项目 '{3}' 中没有名为 '{2}' 的程序"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "can't add variable to namespace '{1}', no program named '{2}' is loaded"
+msgstr "无法向命名空间 '{1}' 添加变量，没有加载名为 '{2}' 的程序"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't update variable in namespace '{1}', there is no project or program "
+"loaded"
+msgstr "无法更新命名空间 '{1}' 中的变量，没有加载项目或程序"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't update variable in namespace '{1}', there is no program named '{2}' in "
+"project '{3}'"
+msgstr "无法更新命名空间 '{1}' 中的变量，项目 '{3}' 中没有名为 '{2}' 的程序"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't update variable in namespace '{1}', no program named '{2}' is loaded"
+msgstr "无法更新命名空间 '{1}' 中的变量，没有加载名为 '{2}' 的程序"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't delete variable in namespace '{1}', there is no project or program "
+"loaded"
+msgstr "无法删除命名空间 '{1}' 中的变量，没有加载项目或程序"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't delete variable in namespace '{1}', there is no program named '{2}' in "
+"project '{3}'"
+msgstr "无法删除命名空间 '{1}' 中的变量，项目 '{3}' 中没有名为 '{2}' 的程序"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't delete variable in namespace '{1}', no program named '{2}' is loaded"
+msgstr "无法删除命名空间 '{1}' 中的变量，没有加载名为 '{2}' 的程序"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"variable named '{1}' in namespace '{2}' is being used in program '{3}', line "
+"{4}"
+msgstr "命名空间 '{2}' 中的变量 '{1}' 正在被程序 '{3}' 的第 {4} 行使用"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't rename variable in namespace '{1}', there is no project or program "
+"loaded"
+msgstr "无法重命名命名空间 '{1}' 中的变量，没有加载项目或程序"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't rename variable in namespace '{1}', there is no program named '{2}' in "
+"project '{3}'"
+msgstr "无法重命名命名空间 '{1}' 中的变量，项目 '{3}' 中没有名为 '{2}' 的程序"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't rename variable in namespace '{1}', no program named '{2}' is loaded"
+msgstr "无法重命名命名空间 '{1}' 中的变量，没有加载名为 '{2}' 的程序"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "no project or program is loaded"
+msgstr "没有加载项目或程序"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "program '{1}' is not loaded"
+msgstr "程序 '{1}' 未加载"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"'SWITCH' statement must be followed by 'CASE', 'DEFAULT' or 'END_SWITCH'"
+msgstr "'SWITCH' 语句后必须跟随 'CASE'、'DEFAULT' 或 'END_SWITCH'"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal insert operation"
+msgstr "非法插入操作"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal remove operation"
+msgstr "非法删除操作"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "'MAIN' can't be removed"
+msgstr "无法删除 'MAIN'"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "program must have one 'FUNCTION' or 'MAIN' at least"
+msgstr "程序至少需要一个 'FUNCTION' 或 'MAIN'"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "FUNCTION '{1}' is being called in program '{2}', line {3}"
+msgstr "FUNCTION '{1}' 正在被程序 '{2}' 的第 {3} 行调用"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "LABEL '{1}' is used in program '{2}', line {3}"
+msgstr "LABEL '{1}' 在程序 '{2}' 的第 {3} 行被使用"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal update operation"
+msgstr "非法更新操作"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal update operation, statement '{1}' can't be updated"
+msgstr "非法更新操作，语句 '{1}' 无法更新"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal update operation, incompitable statement type"
+msgstr "非法更新操作，语句类型不兼容"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"illegal update operation, FUNCTION '{1}' is used in program '{2}', line {3}"
+msgstr "非法更新操作，FUNCTION '{1}' 在程序 '{2}' 的第 {3} 行被使用"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal update operation, FUNCTION '{1}' has already existed"
+msgstr "非法更新操作，FUNCTION '{1}' 已存在"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "'CASE' label dumplicated"
+msgstr "'CASE' 标签重复"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"illegal update operation, LABEL '{1}' is used in program '{2}', line {3}"
+msgstr "非法更新操作，LABEL '{1}' 在程序 '{2}' 的第 {3} 行被使用"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "illegal comment statements operation, bad paremeter"
+msgstr "非法注释语句操作，参数错误"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "statement '{1}' is not a comment{2}"
+msgstr "语句 '{1}' 不是注释 {2}"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"there already has program named '{1}' loaded, can't insert program which "
+"name is dumplicated"
+msgstr "已加载名为 '{1}' 的程序，无法插入名称重复的程序"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't get data definition content from namespace '{1}', there is no project "
+"or program loaded"
+msgstr "无法从命名空间 '{1}' 获取数据定义内容，没有加载项目或程序"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't get data definition content from namespace '{1}', there is no program "
+"named '{2}' in project '{3}'"
+msgstr ""
+"无法从命名空间 '{1}' 获取数据定义内容，项目 '{3}' 中没有名为 '{2}' 的程序"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid ""
+"can't get data definition content from namespace '{1}', no program named "
+"'{2}' is loaded"
+msgstr "无法从命名空间 '{1}' 获取数据定义内容，没有加载名为 '{2}' 的程序"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "No project or program is loaded"
+msgstr "没有加载项目或程序"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "there is no project loaded"
+msgstr "没有加载项目"
+
+#: ../../kaanhcode/src/pgm_executer.cpp
+msgid "current statement '{1}' doesn't support break point"
+msgstr "当前语句 '{1}' 不支持断点"
+
+#~ msgid "{1} verification failed"
+#~ msgstr "{1} 验证失败"
+
+#~ msgid "get_pe error"
+#~ msgstr "get_pe 错误"
+
+#~ msgid "param parse error"
+#~ msgstr "参数解析错误"
+
+#~ msgid "The number of channel numbers exceeds the supported number"
+#~ msgstr "通道数量超过支持的数量"

@@ -1,0 +1,11 @@
+{
+  "created_utc": "2026-11-02T08:20:40.956805+00:00",
+  "previous_library_sha256": "dfc063b72b8c0e2a2fdc90951cc5d4c38b2da6bd2a02ac1fc8103d603e6291fa",
+  "new_library_sha256": "6c9c1c43079b6d4d71622a083a3480c98855a256fcb59b66e33ed7e664ba903b",
+  "protected_files_sha256": {
+    "kaanh.xml": "3d2acc870d249c5b7b75b11a3e52d06d16d307ad11cfa7ab8b58dad40c0b5e33",
+    "ethercat.xml": "43647d4983b30ec5336712f22851821e7ced9875dd7de54fba2c4510e2ea54d3",
+    "kaanhbin": "4f0690d769d225d6888ad0433f945ec0592b4eefd72374fececc60f70a5fd820",
+    "kaanhbin.original": "c01c96665dcaf9f5dd2559a5d45a8b4760d3f2af6fccd3d911aae72f4f6f13ad"
+  }
+}

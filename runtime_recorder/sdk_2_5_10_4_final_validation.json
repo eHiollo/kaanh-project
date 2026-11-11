@@ -1,0 +1,24 @@
+{
+  "file": "/home/kaanh/Desktop/kaanh-project/log/robot_state/2026-11-09_16-33-42.973+0800-p384753-n8862998378568-0000.rlog",
+  "samples": 250,
+  "sdk": "2.5.10.4",
+  "complete": true,
+  "issue": "",
+  "summary": {
+    "attempted": 250,
+    "dropped": 0,
+    "last_cycle": 7969,
+    "reason": "disconnected",
+    "session_id": "2026-11-09_16-33-42.973+0800-p384753-n8862998378568",
+    "written": 250
+  },
+  "interval_ms": {
+    "median": 4.000407,
+    "max": 4.134166
+  },
+  "axis_counts": [
+    12
+  ],
+  "measured_hz": 249.9741487577607,
+  "controller_error": -506
+}

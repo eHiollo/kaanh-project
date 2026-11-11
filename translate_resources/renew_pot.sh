@@ -1,0 +1,1 @@
+xgettext --language=C++ --keyword=TR_STR:1 --keyword=CTRL_TR:1 --from-code=UTF-8 -o controller.pot $(find ../../kaanh ../../kaanhbot ../../kaanhcode  -name "*.cpp" -o -name "*.hpp") --add-location=file --sort-by-file
