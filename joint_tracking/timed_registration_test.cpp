@@ -42,6 +42,7 @@ int main(int argc,char** argv){try{
     for(auto& plan:cs.planRoot().planPool()){
         if(plan.command().name()=="timed_aj"){
             plan.parse("timed_aj");
+            require(plan.uint64Param("stream_id")==0,"task numbering must be automatic by default");
             require(plan.doubleParam("omega")==25&&plan.doubleParam("velocity_ff")==.8&&plan.doubleParam("velocity_bandwidth")==3&&plan.doubleParam("terminal_ff_time")==.04,"upstream default must match hardware-selected A");
             require(plan.doubleParam("delay")==.04&&plan.doubleParam("jerk")==5000&&plan.doubleParam("acceleration_ff")==0,"tracking limits/buffer changed");
             plan.parse("timed_aj --omega=30");
@@ -66,6 +67,7 @@ int main(int argc,char** argv){try{
     auto command=[&](const char* text){Json result;static_cast<aris::server::MiddleWare*>(shell)->executeCmd(text,[&](std::string reply){result=Json::parse(reply);},nullptr);return result;};
     auto status=command("taj_status");require(status["implementation"]=="joint_tracking.TimedAj","middleware status not intercepted");
     require(status["parameter_policy"]=="fixed_A"&&status["motion_limits"]["source"]=="fixed_A","fixed limits not visible");
+    require(status["gap_policy"]=="hold_and_resume"&&!status["waiting_for_input"].get<bool>()&&!status["final_reference_reached"].get<bool>(),"hold/resume capability/state missing");
     for(unsigned j=0;j<12;++j){
         require(std::abs(status["motion_limits"]["velocity_max_deg_s"][j].get<double>()-timed_aj::fixed_a::velocity_deg_s[j])<1e-9,"wrong fixed velocity");
         require(std::abs(status["motion_limits"]["acceleration_max_deg_s2"][j].get<double>()-225)<1e-9,"wrong fixed acceleration");

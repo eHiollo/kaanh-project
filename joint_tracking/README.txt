@@ -1,3 +1,7 @@
+当前生产timed_aj支持无限等首点、块间末点保持和续接；启动无需业务流号。
+内部编号、点号及旧缓存由控制器/客户端管理；允许块间暂停，详见FluxVLA新版接入协议.txt。
+
+外部timed_aj等待首点无超时，state=0保持当前命令位置；首点收到才开始模型时轴。
 生产timed_aj已锁定A及动态上限：每臂速度135/162°/s、加速度225°/s²、J5000，
 不再从XML/电机配置取V/A，不接受其他调参；位置与SDK保护仍有效。
 详见fixed_a.hpp；taj_status新增parameter_policy与motion_limits可查固定值。

@@ -1,3 +1,6 @@
+外部接入更新：直接timed_aj，自动内部编号；允许块间无点时保持末点并续接。
+不要只看state=3判断结束，使用final_reference_reached；详见FluxVLA新版接入协议.txt。
+
 完整30点预测：现场自回放与回初始点
 ================================
 
@@ -45,6 +48,7 @@ taj_status
 
 input_source=sample30，input_points=30；parameters显示实际参数。
 active/ready/accepting分别表示占用、RT开始、允许UDP输入。
+外部timed_aj等待首点没有超时，等待时state=0且不移动；首点收到才开始模型时轴。
 内部回放accepting始终false，避免外部包混入；结束后active=false、state=5。
 正常完成reason=0；可用received/consumed检查已送入和消费的点数，应为30。
 计划输入完成与实际运动到位不同，不按收到最后一个点就宣布机械臂停稳。

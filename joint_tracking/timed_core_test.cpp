@@ -15,6 +15,19 @@ int main(){
     require(std::abs(left.p-1)<1e-12&&std::abs(left.v-.2)<1e-12&&std::abs(left.a-.3)<1e-12,"left Hermite boundary");
     require(std::abs(right.p-2)<1e-12&&std::abs(right.v-.4)<1e-10&&std::abs(right.a-.5)<1e-9,"right Hermite boundary");
     forbid_heap=true;
+    Engine waiting;Vec initial{};initial.fill(.1);waiting.reset(initial,limits(),0);
+    for(double now:{2.004,60.,3600.}){
+        waiting.step(now);
+        require(waiting.state==Awaiting&&waiting.reason==None&&waiting.model_s==-1,"first target must have no waiting deadline");
+        require(waiting.p==initial&&waiting.v==Vec{}&&waiting.a==Vec{},"idle wait must hold the initial command");
+    }
+    Point late;late.received_ns=3600000000000LL;late.p=initial;late.final=true;
+    require(waiting.push(late)&&waiting.anchor_s==3600.,"late first target must anchor a fresh model clock");
+    waiting.step(3600.);require(waiting.state==Buffering&&std::abs(waiting.model_s+.04)<1e-9,"buffer starts at first receipt, not Plan start");
+    waiting.step(3600.08);require(waiting.state==Holding&&waiting.reason==None,"late final target must hold normally");
+    Engine cancel_wait;cancel_wait.reset(initial,limits(),0);cancel_wait.step(3600.);
+    cancel_wait.brake(ManualStop);cancel_wait.step(3600.004);
+    require(cancel_wait.state==Stopped&&cancel_wait.reason==ManualStop&&cancel_wait.p==initial,"explicit stop must work while awaiting the first target");
     for(unsigned lookahead:{1u,2u}) {
     Engine continuity;continuity.lookahead=lookahead;continuity.delay=lookahead==1?.040:.100;continuity.reset({},limits(),0);
     for(unsigned i=0;i<10;++i){Point point;point.index=i;point.p.fill(.01*std::sin(i*.3));point.final=i==9;require(continuity.push(point),"continuity input rejected");}
@@ -68,7 +81,7 @@ int main(){
     while(moving.state!=Stopped&&stop_cycles<1000){moving.step(.3+stop_cycles++*.004);for(unsigned j=0;j<axes;++j){require(std::abs(moving.a[j]-last_acc[j])<=87*.004+1e-9,"moving stop jerk");last_acc[j]=moving.a[j];}}
     require(moving.state==Stopped&&stop_cycles<500,"moving stop must finish within two seconds");
     Engine gap;gap.reset({},limits(),0);Point p;p.received_ns=1;p.index=0;require(gap.push(p),"first point");p.index=2;require(!gap.push(p)&&gap.state==Braking,"gap must brake");
-    Engine starve;starve.reset({},limits(),0);p.index=0;starve.push(p);starve.step(.2);require(starve.state==Stopped||starve.state==Braking,"underrun must brake");
+    Engine starve;starve.reset({},limits(),0);p.index=0;starve.push(p);starve.step(.2);require((starve.state==Stopped||starve.state==Braking)&&starve.reason==Underrun,"post-start underrun still brakes");
     auto slow_limits=limits();slow_limits.vmin.fill(-.2);slow_limits.vmax.fill(.2);
     for(double sign:{1.0,-1.0}){Engine ramp;ramp.reset({},slow_limits,0);unsigned ramp_sent=0;
     for(unsigned cycle=0;cycle<4000;++cycle){double now=cycle*.004;while(ramp_sent<100&&now+1e-9>=ramp_sent/30.0){Point point;point.index=ramp_sent++;point.received_ns=std::llround(point.index/30.0*1e9);point.p.fill(sign*std::min(1.9,point.index*.02));point.final=point.index==99;ramp.push(point);}ramp.step(now);for(unsigned j=0;j<axes;++j){require(std::abs(ramp.a[j])<=3.9+1e-10,"ramp acceleration");require(std::abs(ramp.v[j])<=.2+1e-8,"signed saturated ramp velocity");}}}

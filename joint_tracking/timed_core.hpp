@@ -44,6 +44,14 @@ public:
     double started_s=0,anchor_s=0,model_s=-1;
     std::uint64_t next_index=0,final_index=0,consumed=0,constraint_cycles=0;
     bool ended=false;
+    bool hold_on_gap=false,waiting_for_input=false;
+    double paused_s=0;
+    std::uint64_t hold_count=0;
+    double clock_pause_s(double now)const noexcept {
+        return paused_s+(waiting_for_input?std::max(0.0,now-hold_started_s_):0.0);
+    }
+    bool hold_transition(double now)const noexcept {return waiting_for_input&&now<hold_started_s_+hold_transition_s_;}
+    bool final_reference_reached()const noexcept {return ended&&!waiting_for_input&&state==Holding&&model_s>=final_index*input_dt;}
 
     void reset(const Vec& initial,const Limits& l,double now) noexcept {
         p=initial;v={};a={};reference=initial;reference_v={};reference_a={};limits=l;
@@ -51,10 +59,15 @@ public:
         next_index=final_index=consumed=constraint_cycles=0;ended=false;
         estimated_velocity={};estimated_acceleration={};
         terminal_ff_started_s=-1;
+        waiting_for_input=false;paused_s=0;hold_count=0;resume_node_valid_=false;
+        hold_index_=0;hold_started_s_=0;hold_start_v_={};hold_start_a_={};hold_position_={};
         jerk_limited_cycles=acceleration_limited_cycles=velocity_limited_cycles=reference_limited_cycles=0;
     }
     void brake(Reason why) noexcept {
-        if(state!=Stopped&&state!=Fault) {state=Braking;if(reason==None)reason=why;}
+        if(state!=Stopped&&state!=Fault) {
+            if(waiting_for_input){paused_s+=hold_elapsed_s_;waiting_for_input=false;}
+            state=Braking;if(reason==None)reason=why;
+        }
     }
     bool push(const Point& point) noexcept {
         if(state==Braking||state==Stopped||state==Fault||ended)return false;
@@ -73,12 +86,19 @@ public:
     }
     void step(double now) noexcept {
         if(state==Stopped||state==Fault)return;
-        if(state==Awaiting) {
-            if(now-started_s>2)brake(WaitTimeout);
-            else return;
-        }
+        // No first-target deadline. Hold the initial command until a point or
+        // an explicit stop arrives; push() anchors model time to the first point.
+        if(state==Awaiting)return;
         bool constrained=false;
         if(state!=Braking) {
+          if(waiting_for_input) {
+            hold_reference(now);
+            if(!hold_transition(now)&&next_index>hold_index_+lookahead){
+                const double shift=std::max(0.0,now-anchor_s-delay-hold_index_*input_dt);
+                anchor_s+=shift;paused_s+=shift;waiting_for_input=false;
+                resume_node_index_=hold_index_;resume_node_valid_=true;state=Tracking;
+            }
+          } else {
             model_s=now-anchor_s-delay;
             if(model_s<0) {
                 reference=points_[0].p;reference_v={};reference_a={};
@@ -87,7 +107,14 @@ public:
             } else {
                 const auto k=static_cast<std::uint64_t>(model_s/input_dt);
                 const auto need=ended?std::min(k+lookahead,final_index):k+lookahead;
-                if(next_index<=need)brake(Underrun);
+                if(next_index<=need){
+                    if(hold_on_gap&&lookahead==1){
+                        hold_index_=next_index-1;hold_position_=points_[hold_index_%window].p;
+                        for(unsigned j=0;j<axes;++j){const auto end=node(hold_index_,j);hold_start_v_[j]=end.v;hold_start_a_[j]=end.a;}
+                        hold_started_s_=anchor_s+delay+hold_index_*input_dt;
+                        waiting_for_input=true;++hold_count;hold_reference(now);
+                    }else brake(Underrun);
+                }
                 else {
                     state=Tracking;
                     const double u=std::clamp((model_s-k*input_dt)/input_dt,0.0,1.0);
@@ -99,6 +126,9 @@ public:
                     }
                 }
             }
+          }
+          if(waiting_for_input)for(unsigned j=0;j<axes;++j)
+              constrained|=reference_v[j]<limits.vmin[j]||reference_v[j]>limits.vmax[j]||reference_a[j]<limits.amin[j]||reference_a[j]>limits.amax[j];
         }
         if(constrained)++reference_limited_cycles;
         // Exact ZOH update of a critically damped two-pole velocity estimator.
@@ -181,9 +211,24 @@ public:
     }
 private:
     std::array<Point,window> points_{};
+    static constexpr double hold_transition_s_=.040;
+    std::uint64_t hold_index_=0,resume_node_index_=0;
+    bool resume_node_valid_=false;
+    double hold_started_s_=0,hold_elapsed_s_=0;
+    Vec hold_position_{},hold_start_v_{},hold_start_a_{};
+    void hold_reference(double now)noexcept {
+        state=Holding;model_s=hold_index_*input_dt;
+        hold_elapsed_s_=std::max(0.0,now-hold_started_s_);
+        const double u=std::clamp((now-hold_started_s_)/hold_transition_s_,0.0,1.0);
+        for(unsigned j=0;j<axes;++j){
+            if(u>=1){reference[j]=hold_position_[j];reference_v[j]=0;reference_a[j]=0;}
+            else {const auto r=quintic(hold_position_[j],hold_start_v_[j],hold_start_a_[j],hold_position_[j],0,0,hold_transition_s_,u);
+                reference[j]=r.p;reference_v[j]=r.v;reference_a[j]=r.a;}
+        }
+    }
     Sample node(std::uint64_t k,unsigned j) const noexcept {
         const double p0=points_[k%window].p[j];
-        if(k==0||(ended&&k==final_index))return {p0,0,0};
+        if(k==0||(ended&&k==final_index)||(resume_node_valid_&&k==resume_node_index_))return {p0,0,0};
         if(lookahead==1) {
             // Derivatives are fixed when this node arrives. Adjacent segments
             // share p/v/a without waiting for a second future point.

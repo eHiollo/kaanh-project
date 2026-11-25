@@ -23,7 +23,7 @@ class TrackingTests(unittest.TestCase):
         client=TimedJointClient(command_client=commands)
         try:
             self.assertEqual(client.start()['stream_id'],9)
-            commands.start_plan.assert_called_once_with('timed_aj --stream_id=9')
+            commands.start_plan.assert_called_once_with('timed_aj')
         finally:client.socket.close()
 
     def test_tuning_override_is_rejected_before_robot_access(self):

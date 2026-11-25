@@ -9,7 +9,7 @@ inline constexpr double velocity_ff=.8,acceleration_ff=0,bandwidth=3,terminal=.0
 inline constexpr unsigned lookahead=1;
 inline constexpr Vec velocity_deg_s={135,135,135,162,162,162,135,135,135,162,162,162};
 inline constexpr double acceleration_deg_s2=225;
-inline constexpr char command_xml[]=R"(<Command name="timed_aj"><GroupParam name="options"><Param name="stream_id" default="1"/><Param name="input_dt" default="0.033333333333333333"/><Param name="delay" default="0.040"/><Param name="lookahead" default="1"/><Param name="omega" default="25"/><Param name="jerk" default="5000"/><Param name="velocity_ff" default="0.8"/><Param name="acceleration_ff" default="0"/><Param name="velocity_bandwidth" default="3"/><Param name="terminal_ff_time" default="0.040"/><Param name="startup_ff_time" default="0"/></GroupParam></Command>)";
+inline constexpr char command_xml[]=R"(<Command name="timed_aj"><GroupParam name="options"><Param name="stream_id" default="0"/><Param name="input_dt" default="0.033333333333333333"/><Param name="delay" default="0.040"/><Param name="lookahead" default="1"/><Param name="omega" default="25"/><Param name="jerk" default="5000"/><Param name="velocity_ff" default="0.8"/><Param name="acceleration_ff" default="0"/><Param name="velocity_bandwidth" default="3"/><Param name="terminal_ff_time" default="0.040"/><Param name="startup_ff_time" default="0"/></GroupParam></Command>)";
 inline constexpr char test_command_xml[]=R"(<Command name="timed_aj_test"><GroupParam name="options"><Param name="preset" default="A"/></GroupParam></Command>)";
 
 inline bool compatible(double sample_dt,double buffer,std::uint64_t ahead,double w,double j,

@@ -40,12 +40,12 @@ class TimedJointClient:
         robot=self.commands.state()['robot_msg']
         if (robot['op_mode'],robot['activate'],robot['status'],robot['motion'])!=('Manual','Enabled','Normal','Stopped'):
             raise RuntimeError('start requires Manual / manual_en / Normal / Stopped')
-        sid=status['stream_id']+1
-        self.commands.start_plan(f'timed_aj --stream_id={sid}')
+        previous_id=status['stream_id']
+        self.commands.start_plan('timed_aj')
         for _ in range(250):
             status=self.status()
-            if status['active'] and status['ready'] and status['stream_id']==sid:
-                self.stream_id=sid;self.index=0;self.ended=False;return status
+            if status['active'] and status['ready'] and status['stream_id']>previous_id:
+                self.stream_id=status['stream_id'];self.index=0;self.ended=False;return status
             time.sleep(.02)
         raise RuntimeError('timed Plan did not start')
 
@@ -72,7 +72,7 @@ class TimedJointClient:
             if len(values)!=12 or not all(math.isfinite(x) for x in values):raise ValueError('invalid motor positions')
             near=max(abs(a-b) for a,b in zip(values,self.last_position_deg))<=position_tolerance_deg
             slow=previous is not None and max(abs(a-b)/(now-previous[0]) for a,b in zip(values,previous[1]))<=speed_tolerance_deg_s
-            if status['state']==3 and status['consumed']==self.index and near and slow:
+            if status['final_reference_reached'] and status['consumed']==self.index and near and slow:
                 if quiet_since is None:quiet_since=now
                 if now-quiet_since>=stable_s:return status
             else:quiet_since=None

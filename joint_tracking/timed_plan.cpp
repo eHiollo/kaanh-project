@@ -34,6 +34,8 @@ struct Cycle {
     std::uint64_t count=0,consumed=0,depth=0,constraints=0;
     int state=0,reason=0;double model_s=0;
     Vec reference{},p{},v{},a{},feedback{};
+    bool waiting=false,transition=false,ended=false,final_reference=false;
+    double pause_s=0;std::uint64_t holds=0;
 };
 struct Receipt { std::int64_t ns=0,end_ns=0;std::uint64_t stream=0,index=0;int accepted=0;Vec p{}; };
 struct Service {
@@ -46,6 +48,8 @@ struct Service {
     std::atomic<double> input_scale{1};
     std::atomic<double> cfg_omega{25},cfg_vf{.8},cfg_af{0},cfg_bandwidth{3},cfg_terminal{.04},cfg_startup{0},cfg_delay{.04},cfg_jerk{5000};
     std::atomic<bool> cfg_locked{true},cfg_fixed_limits{true};
+    std::atomic<bool> waiting_for_input{false},hold_transition{false},end_received{false},final_reference{false};
+    std::atomic<double> pause_s{0};std::atomic<std::uint64_t> hold_count{0};
     std::array<std::atomic<double>,axes> cfg_vmin{},cfg_vmax{},cfg_amin{},cfg_amax{},cfg_jmax{};
     std::array<std::atomic<bool>,axes> virtual_axes{};
     std::atomic<bool> all_virtual{true},any_virtual{true};
@@ -60,6 +64,13 @@ struct Service {
     Service(){Limits l;fixed_a::apply_motion_limits(l);record_limits(l);}
     void record_limits(const Limits& l){
         for(unsigned j=0;j<axes;++j){cfg_vmin[j]=l.vmin[j];cfg_vmax[j]=l.vmax[j];cfg_amin[j]=l.amin[j];cfg_amax[j]=l.amax[j];cfg_jmax[j]=l.jerk[j];}
+    }
+    // NRT only, with inbound locked. Internal session tags reject delayed old
+    // packets even if the receiver already fetched one before this cleanup.
+    void clear_pending(){
+        tail.store(head.load(),std::memory_order_release);
+        if(fd>=0){char discarded[4096];for(unsigned i=0;i<queue_capacity;++i)
+            if(recv(fd,discarded,sizeof(discarded),MSG_DONTWAIT)<0)break;}
     }
     void receive_loop() {
         char bytes[4096];std::uint64_t current=0,expected=0;
@@ -115,6 +126,10 @@ struct Service {
         for(unsigned j=0;j<axes;++j){vmin.push_back(cfg_vmin[j].load()/fixed_a::rad);vmax.push_back(cfg_vmax[j].load()/fixed_a::rad);amin.push_back(cfg_amin[j].load()/fixed_a::rad);amax.push_back(cfg_amax[j].load()/fixed_a::rad);jmax.push_back(cfg_jmax[j].load()/fixed_a::rad);}
         return Json{{"ret_code",0},{"implementation","joint_tracking.TimedAj"},{"udp_port",udp_port.load()},
             {"parameter_policy",cfg_locked.load()?"fixed_A":"test_or_init"},
+            {"gap_policy",cfg_locked.load()?"hold_and_resume":"brake"},
+            {"waiting_for_input",waiting_for_input.load()},{"hold_transition",hold_transition.load()},
+            {"end_received",end_received.load()},{"final_reference_reached",final_reference.load()},
+            {"pause_s",pause_s.load()},{"hold_count",hold_count.load()},
             {"motion_limits",{{"source",cfg_fixed_limits.load()?"fixed_A":"motor_configuration"},{"velocity_min_deg_s",vmin},{"velocity_max_deg_s",vmax},{"acceleration_min_deg_s2",amin},{"acceleration_max_deg_s2",amax},{"jerk_max_deg_s3",jmax}}},
             {"input_source",input_mode.load()==0?"udp":input_mode.load()==1?"sample30":input_mode.load()==2?"constructed_long":"init"},
             {"stop_requested",stop.load()!=None},{"input_points",input_points.load()},{"input_scale",input_scale.load()},
@@ -134,10 +149,11 @@ struct Service {
         std::ofstream out(prefix+"_cycles.csv");out<<std::setprecision(17);
         out<<"monotonic_ns,cost_ns,count,state,reason,model_s,consumed,queue_depth,constraint_cycles";
         for(auto key:{"reference","target","velocity","acceleration",all_virtual?"virtual_feedback":"actual_feedback"})for(unsigned j=0;j<axes;++j)out<<','<<key<<j;
-        out<<'\n';
+        out<<",waiting_for_input,hold_transition,end_received,final_reference_reached,pause_s,hold_count\n";
         for(unsigned i=0;i<std::min(cycle_count.load(),trace_capacity);++i){const auto& c=cycles[i];
             out<<c.ns<<','<<c.cost_ns<<','<<c.count<<','<<c.state<<','<<c.reason<<','<<c.model_s<<','<<c.consumed<<','<<c.depth<<','<<c.constraints;
-            for(auto vec:{c.reference,c.p,c.v,c.a,c.feedback})for(double value:vec)out<<','<<value;out<<'\n';}
+            for(auto vec:{c.reference,c.p,c.v,c.a,c.feedback})for(double value:vec)out<<','<<value;
+            out<<','<<c.waiting<<','<<c.transition<<','<<c.ended<<','<<c.final_reference<<','<<c.pause_s<<','<<c.holds<<'\n';}
         std::ofstream ev(prefix+"_events.csv");ev<<std::setprecision(17)<<"monotonic_ns,end_ns,stream_id,index,accepted";
         for(unsigned j=0;j<axes;++j)ev<<",pos"<<j;ev<<'\n';
         for(unsigned i=0;i<std::min(event_count.load(),event_capacity);++i){const auto& e=events[i];ev<<e.ns<<','<<e.end_ns<<','<<e.stream<<','<<e.index<<','<<e.accepted;for(double p:e.p)ev<<','<<p;ev<<'\n';}
@@ -159,7 +175,8 @@ public:
         aris::core::fromXmlString(command(),fixed_a::command_xml);
     }
     void prepareNrt() override {
-        const auto id=uint64Param("stream_id"),lookahead=uint64Param("lookahead");
+        const auto requested=uint64Param("stream_id"),lookahead=uint64Param("lookahead");
+        const auto id=requested?requested:service().last_stream.load()+1;
         const auto input_dt=doubleParam("input_dt"),delay=doubleParam("delay"),omega=doubleParam("omega"),jerk=doubleParam("jerk"),vf=doubleParam("velocity_ff"),af=doubleParam("acceleration_ff"),bandwidth=doubleParam("velocity_bandwidth"),terminal=doubleParam("terminal_ff_time"),startup=doubleParam("startup_ff_time");
         if(!fixed_a::compatible(input_dt,delay,lookahead,omega,jerk,vf,af,bandwidth,terminal,startup))
             throw std::runtime_error("timed_aj is fixed to tested A; only stream_id may vary");
@@ -178,6 +195,7 @@ protected:
         requireReady();
         auto run=std::make_shared<Runtime>();
         run->engine.lookahead=static_cast<unsigned>(lookahead);run->engine.input_dt=input_dt;run->engine.delay=delay;run->engine.omega=omega;run->engine.velocity_ff=vf;run->engine.acceleration_ff=af;run->engine.velocity_bandwidth_hz=bandwidth;run->engine.terminal_ff_time_s=terminal;run->engine.startup_ff_time_s=startup;
+        run->engine.hold_on_gap=locked;
         for(unsigned j=0;j<axes;++j){auto& m=controller()->motorPool()[j];auto& l=run->engine.limits;
             l.pmin[j]=m.minPos();l.pmax[j]=m.maxPos();
             if(!fixed_limits){l.vmin[j]=m.minVel()*.9;l.vmax[j]=m.maxVel()*.9;l.amin[j]=m.minAcc()*.9;l.amax[j]=m.maxAcc()*.9;l.jerk[j]=jerk*fixed_a::rad;}}
@@ -188,7 +206,8 @@ protected:
         run_=std::move(run);s.input_mode=0;s.input_points=0;s.input_scale=1;s.accept=false;s.ready=false;s.stop=0;s.state=Awaiting;s.reason=None;s.received=0;s.rejected=0;s.duplicates=0;s.consumed=0;s.constraint_cycles=0;
         s.cfg_omega=omega;s.cfg_vf=vf;s.cfg_af=af;s.cfg_bandwidth=bandwidth;s.cfg_terminal=terminal;s.cfg_startup=startup;s.cfg_delay=delay;s.cfg_jerk=jerk;
         s.cfg_locked=locked;s.cfg_fixed_limits=fixed_limits;s.record_limits(run_->engine.limits);
-        s.tail.store(s.head.load(),std::memory_order_release); // inactive RT + locked producer
+        s.waiting_for_input=false;s.hold_transition=false;s.end_received=false;s.final_reference=false;s.pause_s=0;s.hold_count=0;
+        s.clear_pending(); // inactive RT + locked producer; discard old targets
         s.cycle_count=0;s.event_count=0;s.model_s=-1;s.stream=id;s.last_stream=id;
         option()|=NOT_PRINT_EXECUTE_COUNT;
     }
@@ -204,8 +223,14 @@ protected:
         modelBase()->setInputPos(engine.p.data());modelBase()->setInputVel(engine.v.data());modelBase()->setInputAcc(engine.a.data());
         const int fk=modelBase()->forwardKinematics();
         s.state=engine.state;s.reason=engine.reason;s.model_s=engine.model_s;s.consumed=engine.consumed;s.constraint_cycles=engine.constraint_cycles;
-        const auto i=s.cycle_count.fetch_add(1,std::memory_order_relaxed);
-        if(i<trace_capacity){auto& c=s.cycles[i];c.ns=begin;c.count=count();c.state=engine.state;c.reason=engine.reason;c.model_s=engine.model_s;c.consumed=engine.consumed;c.depth=s.head.load()-s.tail.load();c.constraints=engine.constraint_cycles;c.reference=engine.reference;c.p=engine.p;c.v=engine.v;c.a=engine.a;for(unsigned j=0;j<axes;++j)c.feedback[j]=controller()->motorPool()[j].actualPos();c.cost_ns=clock_ns()-begin;}
+        s.waiting_for_input=engine.waiting_for_input;s.hold_transition=engine.hold_transition(begin*1e-9);
+        s.end_received=engine.ended;s.final_reference=engine.final_reference_reached();
+        s.pause_s=engine.clock_pause_s(begin*1e-9);s.hold_count=engine.hold_count;
+        // An unlimited first-point wait must not fill the bounded motion trace.
+        if(engine.state!=Awaiting||fk){
+            const auto i=s.cycle_count.fetch_add(1,std::memory_order_relaxed);
+            if(i<trace_capacity){auto& c=s.cycles[i];c.ns=begin;c.count=count();c.state=engine.state;c.reason=engine.reason;c.model_s=engine.model_s;c.consumed=engine.consumed;c.depth=s.head.load()-s.tail.load();c.constraints=engine.constraint_cycles;c.reference=engine.reference;c.p=engine.p;c.v=engine.v;c.a=engine.a;for(unsigned j=0;j<axes;++j)c.feedback[j]=controller()->motorPool()[j].actualPos();c.waiting=engine.waiting_for_input;c.transition=engine.hold_transition(begin*1e-9);c.ended=engine.ended;c.final_reference=engine.final_reference_reached();c.pause_s=engine.clock_pause_s(begin*1e-9);c.holds=engine.hold_count;c.cost_ns=clock_ns()-begin;}
+        }
         if(fk||engine.state==Fault){setErrMsgRT("timed tracking model/position limit failure");return -1002;}
         return engine.state==Stopped?0:1;
     }
@@ -215,7 +240,7 @@ public:
         Point point;for(unsigned i=0;i<16&&s.pop(point);++i)if(point.stream==s.stream.load())run_->engine.push(point);
         return advanceRT(begin);
     }
-    void collectNrt() override {auto& s=service();std::lock_guard<std::mutex> lock(s.inbound);s.accept=false;s.ready=false;s.dump();s.active=false;}
+    void collectNrt() override {auto& s=service();std::lock_guard<std::mutex> lock(s.inbound);s.accept=false;s.ready=false;s.clear_pending();s.dump();run_.reset();s.active=false;}
 };
 class TimedAjTest:public aris::core::CloneObject<TimedAjTest,TimedAj>{
 public:

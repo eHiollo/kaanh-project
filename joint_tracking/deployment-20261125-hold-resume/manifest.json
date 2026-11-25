@@ -1,0 +1,29 @@
+{
+  "parent_commit": "9cd591a40ca40a6f4bb162a738f8dff69286af72",
+  "changes": [
+    "unlimited first-target wait",
+    "fixed_A hold and resume on missing next target",
+    "explicit paused model clock and final-reference state",
+    "automatic task ID in command/client; transport tag retained to reject old packets",
+    "clear pending input on start/stop; preserve future targets across hold"
+  ],
+  "checks": {
+    "ctest": "8/8 passed including 40/1000 constructed point hold/resume and 1000 continuous points, no RT allocations",
+    "python": "13/13 passed",
+    "binary_matches_build": true
+  },
+  "limits": "fixed A unchanged; SDK protections retained",
+  "network": "unchanged loopback only",
+  "controller_restarted": false,
+  "robot_commands_sent": false,
+  "files_sha256": {
+    "joint_tracking/timed_core.hpp": "6b122ab405d59c5edf6428f337b22fed6e9419b24c17378b9cdffc93baf60757",
+    "joint_tracking/timed_core_test.cpp": "0e00f40d3d8d0ddfa6bb658a857792f8daec07231e925c57d403ed84a319942a",
+    "joint_tracking/fixed_a.hpp": "7ccf9928cd95e5f6674ae1ac2d0411f28baf8347c1b51bb88a750f5355969e2c",
+    "joint_tracking/timed_plan.cpp": "919ce29b4ca4e3e250499e0f8904ba5f1f2d9d38f95bc070bf25dfa8bf5db770",
+    "joint_tracking/timed_client.py": "6cebc061e84cde72ce2c36fe5d4c21cfa830572f32d0e085e83e04e17c54b2c6",
+    "joint_tracking/hold_resume_test.cpp": "91ed38c18e7aa54d688cc813b0d57323aaf8c0bdb31e36f12905a18b4844ac67",
+    "joint_tracking/libtimed_aj_plan.so": "68dd796beb0bae030d7dce2d0009e20986f76a65ac021ecdab84c65cccdf44c6",
+    "joint_tracking/timed_aj_upstream_protocol.zip": "0b2877ff5719ca1b709bb40b1b1293260c5a2828d3c08c190cb8fc8d7569829d"
+  }
+}
