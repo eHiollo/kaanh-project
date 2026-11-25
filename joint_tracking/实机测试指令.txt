@@ -1,0 +1,82 @@
+完整30点预测：现场自回放与回初始点
+================================
+
+入口：在项目目录 sudo ./kaanhbin。需要重启进程，旧进程不会自动加载新库/XML。
+启动不自动使能或运动。手动模式下先 manual_en，使能并确认机器人正常、停止。
+
+第一次以及每次更换对照参数前，执行：
+timed_aj_init --speed=5 --acceleration=25 --jerk=500
+
+这是回到ZIP内 initial_state.npy 的十二轴绝对关节姿态，不是机械零位。
+三个参数单位依次为 °/s、°/s²、°/s³；同时受现有XML限制约束。
+使用从当前位置到init的平滑路径，时长按距离和上述限制计算，不一步跳到init。
+等待该命令结束，再执行下面的一条回放指令：
+
+timed_aj_test --preset=B
+
+完整使用 actions_full.npy 的30个点，30Hz，每点一次，名义输入窗口1秒；
+末点在29/30秒。命令还包含40ms缓冲、受限跟踪的收敛和停止时间。
+这是原包同一块真实模型预测；原日志只执行过前20点，后10点当时未执行。
+本次按用户最新要求显式选择全部30点，不拼接、不缩放、不平移绝对关节姿态。
+没有用到夹爪值，没有夹爪IO，不需要上游、UDP发包脚本或第二个回放进程。
+回放前要求所有轴距离包内init不超过0.2°；否则提示先执行 timed_aj_init。
+原始30点与init均按“物理右臂ee0六轴、物理左臂ee1六轴”映射。
+
+对照参数只需换preset：
+timed_aj_test --preset=baseline
+timed_aj_test --preset=A
+timed_aj_test --preset=B
+timed_aj_test --preset=C
+
+baseline：ω30，速度前馈0，加速度前馈0，无带限估计/淡出。
+A：ω25，速度前馈0.8，带宽3Hz，末点淡出40ms。
+B：ω22，速度前馈0.8，带宽4Hz，末点淡出40ms。
+C：ω20，速度前馈0.9，带宽4Hz，末点淡出20ms。
+A/B/C加速度前馈均0。全部保持30Hz、40ms缓冲、原速度/加速度限制90%及J5000。
+B是测试默认；原上游接口timed_aj的默认仍保留baseline。
+每次回放结束后，再执行 timed_aj_init，可按相同起点反复比较。
+这里没有自动循环、自动回init或自动切换参数；每条运动指令由操作者显式发出。
+
+运行中查看：
+taj_status
+
+input_source=sample30，input_points=30；parameters显示实际参数。
+active/ready/accepting分别表示占用、RT开始、允许UDP输入。
+内部回放accepting始终false，避免外部包混入；结束后active=false、state=5。
+正常完成reason=0；可用received/consumed检查已送入和消费的点数，应为30。
+计划输入完成与实际运动到位不同，不按收到最后一个点就宣布机械臂停稳。
+自动结束先等命令位置/速度/加速度收敛，再执行受限制动。
+
+需要中止：
+taj_stop
+
+ACK中的stop_requested=true只表示停止请求已提交；等待active=false且机器人Stopped。
+可使用现场已有manual_stop等SDK停止机制；不关闭任何使能/位置/速度/连续性检查。
+本次未替代或重新定义现场急停。
+
+现场配置与注册
+--------------
+kaanh.xml的PlanPoolObject明确注册joint_tracking.TimedAj、TimedAjTest、TimedAjInit，
+包含三个Command及参数；AuthorityRule要求Engineer及以上、Manual/Enabled/Normal、
+无程序运行且无运动。适配库同样检查Manual/Enabled/Normal/Stopped。
+kaanhbin加载 joint_tracking/libtimed_aj_plan.so 后再加载现有登录/生产记录库。
+14个EtherCAT从站现场配置本来就全部为false，未修改标定或轴映射；
+Modbus夹爪仍为虚拟，本轮关节测试不使用夹爪IO。
+库现在接受真实轴；默认只绑定127.0.0.1:10000，不因启动或收包而自动使能。
+注册测试只解析真实XML并用离线替身接管SDK init，未初始化总线或运行现场控制器。
+
+记录
+----
+启动器创建 log/joint_tracking/<UTC时间>-<PID>/；每次命令使用新的stream_id。
+命令结束后输出stream_N_cycles.csv、stream_N_events.csv、stream_N_status.json。
+记录包括原目标、参考、命令p/v/a、实际actualPos原始采样、时间及队列/约束计数。
+内部events的monotonic_ns是目标名义30Hz时刻，end_ns是实际送入核心的RT时刻。
+真实轴列名为actual_feedback；虚拟轴仍为virtual_feedback，不混称为虚拟反馈。
+专用actualPos列没有代替生产记录器的总线/PDO有效性校验；生产记录器保持原定义。
+需要正式有效反馈时仍使用已有record_start/heartbeat/record_stop流程。
+可设置TIMED_AJ_RECORD_DIR改变本次记录位置，默认目录按进程隔离，避免覆盖重复实验。
+
+这轮完成代码、XML、部署库与离线检查；没有启动现场kaanhbin、执行manual_en、
+回init或发送任何实机目标。30点实机动态表现仍需要现场测试。
+此前offline-tracking-v1是20点及构造输入的独立历史结果，未改写成30点结果；
+检验历史源码快照可使用verify_offline.py --skip-source。

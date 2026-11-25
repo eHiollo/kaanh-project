@@ -1,11 +1,17 @@
 #!/bin/sh
-# SDK 2.5.10.6 controller with startup login and runtime recorder.
+# SDK 2.5.10.6 controller with timed joint tracking, login and recorder.
 set -eu
 project_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 controller="$project_dir/kaanhbin.sdk-2.5.10.6"
 recorder="$project_dir/startup_login/libkaanh_startup_login.so"
+tracking="$project_dir/joint_tracking/libtimed_aj_plan.so"
 [ -x "$controller" ] || { echo "Controller executable missing: $controller" >&2; exit 1; }
 [ -r "$recorder" ] || { echo "Recorder library missing: $recorder" >&2; exit 1; }
+[ -r "$tracking" ] || { echo "Timed tracking library missing: $tracking" >&2; exit 1; }
+cd -- "$project_dir"
 export KAANH_STARTUP_AUTO_LOGIN="${KAANH_STARTUP_AUTO_LOGIN:-1}"
-export LD_PRELOAD="$recorder"
+export TIMED_AJ_RECORD_DIR="${TIMED_AJ_RECORD_DIR:-$project_dir/log/joint_tracking/$(date -u +%Y%m%dT%H%M%SZ)-$$}"
+mkdir -p -- "$TIMED_AJ_RECORD_DIR"
+[ -w "$TIMED_AJ_RECORD_DIR" ] || { echo "Timed recording directory not writable: $TIMED_AJ_RECORD_DIR" >&2; exit 1; }
+export LD_PRELOAD="$tracking:$recorder"
 exec "$controller" "$@"

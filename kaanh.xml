@@ -2313,6 +2313,15 @@
                     </GroupParam>
                 </Command>
             </HandClear>
+            <joint_tracking.TimedAj name="timed_aj">
+                <Command __prop_name__="command" name="timed_aj"><GroupParam name="options"><Param name="stream_id" default="1"/><Param name="input_dt" default="0.033333333333333333"/><Param name="delay" default="0.040"/><Param name="lookahead" default="1"/><Param name="omega" default="30"/><Param name="jerk" default="5000"/><Param name="velocity_ff" default="0"/><Param name="acceleration_ff" default="0"/><Param name="velocity_bandwidth" default="0"/><Param name="terminal_ff_time" default="0"/><Param name="startup_ff_time" default="0"/></GroupParam></Command>
+            </joint_tracking.TimedAj>
+            <joint_tracking.TimedAjTest name="timed_aj_test">
+                <Command __prop_name__="command" name="timed_aj_test"><GroupParam name="options"><Param name="preset" default="B"/></GroupParam></Command>
+            </joint_tracking.TimedAjTest>
+            <joint_tracking.TimedAjInit name="timed_aj_init">
+                <Command __prop_name__="command" name="timed_aj_init"><GroupParam name="options"><Param name="speed" default="5"/><Param name="acceleration" default="25"/><Param name="jerk" default="500"/></GroupParam></Command>
+            </joint_tracking.TimedAjInit>
         </PlanPoolObject>
     </PlanRoot>
     <InterfacePoolObject __prop_name__="interface">
@@ -2362,6 +2371,9 @@
                     <AuthorityRule cmd="external_pgmvel_singal_from_bind" pass="true" rule="User::Manufacturer &amp; RobotOpMode::Manual &amp; RobotActivate::Disabled" name="外部自动模式程序速度的来源（示教器面板/Modbus）绑定" desc="厂家；手动；未使能；"/>
                     <AuthorityRule cmd="external_singal_from_bind" pass="true" rule="User::Manufacturer &amp; RobotOpMode::Manual &amp; RobotActivate::Disabled" name="外部自动模式启动停止等信号的来源（IO/Modbus）绑定" desc="厂家；手动；未使能；"/>
                     <AuthorityRule cmd="find_hole" pass="true" rule="User::Engineer &amp; RobotActivate::Enabled &amp; (!PgmState::Running) &amp; (!RobotMotion::Running)"/>
+                    <AuthorityRule cmd="timed_aj" pass="true" rule="User::Engineer &amp; RobotActivate::Enabled &amp; RobotStatus::Normal &amp; RobotOpMode::Manual &amp; (!PgmState::Running) &amp; (!RobotMotion::Running)"/>
+                    <AuthorityRule cmd="timed_aj_test" pass="true" rule="User::Engineer &amp; RobotActivate::Enabled &amp; RobotStatus::Normal &amp; RobotOpMode::Manual &amp; (!PgmState::Running) &amp; (!RobotMotion::Running)"/>
+                    <AuthorityRule cmd="timed_aj_init" pass="true" rule="User::Engineer &amp; RobotActivate::Enabled &amp; RobotStatus::Normal &amp; RobotOpMode::Manual &amp; (!PgmState::Running) &amp; (!RobotMotion::Running)"/>
                     <AuthorityRule cmd="follower_aj" pass="true" rule="User::Engineer &amp; RobotActivate::Enabled" name="sgab" desc="工程师；使能；"/>
                     <AuthorityRule cmd="follower_cart" pass="true" rule="User::Engineer &amp; RobotActivate::Enabled" name="sgab" desc="工程师；使能；"/>
                     <AuthorityRule cmd="fop_copy" pass="true" rule="User::Engineer &amp; RobotOpMode::Manual &amp; (!PgmState::Running)"/>

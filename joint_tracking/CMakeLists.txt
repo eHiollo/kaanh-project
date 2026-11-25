@@ -9,7 +9,7 @@ target_link_libraries(joint_tracking_observer PRIVATE
  /usr/kaanh/kaanh-2.5.10.6/lib/release/libkaanh_lib.so
  /usr/aris/aris-2.5.10.6/lib/release/libaris_lib.so dl)
 target_link_options(joint_tracking_observer PRIVATE -Wl,--disable-new-dtags)
-set_target_properties(joint_tracking_observer PROPERTIES BUILD_RPATH "/opt/etherlab/lib;/usr/kaanhbot/kaanhbot-2.5.10.6/lib/release;/usr/kaanh/kaanh-2.5.10.6/lib/release;/usr/aris/aris-2.5.10.6/lib/release")
+set_target_properties(joint_tracking_observer PROPERTIES BUILD_RPATH "/opt/etherlab/lib;/usr/kaanhbot/kaanhbot-2.5.10.6/lib/release;/usr/kaanh/kaanh-2.5.10.6/lib/release;/usr/aris/aris-2.5.10.6/lib/release;/usr/kaanhcode/kaanhcode-2.0.0/lib/release")
 
 add_library(timed_aj_plan SHARED timed_plan.cpp)
 target_include_directories(timed_aj_plan PRIVATE ${kaanhbot_INCLUDE_DIRS})
@@ -18,9 +18,31 @@ target_link_libraries(timed_aj_plan PRIVATE
  /usr/kaanh/kaanh-2.5.10.6/lib/release/libkaanh_lib.so
  /usr/aris/aris-2.5.10.6/lib/release/libaris_lib.so dl pthread)
 target_link_options(timed_aj_plan PRIVATE -Wl,--disable-new-dtags)
-set_target_properties(timed_aj_plan PROPERTIES BUILD_RPATH "/opt/etherlab/lib;/usr/kaanhbot/kaanhbot-2.5.10.6/lib/release;/usr/kaanh/kaanh-2.5.10.6/lib/release;/usr/aris/aris-2.5.10.6/lib/release")
+set_target_properties(timed_aj_plan PROPERTIES BUILD_RPATH "/opt/etherlab/lib;/usr/kaanhbot/kaanhbot-2.5.10.6/lib/release;/usr/kaanh/kaanh-2.5.10.6/lib/release;/usr/aris/aris-2.5.10.6/lib/release;/usr/kaanhcode/kaanhcode-2.0.0/lib/release")
 enable_testing()
 add_executable(timed_core_test timed_core_test.cpp)
 add_test(NAME timed_core COMMAND timed_core_test)
 add_executable(timed_tune timed_tune.cpp)
 add_executable(offline_tracking offline_tracking.cpp)
+
+# Registration tests use a no-op SDK init; never initialize a real or virtual bus.
+add_library(timed_offline_init SHARED ../startup_login/tests/offline_init.cpp)
+target_include_directories(timed_offline_init PRIVATE ${kaanhbot_INCLUDE_DIRS})
+add_executable(timed_registration_test timed_registration_test.cpp)
+target_include_directories(timed_registration_test PRIVATE ${kaanhbot_INCLUDE_DIRS})
+target_link_libraries(timed_registration_test PRIVATE
+ /usr/kaanhbot/kaanhbot-2.5.10.6/lib/release/libkaanhbot_lib.so
+ /usr/kaanh/kaanh-2.5.10.6/lib/release/libkaanh_lib.so
+ /usr/aris/aris-2.5.10.6/lib/release/libaris_lib.so
+ /usr/kaanhcode/kaanhcode-2.0.0/lib/release/libkaanhcode_lib.so dl)
+target_link_options(timed_registration_test PRIVATE -Wl,--disable-new-dtags)
+set_target_properties(timed_registration_test PROPERTIES BUILD_RPATH "/opt/etherlab/lib;/usr/kaanhbot/kaanhbot-2.5.10.6/lib/release;/usr/kaanh/kaanh-2.5.10.6/lib/release;/usr/aris/aris-2.5.10.6/lib/release;/usr/kaanhcode/kaanhcode-2.0.0/lib/release")
+foreach(scenario real virtual period)
+ add_test(NAME timed_registration_${scenario} COMMAND ${CMAKE_COMMAND} -E env
+  "LD_PRELOAD=$<TARGET_FILE:timed_aj_plan>:${CMAKE_CURRENT_SOURCE_DIR}/../startup_login/libkaanh_startup_login.so:$<TARGET_FILE:timed_offline_init>"
+  "KAANH_STARTUP_AUTO_LOGIN=0" "TIMED_AJ_UDP_PORT=0" "TIMED_AJ_RECORD_DIR=${CMAKE_CURRENT_BINARY_DIR}"
+  $<TARGET_FILE:timed_registration_test> ${CMAKE_CURRENT_SOURCE_DIR}/../kaanh.xml ${scenario})
+ set_tests_properties(timed_registration_${scenario} PROPERTIES TIMEOUT 20)
+endforeach()
+add_executable(test_motion_test test_motion_test.cpp)
+add_test(NAME timed_internal_motion COMMAND test_motion_test)

@@ -7,7 +7,8 @@
 运行入口
 --------
 在本目录执行 sudo ./kaanhbin。
-kaanhbin 是启动脚本，加载 startup_login/libkaanh_startup_login.so，
+kaanhbin 是启动脚本，依次加载 joint_tracking/libtimed_aj_plan.so 和
+startup_login/libkaanh_startup_login.so，
 再执行原厂 kaanhbin.sdk-2.5.10.6，并转发启动参数。
 默认在初始化后自动登录 Manufacturer；手动退出后不重复登录。
 关闭自动登录：sudo env KAANH_STARTUP_AUTO_LOGIN=0 ./kaanhbin。
@@ -21,7 +22,8 @@ runtime_recorder/：状态记录、日志解析工具和测试；默认容量上
 doc/：SDK 运行资源，保留厂商原目录。
 diagnostics/：诊断图片与说明。
 joint_tracking/：独立全虚拟30Hz跟踪回放、接口对照、同周期采样及曲线报告；
-  操作见 joint_tracking/README.txt，不修改现场控制配置。
+  新增XML注册的timed_aj/timed_aj_test/timed_aj_init；实机指令见
+  joint_tracking/实机测试指令.txt。虚拟回放工具保持独立。
 translate_resources/：翻译源文件、编译脚本及部署语言资源。
 startup_login/backup/、runtime_recorder/backup/：历史回退文件与校验记录。
 kaanhbin.original、kaanhbin.sdk-2.5.10.4 及根目录 .bak：历史部署备份。
@@ -48,3 +50,10 @@ ctest --test-dir build/auto-login-sdk-2.5.10.6 --output-on-failure
 本次提交保存工作区现有现场配置，不重设标定、关节状态或 IO 行为。
 现有 follower_aj 配置使用厂商 FollowerAjAbsolute2；此前讨论的
 FollowerAj 直通方案尚未接入本项目。
+
+定时跟踪现场命令
+----------------
+manual_en 后先 timed_aj_init --speed=5 --acceleration=25 --jerk=500，
+结束后 timed_aj_test --preset=B，内部回放原包完整30点，无需上游发包。
+原日志仅执行过前20点，后10点来自同一块预测，现按用户要求一并执行。
+中止用 taj_stop，查看用 taj_status；每次换组前回init。

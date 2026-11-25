@@ -65,6 +65,11 @@ def prepare(dest):
             changes.append({'tag': x.tag, 'id': x.get('phy_id'), 'old': x.get('is_virtual'), 'new': 'true'})
             x.set('is_virtual', 'true')
     pool = r.find('.//PlanPoolObject')
+    # The native interface suite does not preload the timed plugin. Timed
+    # sessions register their plans at init, keeping this clone usable for both.
+    for child in list(pool):
+        if child.tag.startswith('joint_tracking.'):
+            pool.remove(child)
     plan = ET.SubElement(pool, 'kaanh.FollowerAj', {'name': 'plan'})
     cmd = ET.SubElement(plan, 'Command', {'__prop_name__': 'command', 'name': 'follower_aj_direct'})
     group = ET.SubElement(cmd, 'GroupParam', {'name': 'group_param'})

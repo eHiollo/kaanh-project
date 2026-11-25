@@ -1,0 +1,90 @@
+{
+  "parent_commit": "b87a07504a12dd83cbf9341e6b84b3f54d2717e1",
+  "sdk": "2.5.10.6",
+  "scope": "Compiled, XML registered, library deployed; no live controller or robot motion started",
+  "source_and_binary_sha256": {
+    "kaanhbin": "db04c6a49851b6f20baf5525375089b7e4711e8451eead35f6bc288ce09a6079",
+    "kaanh.xml": "6f0bea96fa71f85fb7126c3c8e57cd54ab8810c8a75417248951fea7a18dd232",
+    "joint_tracking/timed_plan.cpp": "891cd49448d82446e5f0a3b3e80e820847ee65b497120c9e48f6a0cf9e124d7a",
+    "joint_tracking/timed_core.hpp": "9ab16718e6041a41082121b44fda0499e586856a36434b6eeefc9743bb4c5ec6",
+    "joint_tracking/test_motion.hpp": "0fb696be6fa81e8862482d358c262dfadb77c7c781035ab315c127bd916d2ad5",
+    "joint_tracking/model_sample.hpp": "8bd0504ce1a683599edbad8bd62200fb042a2546f192bac4023f662853f96d49",
+    "joint_tracking/libtimed_aj_plan.so": "7f7a5ef3160cd66cb40322e3f64cb950e25432854b041b7863ad31dae17b2852",
+    "startup_login/libkaanh_startup_login.so": "d7281fcebf60ba43b5190c5126e73923aa4060b63a580477e19551c2f1e4a28b",
+    "kaanhbin.sdk-2.5.10.6": "15d9ad72a526bc27d3bfbf627e08be3f4ac028367c933995f64f1d033dbf092a"
+  },
+  "original_xml_sha256": "7548a661e616b7c0d66f3cbceed48c81a99909668edf6e3d8faf3a02ccd3e3d4",
+  "input_source": "actions_full.npy: original same-block 30 predictions, original execution used first 20 only; full 30 now explicitly selected",
+  "input_sha256": "751af5495b9d28f241d1052b9ed3f1e338d3782fa38137e664a8464125e44c86",
+  "initial_sha256": "cc49a8545605df5b1fdb3d200756fb0448d60d110c8c412608e74b9fa266197c",
+  "point_count": 30,
+  "input_hz": 30,
+  "nominal_duration_s": 1,
+  "buffer_s": 0.04,
+  "single_send": true,
+  "gripper_io": false,
+  "registered_commands": [
+    "timed_aj",
+    "timed_aj_test",
+    "timed_aj_init"
+  ],
+  "middleware_commands": [
+    "taj_status",
+    "taj_stop"
+  ],
+  "physical_axes": "right ee0 axes0..5, left ee1 axes6..11",
+  "ethercat_virtual_flags": [
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+  ],
+  "checks": {
+    "C++ core, registration and internal motion": "5/5 passed; SDK init replaced by offline double",
+    "Python original array mapping and tools": "11/11 passed",
+    "launcher with fake controller": "7/7 passed",
+    "dynamic dependencies": "all resolved",
+    "deployed library": "byte-identical to compiled library",
+    "physical XML": "motor/master/slave configurations unchanged"
+  },
+  "presets": {
+    "baseline": {
+      "omega": 30,
+      "velocity_ff": 0,
+      "acceleration_ff": 0,
+      "bandwidth_hz": 0,
+      "terminal_ms": 0
+    },
+    "A": {
+      "omega": 25,
+      "velocity_ff": 0.8,
+      "acceleration_ff": 0,
+      "bandwidth_hz": 3,
+      "terminal_ms": 40
+    },
+    "B": {
+      "omega": 22,
+      "velocity_ff": 0.8,
+      "acceleration_ff": 0,
+      "bandwidth_hz": 4,
+      "terminal_ms": 40
+    },
+    "C": {
+      "omega": 20,
+      "velocity_ff": 0.9,
+      "acceleration_ff": 0,
+      "bandwidth_hz": 4,
+      "terminal_ms": 20
+    }
+  }
+}

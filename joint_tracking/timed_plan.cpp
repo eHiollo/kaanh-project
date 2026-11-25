@@ -1,9 +1,10 @@
-// Virtual-only prototype. Register a real SDK Plan and an independent UDP inlet.
+// SDK Plan for real or virtual joints. Registration never enables or moves axes.
 #include "aris.hpp"
 #include "kaanh/middleware/shell.hpp"
 #include "kaanh/robot/robot.hpp"
 #include "kaanhbot/robot/system_sema.hpp"
 #include "timed_core.hpp"
+#include "test_motion.hpp"
 #include <atomic>
 #include <cstring>
 #include <cstdlib>
@@ -40,6 +41,12 @@ struct Service {
     std::atomic<unsigned> stop{0},state{Stopped},reason{None};
     std::atomic<std::uint64_t> consumed{0},constraint_cycles{0};
     std::atomic<double> model_s{-1};
+    std::atomic<unsigned> input_mode{0},input_points{0};
+    std::atomic<double> input_scale{1};
+    std::atomic<double> cfg_omega{30},cfg_vf{0},cfg_af{0},cfg_bandwidth{0},cfg_terminal{0},cfg_startup{0},cfg_delay{.04},cfg_jerk{5000};
+    std::array<std::atomic<bool>,axes> virtual_axes{};
+    std::atomic<bool> all_virtual{true},any_virtual{true};
+    std::atomic<unsigned> udp_port{10000};
     std::array<Point,queue_capacity> queue{};
     std::array<Cycle,trace_capacity> cycles{};
     std::array<Receipt,event_capacity> events{};
@@ -77,9 +84,17 @@ struct Service {
         }
     }
     void start() {
+        if(running.load())return;
         fd=socket(AF_INET,SOCK_DGRAM,0);if(fd<0)throw std::runtime_error("timed UDP socket failed");
-        sockaddr_in address{};address.sin_family=AF_INET;address.sin_port=htons(10000);address.sin_addr.s_addr=htonl(INADDR_LOOPBACK);
-        if(bind(fd,reinterpret_cast<sockaddr*>(&address),sizeof(address))<0){close(fd);fd=-1;throw std::runtime_error("timed UDP port 10000 occupied; existing process untouched");}
+        // Port 0 is useful for the offline registration test. Field default is 10000.
+        if(const char* port=std::getenv("TIMED_AJ_UDP_PORT")) {
+            char* end=nullptr;const auto value=std::strtoul(port,&end,10);
+            if(!*port||*end||value>65535)throw std::runtime_error("invalid TIMED_AJ_UDP_PORT");
+            udp_port=static_cast<unsigned>(value);
+        }
+        sockaddr_in address{};address.sin_family=AF_INET;address.sin_port=htons(udp_port.load());address.sin_addr.s_addr=htonl(INADDR_LOOPBACK);
+        if(bind(fd,reinterpret_cast<sockaddr*>(&address),sizeof(address))<0){close(fd);fd=-1;throw std::runtime_error("timed UDP port occupied; existing process untouched");}
+        socklen_t length=sizeof(address);if(getsockname(fd,reinterpret_cast<sockaddr*>(&address),&length)==0)udp_port=ntohs(address.sin_port);
         for(auto& row:cycles)row.ns=0;
         running=true;worker=std::thread([this]{receive_loop();});
     }
@@ -88,7 +103,15 @@ struct Service {
         if(t==h)return false;p=queue[t%queue_capacity];tail.store(t+1,std::memory_order_release);return true;
     }
     Json status() const {
-        return Json{{"ret_code",0},{"active",active.load()},{"ready",ready.load()},{"accepting",accept.load()},
+        Json flags=Json::array();for(const auto& flag:virtual_axes)flags.push_back(flag.load());
+        return Json{{"ret_code",0},{"implementation","joint_tracking.TimedAj"},{"udp_port",udp_port.load()},
+            {"input_source",input_mode.load()==0?"udp":input_mode.load()==1?"sample30":input_mode.load()==2?"constructed_long":"init"},
+            {"stop_requested",stop.load()!=None},{"input_points",input_points.load()},{"input_scale",input_scale.load()},
+            {"feedback_source",all_virtual.load()?"virtual":any_virtual.load()?"mixed":"real"},{"virtual_axes",flags},
+            {"parameters",{{"omega",cfg_omega.load()},{"velocity_ff",cfg_vf.load()},{"acceleration_ff",cfg_af.load()},
+                {"velocity_bandwidth_hz",cfg_bandwidth.load()},{"terminal_ff_time_s",cfg_terminal.load()},
+                {"startup_ff_time_s",cfg_startup.load()},{"delay_s",cfg_delay.load()},{"jerk_deg_s3",cfg_jerk.load()}}},
+            {"active",active.load()},{"ready",ready.load()},{"accepting",accept.load()},
             {"stream_id",stream.load()},{"state",state.load()},{"reason",reason.load()},
             {"received",received.load()},{"rejected",rejected.load()},{"duplicates",duplicates.load()},
             {"consumed",consumed.load()},{"queue_depth",head.load()-tail.load()},
@@ -99,7 +122,7 @@ struct Service {
         const std::string prefix=std::string(root)+"/stream_"+std::to_string(stream.load());
         std::ofstream out(prefix+"_cycles.csv");out<<std::setprecision(17);
         out<<"monotonic_ns,cost_ns,count,state,reason,model_s,consumed,queue_depth,constraint_cycles";
-        for(auto key:{"reference","target","velocity","acceleration","virtual_feedback"})for(unsigned j=0;j<axes;++j)out<<','<<key<<j;
+        for(auto key:{"reference","target","velocity","acceleration",all_virtual?"virtual_feedback":"actual_feedback"})for(unsigned j=0;j<axes;++j)out<<','<<key<<j;
         out<<'\n';
         for(unsigned i=0;i<std::min(cycle_count.load(),trace_capacity);++i){const auto& c=cycles[i];
             out<<c.ns<<','<<c.cost_ns<<','<<c.count<<','<<c.state<<','<<c.reason<<','<<c.model_s<<','<<c.consumed<<','<<c.depth<<','<<c.constraints;
@@ -107,15 +130,17 @@ struct Service {
         std::ofstream ev(prefix+"_events.csv");ev<<std::setprecision(17)<<"monotonic_ns,end_ns,stream_id,index,accepted";
         for(unsigned j=0;j<axes;++j)ev<<",pos"<<j;ev<<'\n';
         for(unsigned i=0;i<std::min(event_count.load(),event_capacity);++i){const auto& e=events[i];ev<<e.ns<<','<<e.end_ns<<','<<e.stream<<','<<e.index<<','<<e.accepted;for(double p:e.p)ev<<','<<p;ev<<'\n';}
-        auto meta=status();meta["active"]=false;meta["virtual_feedback"]=true;meta["production_feedback_valid"]=false;
+        auto meta=status();meta["active"]=false;meta["virtual_feedback"]=all_virtual.load();meta["production_feedback_valid"]=false;
+        meta["feedback_note"]="Raw actualPos samples; bus/PDO validity is owned by the independent production recorder.";
         meta["overflow"]=cycle_count.load()>trace_capacity||event_count.load()>event_capacity;
         std::ofstream(prefix+"_status.json")<<meta.dump(2)<<'\n';
     }
 };
 Service& service(){static Service* s=new Service;return *s;}
-struct Runtime {Engine engine;bool initialized=false;};
+struct Runtime {Engine engine;bool initialized=false,internal=false;TestFeed feed;};
 
-class TimedAj final:public aris::core::CloneObject<TimedAj,aris::plan::Plan> {
+class TimedAj:public aris::core::CloneObject<TimedAj,aris::plan::Plan> {
+protected:
     std::shared_ptr<Runtime> run_;
 public:
     TimedAj() {
@@ -123,13 +148,20 @@ public:
         aris::core::fromXmlString(command(),R"(<Command name="timed_aj"><GroupParam name="options"><Param name="stream_id" default="1"/><Param name="input_dt" default="0.033333333333333333"/><Param name="delay" default="0.040"/><Param name="lookahead" default="1"/><Param name="omega" default="30"/><Param name="jerk" default="5000"/><Param name="velocity_ff" default="0"/><Param name="acceleration_ff" default="0"/><Param name="velocity_bandwidth" default="0"/><Param name="terminal_ff_time" default="0"/><Param name="startup_ff_time" default="0"/></GroupParam></Command>)");
     }
     void prepareNrt() override {
-        auto& s=service();
         const auto id=uint64Param("stream_id"),lookahead=uint64Param("lookahead");
         const auto input_dt=doubleParam("input_dt"),delay=doubleParam("delay"),omega=doubleParam("omega"),jerk=doubleParam("jerk"),vf=doubleParam("velocity_ff"),af=doubleParam("acceleration_ff"),bandwidth=doubleParam("velocity_bandwidth"),terminal=doubleParam("terminal_ff_time"),startup=doubleParam("startup_ff_time");
+        configure(id,input_dt,delay,lookahead,omega,jerk,vf,af,bandwidth,terminal,startup);
+    }
+protected:
+    void requireReady(){
+        auto& robot=kaanh::robot::Robot::instanceInCs();
+        if(robot.robotOpMode()!=kaanh::robot::RobotOpMode::kManual||robot.robotActivate()!=kaanh::robot::RobotActivate::kEnabled||robot.robotStatus()!=kaanh::robot::RobotStatus::kNormal||robot.robotMotion()!=kaanh::robot::RobotMotion::kStopped)throw std::runtime_error("timed tracking requires Manual/manual_en/Normal/Stopped");
+    }
+    void configure(std::uint64_t id,double input_dt,double delay,std::uint64_t lookahead,double omega,double jerk,double vf,double af,double bandwidth,double terminal,double startup){
+        auto& s=service();
         if(id==0||id<=s.last_stream.load())throw std::runtime_error("stream_id must increase after restart");
         if(!std::isfinite(input_dt)||input_dt<.004||input_dt>.1||!std::isfinite(delay)||(lookahead!=1&&lookahead!=2)||delay<lookahead*input_dt+.004||delay>.5||!std::isfinite(omega)||omega<5||omega>60||!std::isfinite(jerk)||jerk<100||jerk>20000||!std::isfinite(vf)||vf<0||vf>1||!std::isfinite(af)||af<0||af>1||!std::isfinite(bandwidth)||bandwidth<0||bandwidth>20||!std::isfinite(terminal)||(terminal!=0&&(terminal<.02||terminal>.3))||!std::isfinite(startup)||(startup!=0&&(startup<.02||startup>.3)))throw std::runtime_error("invalid timed tracking parameters");
-        auto& robot=kaanh::robot::Robot::instanceInCs();
-        if(robot.robotOpMode()!=kaanh::robot::RobotOpMode::kManual||robot.robotActivate()!=kaanh::robot::RobotActivate::kEnabled||robot.robotStatus()!=kaanh::robot::RobotStatus::kNormal)throw std::runtime_error("timed tracking requires manual_en in Manual mode");
+        requireReady();
         auto run=std::make_shared<Runtime>();
         run->engine.lookahead=static_cast<unsigned>(lookahead);run->engine.input_dt=input_dt;run->engine.delay=delay;run->engine.omega=omega;run->engine.velocity_ff=vf;run->engine.acceleration_ff=af;run->engine.velocity_bandwidth_hz=bandwidth;run->engine.terminal_ff_time_s=terminal;run->engine.startup_ff_time_s=startup;
         for(unsigned j=0;j<axes;++j){auto& m=controller()->motorPool()[j];auto& l=run->engine.limits;
@@ -138,16 +170,19 @@ public:
         motorOptions().resize(controller()->motorPool().size());for(auto& option:motorOptions())option|=USE_TARGET_POS;
         std::lock_guard<std::mutex> lock(s.inbound);
         bool idle=false;if(!s.active.compare_exchange_strong(idle,true))throw std::runtime_error("timed tracking already active");
-        run_=std::move(run);s.accept=false;s.ready=false;s.stop=0;s.state=Awaiting;s.reason=None;s.received=0;s.rejected=0;s.duplicates=0;s.consumed=0;s.constraint_cycles=0;
+        run_=std::move(run);s.input_mode=0;s.input_points=0;s.input_scale=1;s.accept=false;s.ready=false;s.stop=0;s.state=Awaiting;s.reason=None;s.received=0;s.rejected=0;s.duplicates=0;s.consumed=0;s.constraint_cycles=0;
+        s.cfg_omega=omega;s.cfg_vf=vf;s.cfg_af=af;s.cfg_bandwidth=bandwidth;s.cfg_terminal=terminal;s.cfg_startup=startup;s.cfg_delay=delay;s.cfg_jerk=jerk;
         s.tail.store(s.head.load(),std::memory_order_release); // inactive RT + locked producer
         s.cycle_count=0;s.event_count=0;s.model_s=-1;s.stream=id;s.last_stream=id;
         option()|=NOT_PRINT_EXECUTE_COUNT;
     }
-    int executeRT() override {
-        const auto begin=clock_ns();auto& s=service();auto& engine=run_->engine;
-        if(!run_->initialized){Vec initial;for(unsigned j=0;j<axes;++j)initial[j]=controller()->motorPool()[j].targetPos();const auto l=engine.limits;engine.reset(initial,l,begin*1e-9);run_->initialized=true;s.accept=s.stop.load()==None;s.ready=true;}
+    void initializeRT(std::int64_t begin){
+        auto& s=service();auto& engine=run_->engine;
+        if(!run_->initialized){Vec initial;for(unsigned j=0;j<axes;++j)initial[j]=controller()->motorPool()[j].targetPos();const auto l=engine.limits;engine.reset(initial,l,begin*1e-9);run_->initialized=true;run_->feed.origin_s=begin*1e-9;s.accept=!run_->internal&&s.stop.load()==None;s.ready=true;}
         if(auto reason=s.stop.load(std::memory_order_acquire))engine.brake(static_cast<Reason>(reason));
-        Point point;for(unsigned i=0;i<16&&s.pop(point);++i)if(point.stream==s.stream.load())engine.push(point);
+    }
+    int advanceRT(std::int64_t begin){
+        auto& s=service();auto& engine=run_->engine;
         engine.step(begin*1e-9);
         if(engine.state==Braking||engine.state==Stopped||engine.state==Fault)s.accept=false;
         modelBase()->setInputPos(engine.p.data());modelBase()->setInputVel(engine.v.data());modelBase()->setInputAcc(engine.a.data());
@@ -158,20 +193,84 @@ public:
         if(fk||engine.state==Fault){setErrMsgRT("timed tracking model/position limit failure");return -1002;}
         return engine.state==Stopped?0:1;
     }
+public:
+    int executeRT() override {
+        const auto begin=clock_ns();initializeRT(begin);auto& s=service();
+        Point point;for(unsigned i=0;i<16&&s.pop(point);++i)if(point.stream==s.stream.load())run_->engine.push(point);
+        return advanceRT(begin);
+    }
     void collectNrt() override {auto& s=service();std::lock_guard<std::mutex> lock(s.inbound);s.accept=false;s.ready=false;s.dump();s.active=false;}
 };
+class TimedAjTest:public aris::core::CloneObject<TimedAjTest,TimedAj>{
+public:
+    TimedAjTest(){
+        setName("timed_aj_test");
+        aris::core::fromXmlString(command(),R"(<Command name="timed_aj_test"><GroupParam name="options"><Param name="preset" default="B"/></GroupParam></Command>)");
+    }
+    void prepareNrt()override{
+        requireReady();const auto preset=stringParam("preset");
+        double omega=30,vf=0,band=0,terminal=0;
+        if(preset=="A"){omega=25;vf=.8;band=3;terminal=.04;}
+        else if(preset=="B"){omega=22;vf=.8;band=4;terminal=.04;}
+        else if(preset=="C"){omega=20;vf=.9;band=4;terminal=.02;}
+        else if(preset!="baseline")throw std::runtime_error("preset must be baseline, A, B or C");
+        std::vector<Vec> points(sample_positions.begin(),sample_positions.end());
+        for(unsigned j=0;j<axes;++j){auto& m=controller()->motorPool()[j];
+            if(std::abs(m.targetPos()-sample_initial[j])>.2*std::acos(-1)/180)throw std::runtime_error("return to package init pose first: timed_aj_init");
+            for(const auto& point:points)if(point[j]<m.minPos()||point[j]>m.maxPos())throw std::runtime_error("replay exceeds joint position limit");}
+        configure(service().last_stream.load()+1,1./30,.04,1,omega,5000,vf,0,band,terminal,0);
+        run_->internal=true;run_->feed.points=std::move(points);
+        service().input_mode=1;service().input_points=run_->feed.points.size();
+    }
+    int executeRT()override{
+        const auto begin=clock_ns();initializeRT(begin);auto& s=service();auto& engine=run_->engine;auto& feed=run_->feed;
+        if(feed.may_emit(engine,begin*1e-9)){
+            const auto point=feed.point(s.stream.load());
+            if(engine.push(point)){++feed.next;++s.received;const auto i=s.event_count.fetch_add(1);if(i<event_capacity)s.events[i]={point.received_ns,begin,point.stream,point.index,1,point.p};}
+        }
+        if(feed.settled(engine))engine.brake(None);
+        if(begin*1e-9-feed.origin_s>(feed.points.size()-1)/30.+.04+5&&engine.state!=Stopped)engine.brake(WaitTimeout);
+        return advanceRT(begin);
+    }
+};
+class TimedAjInit final:public aris::core::CloneObject<TimedAjInit,TimedAjTest>{
+public:
+    TimedAjInit(){
+        setName("timed_aj_init");
+        aris::core::fromXmlString(command(),R"(<Command name="timed_aj_init"><GroupParam name="options"><Param name="speed" default="5"/><Param name="acceleration" default="25"/><Param name="jerk" default="500"/></GroupParam></Command>)");
+    }
+    void prepareNrt()override{
+        requireReady();Vec initial{};Limits limits{};const auto rad=std::acos(-1)/180;
+        const auto speed=doubleParam("speed"),acceleration=doubleParam("acceleration"),jerk=doubleParam("jerk");
+        for(unsigned j=0;j<axes;++j){auto& m=controller()->motorPool()[j];initial[j]=m.targetPos();limits.pmin[j]=m.minPos();limits.pmax[j]=m.maxPos();limits.vmin[j]=m.minVel()*.9;limits.vmax[j]=m.maxVel()*.9;limits.amin[j]=m.minAcc()*.9;limits.amax[j]=m.maxAcc()*.9;limits.jerk[j]=5000*rad;}
+        auto points=init_points(initial,limits,speed,acceleration,jerk);
+        configure(service().last_stream.load()+1,1./30,.04,1,30,jerk,0,0,0,0,0);
+        for(unsigned j=0;j<axes;++j){auto& l=run_->engine.limits;l.vmin[j]=std::max(l.vmin[j],-speed*rad);l.vmax[j]=std::min(l.vmax[j],speed*rad);l.amin[j]=std::max(l.amin[j],-acceleration*rad);l.amax[j]=std::min(l.amax[j],acceleration*rad);}
+        run_->internal=true;run_->feed.points=std::move(points);service().input_mode=3;service().input_points=run_->feed.points.size();
+    }
+};
 ARIS_REGISTRATION {
-    aris::core::class_<TimedAj>("joint_tracking.TimedAj").inherit<aris::plan::Plan>();
+    aris::core::class_<TimedAj>("joint_tracking::TimedAj").inherit<aris::plan::Plan>();
+    aris::core::class_<TimedAjTest>("joint_tracking::TimedAjTest").inherit<TimedAj>();
+    aris::core::class_<TimedAjInit>("joint_tracking::TimedAjInit").inherit<TimedAjTest>();
 }
 }
 
 void aris::server::ControlServer::init() {
     auto* ec=dynamic_cast<aris::control::EthercatMaster*>(&master());
-    if(!std::getenv("TIMED_AJ_RECORD_DIR")||!ec||ec->samplePeriodNs()!=4000000||ec->slavePool().size()!=14||controller().motorPool().size()!=12||model().inputPosSize()!=12)throw std::runtime_error("timed prototype requires isolated virtual 12-axis/4ms runtime");
-    for(auto& slave:ec->slavePool())if(!slave.isVirtual())throw std::runtime_error("timed prototype refuses real hardware");
+    if(!std::getenv("TIMED_AJ_RECORD_DIR")||!ec||ec->samplePeriodNs()!=4000000||ec->slavePool().size()!=14||controller().motorPool().size()!=12||model().inputPosSize()!=12)throw std::runtime_error("timed tracking requires recording directory and 14-slave/12-axis/4ms runtime");
+    auto& s=timed_aj::service();
+    s.all_virtual=true;s.any_virtual=false;
+    bool all_virtual=true,any_virtual=false;
+    for(unsigned j=0;j<timed_aj::axes;++j){const bool flag=ec->slavePool()[j+2].isVirtual();s.virtual_axes[j]=flag;all_virtual&=flag;any_virtual|=flag;}
+    s.all_virtual=all_virtual;s.any_virtual=any_virtual;
     bool installed=false;
-    for(auto& plan:planRoot().planPool())if(dynamic_cast<timed_aj::TimedAj*>(&plan))installed=true;
+    for(auto& plan:planRoot().planPool())if(plan.command().name()=="timed_aj")installed=true;
     if(!installed)planRoot().planPool().add<timed_aj::TimedAj>();
+    bool test_installed=false;for(auto& plan:planRoot().planPool())if(plan.command().name()=="timed_aj_test")test_installed=true;
+    if(!test_installed)planRoot().planPool().add<timed_aj::TimedAjTest>();
+    bool init_installed=false;for(auto& plan:planRoot().planPool())if(plan.command().name()=="timed_aj_init")init_installed=true;
+    if(!init_installed)planRoot().planPool().add<timed_aj::TimedAjInit>();
     timed_aj::next_symbol<void(*)(aris::server::ControlServer*)>("_ZN4aris6server13ControlServer4initEv")(this);
     timed_aj::service().start();
 }
