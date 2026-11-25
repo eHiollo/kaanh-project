@@ -1,0 +1,153 @@
+#pragma once
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstdint>
+
+namespace timed_aj {
+constexpr unsigned axes=12, window=64;
+using Vec=std::array<double,axes>;
+struct Point { std::uint64_t stream=0,index=0; std::int64_t received_ns=0; Vec p{}; bool final=false; };
+struct Limits { Vec pmin{},pmax{},vmin{},vmax{},amin{},amax{},jerk{}; };
+enum State { Awaiting=0,Buffering=1,Tracking=2,Holding=3,Braking=4,Stopped=5,Fault=6 };
+enum Reason { None=0,ManualStop=1,Underrun=2,SequenceGap=3,QueueFull=4,PositionLimit=5,InitialMismatch=6,InvalidInput=7,WaitTimeout=8 };
+struct Sample { double p=0,v=0,a=0; };
+
+// Quintic Hermite interpolation, using normalized time for numerical stability.
+inline Sample quintic(double p0,double v0,double a0,double p1,double v1,double a1,double h,double u) noexcept {
+    const double c0=p0,c1=v0*h,c2=a0*h*h/2;
+    const double d=p1-c0-c1-c2, dv=v1*h-c1-2*c2, da=a1*h*h-2*c2;
+    const double c3=10*d-4*dv+da/2,c4=-15*d+7*dv-da,c5=6*d-3*dv+da/2;
+    return {c0+u*(c1+u*(c2+u*(c3+u*(c4+u*c5)))),
+            (c1+u*(2*c2+u*(3*c3+u*(4*c4+u*5*c5))))/h,
+            (2*c2+u*(6*c3+u*(12*c4+u*20*c5)))/(h*h)};
+}
+
+// All storage and work are bounded. No clocks, heap, locks, SDK calls or IO.
+class Engine {
+public:
+    Vec p{},v{},a{},reference{},reference_v{},reference_a{};
+    Limits limits{};
+    State state=Awaiting;
+    Reason reason=None;
+    double input_dt=1.0/30,delay=.040,omega=35,dt=.004;
+    unsigned lookahead=1;
+    double started_s=0,anchor_s=0,model_s=-1;
+    std::uint64_t next_index=0,final_index=0,consumed=0,constraint_cycles=0;
+    bool ended=false;
+
+    void reset(const Vec& initial,const Limits& l,double now) noexcept {
+        p=initial;v={};a={};reference=initial;reference_v={};reference_a={};limits=l;
+        state=Awaiting;reason=None;started_s=now;anchor_s=0;model_s=-1;
+        next_index=final_index=consumed=constraint_cycles=0;ended=false;
+    }
+    void brake(Reason why) noexcept {
+        if(state!=Stopped&&state!=Fault) {state=Braking;if(reason==None)reason=why;}
+    }
+    bool push(const Point& point) noexcept {
+        if(state==Braking||state==Stopped||state==Fault||ended)return false;
+        if(point.index!=next_index){brake(SequenceGap);return false;}
+        for(unsigned j=0;j<axes;++j) {
+            if(!std::isfinite(point.p[j])||point.p[j]<limits.pmin[j]||point.p[j]>limits.pmax[j]){brake(InvalidInput);return false;}
+            if(next_index==0&&std::abs(point.p[j]-p[j])>.035){brake(InitialMismatch);return false;}
+        }
+        // A receiver burst must never overwrite points still needed by RT.
+        const auto needed=model_s>0?static_cast<std::uint64_t>(model_s/input_dt):0;
+        if(next_index>=needed+window-2){brake(QueueFull);return false;}
+        points_[point.index%window]=point;
+        if(next_index==0){anchor_s=point.received_ns*1e-9;state=Buffering;}
+        if(point.final){ended=true;final_index=point.index;}
+        ++next_index;++consumed;return true;
+    }
+    void step(double now) noexcept {
+        if(state==Stopped||state==Fault)return;
+        if(state==Awaiting) {
+            if(now-started_s>2)brake(WaitTimeout);
+            else return;
+        }
+        bool constrained=false;
+        if(state!=Braking) {
+            model_s=now-anchor_s-delay;
+            if(model_s<0) {
+                reference=points_[0].p;reference_v={};reference_a={};
+            } else if(ended&&model_s>=final_index*input_dt) {
+                reference=points_[final_index%window].p;reference_v={};reference_a={};state=Holding;
+            } else {
+                const auto k=static_cast<std::uint64_t>(model_s/input_dt);
+                const auto need=ended?std::min(k+lookahead,final_index):k+lookahead;
+                if(next_index<=need)brake(Underrun);
+                else {
+                    state=Tracking;
+                    const double u=std::clamp((model_s-k*input_dt)/input_dt,0.0,1.0);
+                    for(unsigned j=0;j<axes;++j) {
+                        const auto left=node(k,j),right=node(k+1,j);
+                        const auto ref=quintic(left.p,left.v,left.a,right.p,right.v,right.a,input_dt,u);
+                        reference[j]=ref.p;reference_v[j]=ref.v;reference_a[j]=ref.a;
+                        constrained|=ref.v<limits.vmin[j]||ref.v>limits.vmax[j]||ref.a<limits.amin[j]||ref.a>limits.amax[j];
+                    }
+                }
+            }
+        }
+        bool quiet=true;
+        for(unsigned j=0;j<axes;++j) {
+            const double jerk=limits.jerk[j];
+            // Third-order critically damped tracking, with jerk as the control
+            // input. Acceleration slewing after a second-order PD controller
+            // adds unmodelled lag and can create a saturated limit cycle.
+            const double desired_jerk=state==Braking?-400*v[j]-40*a[j]:
+                omega*omega*omega*(reference[j]-p[j])+3*omega*omega*(reference_v[j]-v[j])+3*omega*(reference_a[j]-a[j]);
+            double lo=std::max(-jerk,(limits.amin[j]-a[j])/dt);
+            double hi=std::min(jerk,(limits.amax[j]-a[j])/dt);
+            // Preserve velocity viability: leave enough velocity margin to
+            // unwind acceleration at the allowed jerk in subsequent cycles.
+            // Also bound an interior velocity extremum when a crosses zero.
+            auto upper=[&](double command) noexcept {
+                const double na=a[j]+command*dt,nv=v[j]+a[j]*dt+command*dt*dt/2;
+                double value=nv+std::max(na,0.0)*std::max(na,0.0)/(2*jerk);
+                if(a[j]>0&&na<0)value=std::max(value,v[j]-a[j]*a[j]/(2*command));
+                return value;
+            };
+            auto lower=[&](double command) noexcept {
+                const double na=a[j]+command*dt,nv=v[j]+a[j]*dt+command*dt*dt/2;
+                double value=nv-std::min(na,0.0)*std::min(na,0.0)/(2*jerk);
+                if(a[j]<0&&na>0)value=std::min(value,v[j]-a[j]*a[j]/(2*command));
+                return value;
+            };
+            if(upper(hi)>limits.vmax[j]) {
+                double left=lo,right=hi;
+                for(unsigned n=0;n<24;++n){const double mid=(left+right)/2;if(upper(mid)<=limits.vmax[j])left=mid;else right=mid;}
+                hi=left;
+            }
+            if(lower(lo)<limits.vmin[j]) {
+                double left=lo,right=hi;
+                for(unsigned n=0;n<24;++n){const double mid=(left+right)/2;if(lower(mid)>=limits.vmin[j])right=mid;else left=mid;}
+                lo=right;
+            }
+            const double jcmd=std::clamp(desired_jerk,lo,hi),da=jcmd*dt;
+            constrained|=std::abs(jcmd-desired_jerk)>1e-10;
+            p[j]+=v[j]*dt+a[j]*dt*dt/2+jcmd*dt*dt*dt/6;
+            v[j]+=a[j]*dt+jcmd*dt*dt/2;a[j]+=da;
+            if(!std::isfinite(p[j])||p[j]<limits.pmin[j]||p[j]>limits.pmax[j]){state=Fault;reason=PositionLimit;}
+            quiet&=std::abs(v[j])<1e-5&&std::abs(a[j])<1e-4;
+        }
+        if(constrained)++constraint_cycles;
+        if(state==Braking&&quiet){v={};a={};state=Stopped;}
+    }
+private:
+    std::array<Point,window> points_{};
+    Sample node(std::uint64_t k,unsigned j) const noexcept {
+        const double p0=points_[k%window].p[j];
+        if(k==0||(ended&&k==final_index))return {p0,0,0};
+        if(lookahead==1) {
+            // Derivatives are fixed when this node arrives. Adjacent segments
+            // share p/v/a without waiting for a second future point.
+            const double prev=points_[(k-1)%window].p[j];
+            if(k==1)return {p0,(p0-prev)/input_dt,0};
+            const double older=points_[(k-2)%window].p[j];
+            return {p0,(3*p0-4*prev+older)/(2*input_dt),(p0-2*prev+older)/(input_dt*input_dt)};
+        }
+        const double prev=points_[(k-1)%window].p[j],next=points_[(k+1)%window].p[j];
+        return {p0,(next-prev)/(2*input_dt),(next-2*p0+prev)/(input_dt*input_dt)};
+    }
+};
+}

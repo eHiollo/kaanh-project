@@ -4,3 +4,15 @@
 /results/fresh-v1/*/kaanh.virtual.xml
 /results/fresh-v1/*/trajectory.npz
 /results/fresh-v1/*/sent.jsonl
+/results/timed-v2/*-recording/
+/results/timed-v2/environment/
+/results/timed-v2/*/config_manifest.json
+/results/timed-v2/*/*.virtual.xml
+/results/timed-v2/*/trajectory.npz
+/results/timed-v2/*/sent.jsonl
+/results/timed40-v1/*-recording/
+/results/timed40-v1/environment/
+/results/timed40-v1/*/config_manifest.json
+/results/timed40-v1/*/*.virtual.xml
+/results/timed40-v1/*/trajectory.npz
+/results/timed40-v1/*/sent.jsonl

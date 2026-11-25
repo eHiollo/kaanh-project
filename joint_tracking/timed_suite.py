@@ -1,0 +1,40 @@
+"""Fresh virtual SDK instance per custom Plan case; no concurrent analysis load."""
+import argparse
+import json
+from pathlib import Path
+from timed_replay import run
+from timed_analyze import analyze
+
+def cases():
+    return [
+        ('timed_raw30',{}),
+        ('timed_blocks3',dict(blocks=3)),
+        ('timed_bounded10',dict(blocks=10,block_pattern='bounded_sine')),
+        ('timed_bounded50',dict(blocks=50,block_pattern='bounded_sine')),
+        ('timed_jitter',dict(disturbance='jitter')),
+        ('timed_gap',dict(disturbance='gap')),
+        ('timed_stop',dict(disturbance='stop_midway')),
+        ('timed_hold',dict(motion='hold')),
+        ('timed_unmarked_end',dict(omit_final=True)),
+    ]
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('output',type=Path);p.add_argument('--only',nargs='*');p.add_argument('--resume',action='store_true')
+    p.add_argument('--delay',type=float,default=.04);p.add_argument('--lookahead',type=int,choices=[1,2],default=1);a=p.parse_args()
+    root=a.output.resolve();root.mkdir(parents=True,exist_ok=a.resume)
+    for name,options in cases():
+        if a.only and name not in a.only:continue
+        if a.resume and (root/name/'run.json').exists():
+            previous=json.loads((root/name/'run.json').read_text())
+            if abs(previous['delay_s']-a.delay)>1e-12 or previous.get('lookahead',2)!=a.lookahead:
+                raise RuntimeError(name+' resume parameters differ from the saved run')
+            existing=analyze(root/name,plot=not (root/name/'tracking.png').exists())
+            if not existing['verified']:raise RuntimeError(name+' existing validation failed')
+            print('VERIFIED EXISTING '+name,flush=True);continue
+        print('RUN '+name,flush=True)
+        result=run(root/name,delay=a.delay,lookahead=a.lookahead,**options)
+        print(json.dumps(dict(name=name,status=result['run_status'],failure=result.get('failure')),ensure_ascii=False),flush=True)
+        if result['run_status']!='recorded':raise RuntimeError(name+' replay failed')
+        metrics=analyze(root/name)
+        print(json.dumps(dict(name=name,verified=metrics['verified'],completion=metrics['completion']['0.1'],transport=metrics['transport'],cost_us=metrics['execution_cost_us']),ensure_ascii=False),flush=True)
+        if not metrics['verified']:raise RuntimeError(name+' validation failed')

@@ -1,0 +1,135 @@
+十二轴定时跟踪 Plan 原型（仅虚拟轴）
+==================================
+
+这是用户追加“自己写Plan试试”后实现的新阶段。原生接口排查已单独提交为8189ab9。
+原生对照结论和最小规格保留为历史记录，不代表本原型尚未实现。
+
+实现
+----
+timed_plan.cpp注册真正的SDK Plan：timed_aj。使用现有SDK的Plan生命周期、
+模型映射和电机检查；不修改原厂二进制，也不调用原生UDP跟随器接收回调。
+SDK为2.5.10.6，控制周期4 ms。启动前强制全部14个EtherCAT从站虚拟化，
+检查12轴模型及4 ms周期；拒绝加载到真实轴配置。
+
+自己的UDP入口为127.0.0.1:10000。原厂9999仅用于测试前的初始姿态衔接。
+接收线程做JSON校验、单位检查和预分配有界SPSC入队，不做TG规划。
+实时周期最多取16包进入固定64点参考窗口，没有全历史重规划。
+分析另外检查：主动作期间原厂addAjDataToTg调用数必须为零。
+
+模型时间由全局index和固定input_dt推导，从首包接收时钟起算，当前默认固定缓冲40 ms。
+40 ms模式只等待一个后续点，以已到达点的后向差分确定节点导数，
+构造分段五次Hermite参考，节点共享p/v/a，
+单点前瞻需要约33.3 ms；40 ms只留下约6.7 ms调度/网络裕量，
+因此不是能容忍40 ms网络抖动。参考轨迹C²连续；起点和最终末点导数为零，末点平滑接参考保持。
+不会发送或使用原模型未选择的后十点作为运动指令。
+
+输出跟踪以jerk为控制输入，使用三阶临界阻尼反馈和显式速度/加速度可行区间。
+默认omega=35，jerk=5000°/s³，速度和加速度使用电机有效限制的90%。
+基准电机加速度为250°/s²，因此原型输出上限为225°/s²。
+90%是显式的软件裕量，生产XML未修改。SDK的位置、使能、连续性等检查保留。
+输入点或插补参考可能比有限加速度/jerk可实现的轨迹更急，输出会受限制并产生
+额外跟踪误差和收敛时间；constraint_cycles明确记录。模型时钟不为此放慢，
+不通过事后移动曲线隐去40 ms缓冲或动态限制造成的延迟。
+
+块之间不重启Plan，不清空参考窗口。全局index连续增加，参考导数跨块计算。
+只有整个流最后一个点标final=true，不能在每个20点块末尾都标结束。
+参考进入末点保持后，输出继续受约束地收敛；Holding不是立即停稳的承诺。
+
+协议与调用
+----------
+普通UTF-8 JSON数据报，不带原厂ARIS 40字节头；所有关节为绝对rad。
+{
+  "stream_id": 1,
+  "index": 0,
+  "position_rad": [十二个绝对关节弧度],
+  "final": false
+}
+顺序固定：物理右臂ee0六轴，再物理左臂ee1六轴；夹爪不混入数组，不执行IO。
+每个index只发送一次。不同index可以有相同位置，这不等于重发同一个模型点。
+重启必须增加stream_id。过期流数据拒绝；重复index丢弃且不重置模型时钟。
+
+手动模式manual_en使能后，完成初始姿态衔接并确认Stopped，再启动：
+timed_aj --stream_id=1 --input_dt=0.033333333333333333 --delay=0.040 --lookahead=1 --omega=35 --jerk=5000
+taj_status：active表示Plan占用，ready表示RT已实际开始，accepting表示可继续收包。
+必须等ready后再发送；final包入队后accepting变false，不影响剩余轨迹执行。
+taj_stop：撤销接收资格并请求受约束制动；ACK不表示已停，需等active=false且Stopped。
+
+timed_client.py提供TimedJointClient。上层只需按自己的固定频率调用send(q_rad)，
+已有命令连接时使用TimedJointClient(existing_client)复用；SDK命令监听器只接受一个活动连接。
+索引、流号和包格式由客户端处理；最后一帧send(q_rad, final=True)。
+wait_finished()只观察SDK电机目标的位置变化和状态，不重发目标、不做插补。
+它的默认完成观测阈值为0.3°、0.5°/s、持续40 ms，属于客户端等待约定。
+with块正常退出会先等待末点完成，再请求停止；异常退出会请求停止。
+close()/stop()是主动中止，不能在最后一包刚发完时立即调用并期待缓冲轨迹仍执行完。
+
+在已启动此全虚拟测试实例、已使能并衔接好初始姿态的前提下，示例为：
+from timed_client import TimedJointClient
+from replay import wait_until
+import time
+with TimedJointClient() as robot:
+    robot.start()
+    t0 = time.monotonic() + 0.05
+    for i, q in enumerate(selected_points_rad):
+        wait_until(t0 + i / 30)
+        robot.send(q, final=i == len(selected_points_rad) - 1)
+不需要上层计算插值或重复补发。已有FluxVLA的14维输出需显式按既定轴序选出12轴。
+
+断流和停止语义
+--------------
+40 ms缓冲用于单点前瞻和有限抖动，不保证任意网络延迟。
+跳过index表示丢点，立即撤销本流接收并制动；窗口缺少必要前瞻时也会制动。
+较长断流可能先触发窗口下溢，稍后才到达带缺口的包；两种检测都要求停止本流。
+没有final且发送突然结束，按断流处理，可能在尚未执行完全部缓存点时开始制动。
+需要执行到最终目标并保持时，必须显式标记final。
+启动后两秒内无首包会停止；首包距离当前姿态超过约2°会拒绝并制动，
+不会把大初始跳变直接交给电机。大姿态衔接在本轮测试中使用原生受限运动单独完成。
+制动期间和停止后的旧流包不恢复运动；重新启动使用新流号和当前姿态。
+位置越限或模型求解失败进入SDK错误路径，不关闭检查来强行继续执行。
+
+构建、回放和验证
+----------------
+cmake -S joint_tracking -B build/joint-tracking -DCMAKE_BUILD_TYPE=Release
+cmake --build build/joint-tracking -j2
+ctest --test-dir build/joint-tracking --output-on-failure
+build/joint-tracking-venv/bin/python -m unittest discover -s joint_tracking -p 'test_*.py' -v
+
+sudo -n build/joint-tracking-venv/bin/python joint_tracking/timed_suite.py build/custom-suite
+# 上层客户端实测：timed_client_smoke.py build/custom-client
+# 离线重算：timed_analyze.py results/timed40-v1/timed_raw30
+# 报告：timed_report.py results/timed40-v1 --buffer-reference results/timed-v2
+# 完整性审计：timed_verify.py results/timed40-v1
+# 单组：timed_replay.py build/custom-single
+# 连续50块：--blocks 50 --block-pattern bounded_sine
+# 扰动：--disturbance jitter / gap / stop_midway
+# 无结束标志的断流：--omit-final
+SDK启动、使能等待和初始姿态衔接不算动作时间；模型首包后的缓冲全部计入。
+每组新建独立测试目录和实例，端口占用就退出，不结束既有进程。
+记录停止后从NRT线程输出；所有测试实例结束后退出。
+
+最新40 ms结果在results/timed40-v1；此前100 ms双点前瞻保留在results/timed-v2。
+前者采用后向节点导数，后者采用中心导数，不能将差异全部归因于缓冲参数。
+100 ms原二进制和C++源码在其records.tar.gz内environment目录。
+当前源码仍支持--lookahead=2 --delay=0.100，最短缓冲至少lookahead×input_dt+4 ms。
+timed_report.py生成中文报告和新旧对照曲线。
+原始记录打包在该目录records.tar.gz；解包后可运行timed_analyze.py和timed_report.py。
+完整测试指标、原始记录校验和、参数和二进制指纹随结果保存。
+结果解读见“定时Plan验证结论.txt”：软件检查通过不表示末点过冲或振动问题已解决。
+
+边界
+----
+该原型强制拒绝真实轴，尚未部署到现场启动脚本。
+虚拟验证覆盖软件收包、定时、动态限制、连续块、断流、停止和旧流拒绝；
+不能据此证明真实电机的跟踪精度和无机械振动，也不替代实机验收。
+全SDK框架和求解器沿用厂商实现；无分配测试针对自有实时核心push/step。
+
+40 ms与100 ms的比较口径
+----------------------
+40 ms是这轮明确采用的固定延迟；需要的后续点从两个减少到一个。
+节点导数方法也随之改变，40 ms与100 ms对照是完整设置的比较。
+不能只改旧双点前瞻代码中的delay数字：30 Hz双点前瞻至少需要约66.7 ms数据。
+当前位置精度不是硬性通过条件，报告中的0.1°到位和0.5°/s停稳用于统一观察。
+20点首点位于0 s、末点位于19/30 s，名义窗口为20/30 s，报告保留这一区别。
+连续50块使用位置有界的构造正弦数据，不代表模型真实连续预测50块。
+源码中的lookahead=2也经过核心测试，可用以下命令重新测试该设置：
+# 在新目录运行，不能覆盖旧测试目录
+sudo -n build/joint-tracking-venv/bin/python joint_tracking/timed_suite.py build/custom-100ms --delay .100 --lookahead 2

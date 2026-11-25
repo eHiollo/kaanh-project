@@ -11,9 +11,17 @@ from analyze import errors, first_sustained, analytic_limits
 from client import packet
 from prepare import ROOT,prepare,validate,check_ports
 from trajectory import load,build
+from timed_client import encode_target
 
 
 class TrackingTests(unittest.TestCase):
+    def test_timed_protocol_keeps_radians_and_rejects_bad_targets(self):
+        body=json.loads(encode_target(3,9,[.1]*12,True))
+        self.assertEqual(body,dict(stream_id=3,index=9,position_rad=[.1]*12,final=True))
+        for values in ([0]*14,[0]*11,[float('nan')]*12):
+            with self.assertRaises(ValueError):encode_target(1,0,values)
+        with self.assertRaises(ValueError):encode_target(0,0,[0]*12)
+        with self.assertRaises(ValueError):encode_target(1,-1,[0]*12)
     def test_sample_and_mapping(self):
         a,initial,events=load()
         tr=build()

@@ -123,15 +123,22 @@ def move_initial(c, initial):
 
 
 class Session:
-    def __init__(self, output):
+    def __init__(self, output, timed=False):
         self.output=Path(output).resolve()
         self.output.mkdir(parents=True,exist_ok=False)
         self.runtime=prepare(ROOT/'build/joint-tracking-runs'/(self.output.parent.name+'-'+self.output.name))
         self.ports=validate(self.runtime/'kaanh.xml')
+        if timed:
+            with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as probe:
+                probe.bind(('127.0.0.1',10000))
+            self.ports.append(10000)
         env=dict(os.environ,JT_OBSERVER_DIR=str(self.output),KAANH_STARTUP_AUTO_LOGIN='1',
                  KAANH_RECORD_DIR=str(self.runtime/'production_record'),
                  LD_PRELOAD=str(ROOT/'build/joint-tracking/libjoint_tracking_observer.so')+':'+
                             str(ROOT/'startup_login/libkaanh_startup_login.so'))
+        if timed:
+            env['TIMED_AJ_RECORD_DIR']=str(self.output)
+            env['LD_PRELOAD']=str(ROOT/'build/joint-tracking/libtimed_aj_plan.so')+':'+env['LD_PRELOAD']
         self.log=(self.output/'controller.log').open('w')
         self.process=subprocess.Popen([str(ROOT/'kaanhbin.sdk-2.5.10.6')],cwd=self.runtime,
                                       env=env,stdin=subprocess.PIPE,stdout=self.log,stderr=subprocess.STDOUT)

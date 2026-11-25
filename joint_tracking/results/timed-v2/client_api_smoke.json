@@ -1,0 +1,159 @@
+{
+  "verified": true,
+  "source_zip_sha256": "7d6f2b4e9de6761cbd6b8904e7b3c019242695e0b9e26ae9fdadac032a12151f",
+  "plan_sha256": "755249653375369011fd64c5540315c8b06c52de029f5792991c706284ba8528",
+  "recording_directory": "client-api-recording",
+  "started": {
+    "accepting": true,
+    "active": true,
+    "constraint_cycles": 0,
+    "consumed": 0,
+    "duplicates": 0,
+    "model_s": -1.0,
+    "queue_depth": 0,
+    "ready": true,
+    "reason": 0,
+    "received": 0,
+    "rejected": 0,
+    "ret_code": 0,
+    "state": 0,
+    "stream_id": 1
+  },
+  "origin_monotonic_ns": 420995164461497,
+  "finished": {
+    "accepting": false,
+    "active": true,
+    "constraint_cycles": 167,
+    "consumed": 20,
+    "duplicates": 0,
+    "model_s": 0.9514202229678631,
+    "queue_depth": 0,
+    "ready": true,
+    "reason": 0,
+    "received": 20,
+    "rejected": 0,
+    "ret_code": 0,
+    "state": 3,
+    "stream_id": 1
+  },
+  "finished_s": 1.0615517570404336,
+  "stopped": {
+    "accepting": false,
+    "active": false,
+    "constraint_cycles": 167,
+    "consumed": 20,
+    "duplicates": 0,
+    "model_s": 0.9594268839922734,
+    "queue_depth": 0,
+    "ready": false,
+    "reason": 1,
+    "received": 20,
+    "rejected": 0,
+    "ret_code": 0,
+    "state": 5,
+    "stream_id": 1
+  },
+  "robot": {
+    "activate": "Enabled",
+    "cs_error_code": 0,
+    "cs_error_msg": "",
+    "motion": "Stopped",
+    "op_mode": "Manual",
+    "status": "Normal",
+    "tool": [
+      0,
+      0
+    ],
+    "tool_mode": [
+      "Tool",
+      "Tool"
+    ],
+    "wobj": [
+      0,
+      0
+    ]
+  },
+  "frames": [
+    {
+      "index": 0,
+      "send_start_ns": 420995164551042
+    },
+    {
+      "index": 1,
+      "send_start_ns": 420995197880316
+    },
+    {
+      "index": 2,
+      "send_start_ns": 420995231186634
+    },
+    {
+      "index": 3,
+      "send_start_ns": 420995264548296
+    },
+    {
+      "index": 4,
+      "send_start_ns": 420995297883917
+    },
+    {
+      "index": 5,
+      "send_start_ns": 420995331223890
+    },
+    {
+      "index": 6,
+      "send_start_ns": 420995364520314
+    },
+    {
+      "index": 7,
+      "send_start_ns": 420995397880345
+    },
+    {
+      "index": 8,
+      "send_start_ns": 420995431213376
+    },
+    {
+      "index": 9,
+      "send_start_ns": 420995464547512
+    },
+    {
+      "index": 10,
+      "send_start_ns": 420995497878586
+    },
+    {
+      "index": 11,
+      "send_start_ns": 420995531199811
+    },
+    {
+      "index": 12,
+      "send_start_ns": 420995564546643
+    },
+    {
+      "index": 13,
+      "send_start_ns": 420995597879485
+    },
+    {
+      "index": 14,
+      "send_start_ns": 420995631173282
+    },
+    {
+      "index": 15,
+      "send_start_ns": 420995664504793
+    },
+    {
+      "index": 16,
+      "send_start_ns": 420995697882458
+    },
+    {
+      "index": 17,
+      "send_start_ns": 420995731385169
+    },
+    {
+      "index": 18,
+      "send_start_ns": 420995764599433
+    },
+    {
+      "index": 19,
+      "send_start_ns": 420995797881401
+    }
+  ],
+  "controller_returncode": 0
+}
