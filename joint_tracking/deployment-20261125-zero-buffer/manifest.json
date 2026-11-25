@@ -1,0 +1,37 @@
+{
+  "created_utc": "2026-11-25T08:47:29.294820+00:00",
+  "parent_commit": "816df9d937df6ebdf11282e609ff6164e980b3e9",
+  "default_buffer_s": 0,
+  "default_reference": "causal_latest_target",
+  "old_A40": "timed_aj --delay=0.04 / timed_aj_test --preset=A40",
+  "unchanged": "30Hz once per point; physical axis mapping; fixed A gains and V/A/J limits; SDK position protections",
+  "checks": {
+    "ctest": "9/9 passed; includes full30 and constructed 40/1000 points in zero/40ms modes; no RT allocations; no p/v/a jumps; bounded V/A/J; stop/restart",
+    "python": "16/16 passed",
+    "same_input_replay": "2700 real recorded inputs and 32814 original cycle times; both replays bounded",
+    "dynamic_dependencies": "all resolved",
+    "binary_identical_to_build": true
+  },
+  "controller_restarted": false,
+  "real_robot_commands_sent": false,
+  "real_robot_zero_buffer_verified": false,
+  "user_xml_edited_by_this_change": false,
+  "files_sha256": {
+    "joint_tracking/timed_core.hpp": "2ddc85e76ac93ad1bebb093f7ccf09951246cb076a01e4d2bc2e6cb1733aded1",
+    "joint_tracking/fixed_a.hpp": "c2942ce9ae44881528024f20636dcd8f1d14e2701bd37723822e00b795ae9a87",
+    "joint_tracking/timed_plan.cpp": "485f8422be4f2617ded9d50aa7ca8be7ba62f23a3152911c555de6ea0204390a",
+    "joint_tracking/timed_client.py": "3664cbf1b581a65bba2ffb4a422b0b5e1634b0e23fecfa0f9e37a8cf6e6df092",
+    "joint_tracking/tail_replay.cpp": "22c04816f1f36f8fee947c13ede2ecdab38ecd1fed062b02a16f6dcd91b97e13",
+    "joint_tracking/tail_analyze.py": "34a5aaa2cae0a254a746e3be3ae6e8e6d1ed8c09ab00077c3c2f29f832966ed4",
+    "joint_tracking/hold_resume_test.cpp": "6356e03a21e87d819c74b0d562f3443859e87061122d5009cf0384183725c0d1",
+    "joint_tracking/test_motion_test.cpp": "9e20922135a6fa219f20acda4fb583cebe214af35175df16b7e0774e11bc6112",
+    "joint_tracking/timed_registration_test.cpp": "b898eaf75a8ce04d8883a46769b338a5c236c76d82f11e1859c823e352bce150",
+    "joint_tracking/test_tracking.py": "5570ed2fa3e75680cc5409d6c2b0aea0e35e5a9f9d06dd85f81f9408e56220fc",
+    "joint_tracking/libtimed_aj_plan.so": "3b804ea2cc87a41f4e7792cb0d3dac867cb24add54880708ddb6b359b7557323",
+    "joint_tracking/timed_aj_upstream_protocol.zip": "fcda72045629332995887f44ed9fa3ad04baedf177833b6c0766ba6e4005cc05",
+    "joint_tracking/FluxVLA新版接入协议.txt": "a1212f401e52ed95a3a39d252856216d041a97b7760f60873cb9b2e2b2f1047d",
+    "joint_tracking/results/tail-20261125/replay_input.npz": "c82fa1777523ad3d599d65edff7743a8db72d6932bba22986de246e4717dd3cf",
+    "joint_tracking/results/tail-20261125/metrics.json": "ae7bcf79fe49664f72dc4cb15e3cbdbcc128273b8daeaab9a72afc0b1a39d506",
+    "joint_tracking/results/tail-20261125/source_fingerprints.json": "f4e6f6d26484808e4151d4e8db34c3dd66f63e0cff8e82c545f286f3765c1d87"
+  }
+}

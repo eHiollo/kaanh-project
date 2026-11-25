@@ -30,19 +30,19 @@ class TimedJointClient:
     def status(self):
         return self.commands.command('taj_status')
 
-    def start(self,delay=.04,omega=25,jerk_deg_s3=5000,lookahead=1,velocity_ff=.8,acceleration_ff=0,velocity_bandwidth_hz=3,terminal_ff_time_s=.04,startup_ff_time_s=0):
+    def start(self,delay=0,omega=25,jerk_deg_s3=5000,lookahead=1,velocity_ff=.8,acceleration_ff=0,velocity_bandwidth_hz=3,terminal_ff_time_s=.04,startup_ff_time_s=0):
         # Matching legacy keywords remain accepted; production tuning is locked.
-        values=(delay,omega,jerk_deg_s3,lookahead,velocity_ff,acceleration_ff,velocity_bandwidth_hz,terminal_ff_time_s,startup_ff_time_s)
-        fixed=(.04,25,5000,1,.8,0,3,.04,0)
-        if any(not math.isfinite(v) or abs(v-f)>1e-12 for v,f in zip(values,fixed)):
-            raise ValueError('timed_aj is fixed to tested A; tuning overrides are disabled')
+        values=(omega,jerk_deg_s3,lookahead,velocity_ff,acceleration_ff,velocity_bandwidth_hz,terminal_ff_time_s,startup_ff_time_s)
+        fixed=(25,5000,1,.8,0,3,.04,0)
+        if delay not in (0,.04) or any(not math.isfinite(v) or abs(v-f)>1e-12 for v,f in zip(values,fixed)):
+            raise ValueError('timed_aj is fixed to tested A; only delay=0/0.04 may vary')
         status=self.status()
         if status['active']:raise RuntimeError('another timed stream is active')
         robot=self.commands.state()['robot_msg']
         if (robot['op_mode'],robot['activate'],robot['status'],robot['motion'])!=('Manual','Enabled','Normal','Stopped'):
             raise RuntimeError('start requires Manual / manual_en / Normal / Stopped')
         previous_id=status['stream_id']
-        self.commands.start_plan('timed_aj')
+        self.commands.start_plan('timed_aj' if delay==0 else 'timed_aj --delay=0.04')
         for _ in range(250):
             status=self.status()
             if status['active'] and status['ready'] and status['stream_id']>previous_id:

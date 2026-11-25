@@ -47,7 +47,7 @@ struct Service {
     std::atomic<double> model_s{-1};
     std::atomic<unsigned> input_mode{0},input_points{0};
     std::atomic<double> input_scale{1};
-    std::atomic<double> cfg_omega{25},cfg_vf{.8},cfg_af{0},cfg_bandwidth{3},cfg_terminal{.04},cfg_startup{0},cfg_delay{.04},cfg_jerk{5000};
+    std::atomic<double> cfg_omega{25},cfg_vf{.8},cfg_af{0},cfg_bandwidth{3},cfg_terminal{.04},cfg_startup{0},cfg_delay{fixed_a::delay},cfg_jerk{5000};
     std::atomic<bool> cfg_locked{true},cfg_fixed_limits{true};
     std::atomic<bool> waiting_for_input{false},hold_transition{false},end_received{false},final_reference{false};
     std::atomic<double> pause_s{0};std::atomic<std::uint64_t> hold_count{0};
@@ -134,6 +134,7 @@ struct Service {
         return Json{{"ret_code",0},{"implementation","joint_tracking.TimedAj"},{"udp_port",udp_port.load()},{"udp_bind_address",udp_bind_address},
             {"parameter_policy",cfg_locked.load()?"fixed_A":"test_or_init"},
             {"gap_policy",cfg_locked.load()?"hold_and_resume":"brake"},
+            {"reference_policy",cfg_delay.load()==0?"causal_latest_target":"buffered_quintic"},
             {"waiting_for_input",waiting_for_input.load()},{"hold_transition",hold_transition.load()},
             {"end_received",end_received.load()},{"final_reference_reached",final_reference.load()},
             {"pause_s",pause_s.load()},{"hold_count",hold_count.load()},
@@ -186,8 +187,8 @@ public:
         const auto id=requested?requested:service().last_stream.load()+1;
         const auto input_dt=doubleParam("input_dt"),delay=doubleParam("delay"),omega=doubleParam("omega"),jerk=doubleParam("jerk"),vf=doubleParam("velocity_ff"),af=doubleParam("acceleration_ff"),bandwidth=doubleParam("velocity_bandwidth"),terminal=doubleParam("terminal_ff_time"),startup=doubleParam("startup_ff_time");
         if(!fixed_a::compatible(input_dt,delay,lookahead,omega,jerk,vf,af,bandwidth,terminal,startup))
-            throw std::runtime_error("timed_aj is fixed to tested A; only stream_id may vary");
-        configure(id,fixed_a::input_dt,fixed_a::delay,fixed_a::lookahead,fixed_a::omega,fixed_a::jerk,
+            throw std::runtime_error("timed_aj is fixed to tested A; only stream_id and delay=0/0.04 may vary");
+        configure(id,fixed_a::input_dt,delay,fixed_a::lookahead,fixed_a::omega,fixed_a::jerk,
                   fixed_a::velocity_ff,fixed_a::acceleration_ff,fixed_a::bandwidth,fixed_a::terminal,fixed_a::startup,true,true);
     }
 protected:
@@ -198,7 +199,7 @@ protected:
     void configure(std::uint64_t id,double input_dt,double delay,std::uint64_t lookahead,double omega,double jerk,double vf,double af,double bandwidth,double terminal,double startup,bool fixed_limits=false,bool locked=false){
         auto& s=service();
         if(id==0||id<=s.last_stream.load())throw std::runtime_error("stream_id must increase after restart");
-        if(!std::isfinite(input_dt)||input_dt<.004||input_dt>.1||!std::isfinite(delay)||(lookahead!=1&&lookahead!=2)||delay<lookahead*input_dt+.004||delay>.5||!std::isfinite(omega)||omega<5||omega>60||!std::isfinite(jerk)||jerk<100||jerk>20000||!std::isfinite(vf)||vf<0||vf>1||!std::isfinite(af)||af<0||af>1||!std::isfinite(bandwidth)||bandwidth<0||bandwidth>20||!std::isfinite(terminal)||(terminal!=0&&(terminal<.02||terminal>.3))||!std::isfinite(startup)||(startup!=0&&(startup<.02||startup>.3)))throw std::runtime_error("invalid timed tracking parameters");
+        if(!std::isfinite(input_dt)||input_dt<.004||input_dt>.1||!std::isfinite(delay)||(lookahead!=1&&lookahead!=2)||(delay!=0&&delay<lookahead*input_dt+.004)||delay>.5||!std::isfinite(omega)||omega<5||omega>60||!std::isfinite(jerk)||jerk<100||jerk>20000||!std::isfinite(vf)||vf<0||vf>1||!std::isfinite(af)||af<0||af>1||!std::isfinite(bandwidth)||bandwidth<0||bandwidth>20||!std::isfinite(terminal)||(terminal!=0&&(terminal<.02||terminal>.3))||!std::isfinite(startup)||(startup!=0&&(startup<.02||startup>.3)))throw std::runtime_error("invalid timed tracking parameters");
         requireReady();
         auto run=std::make_shared<Runtime>();
         run->engine.lookahead=static_cast<unsigned>(lookahead);run->engine.input_dt=input_dt;run->engine.delay=delay;run->engine.omega=omega;run->engine.velocity_ff=vf;run->engine.acceleration_ff=af;run->engine.velocity_bandwidth_hz=bandwidth;run->engine.terminal_ff_time_s=terminal;run->engine.startup_ff_time_s=startup;
@@ -258,15 +259,15 @@ public:
     void prepareNrt()override{
         requireReady();const auto preset=stringParam("preset");
         double omega=30,vf=0,band=0,terminal=0;
-        if(preset=="A"){omega=25;vf=.8;band=3;terminal=.04;}
+        if(preset=="A"||preset=="A40"){omega=25;vf=.8;band=3;terminal=.04;}
         else if(preset=="B"){omega=22;vf=.8;band=4;terminal=.04;}
         else if(preset=="C"){omega=20;vf=.9;band=4;terminal=.02;}
-        else if(preset!="baseline")throw std::runtime_error("preset must be baseline, A, B or C");
+        else if(preset!="baseline")throw std::runtime_error("preset must be baseline, A, A40, B or C");
         std::vector<Vec> points(sample_positions.begin(),sample_positions.end());
         for(unsigned j=0;j<axes;++j){auto& m=controller()->motorPool()[j];
             if(std::abs(m.targetPos()-sample_initial[j])>.2*std::acos(-1)/180)throw std::runtime_error("return to package init pose first: timed_aj_init");
             for(const auto& point:points)if(point[j]<m.minPos()||point[j]>m.maxPos())throw std::runtime_error("replay exceeds joint position limit");}
-        configure(service().last_stream.load()+1,1./30,.04,1,omega,5000,vf,0,band,terminal,0,true,preset=="A");
+        configure(service().last_stream.load()+1,1./30,preset=="A"?0:.04,1,omega,5000,vf,0,band,terminal,0,true,preset=="A"||preset=="A40");
         run_->internal=true;run_->feed.points=std::move(points);
         service().input_mode=1;service().input_points=run_->feed.points.size();
     }

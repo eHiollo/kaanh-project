@@ -1,0 +1,21 @@
+test_full_prediction_and_initial_mapping (test_deployed_sample.DeployedSampleTest) ... ok
+test_40ms_baseline_remains_selectable (test_tracking.TrackingTests) ... ok
+test_bounded_long_stream_is_within_model_limits (test_tracking.TrackingTests) ... ok
+test_constructed_blocks_labelled (test_tracking.TrackingTests) ... ok
+test_historical_send_origin_not_shifted (test_tracking.TrackingTests) ... ok
+test_interpolation_through_original_times_and_hold (test_tracking.TrackingTests) ... ok
+test_no_invalid_zero_or_time_shift_acceptance (test_tracking.TrackingTests) ... ok
+test_occupied_port_is_rejected (test_tracking.TrackingTests) ... ok
+test_packet_header_units_and_no_grippers (test_tracking.TrackingTests) ... ok
+test_remote_command_and_plan_hosts_without_network (test_tracking.TrackingTests) ... ok
+test_remote_target_host_without_robot_connection (test_tracking.TrackingTests) ... ok
+test_sample_and_mapping (test_tracking.TrackingTests) ... ok
+test_timed_protocol_keeps_radians_and_rejects_bad_targets (test_tracking.TrackingTests) ... ok
+test_tuning_override_is_rejected_before_robot_access (test_tracking.TrackingTests) ... ok
+test_upstream_start_uses_hardware_selected_A (test_tracking.TrackingTests) ... ok
+test_virtual_config_preserves_limits (test_tracking.TrackingTests) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.443s
+
+OK

@@ -50,7 +50,7 @@ public:
     double clock_pause_s(double now)const noexcept {
         return paused_s+(waiting_for_input?std::max(0.0,now-hold_started_s_):0.0);
     }
-    bool hold_transition(double now)const noexcept {return waiting_for_input&&now<hold_started_s_+hold_transition_s_;}
+    bool hold_transition(double now)const noexcept {return delay>0&&waiting_for_input&&now<hold_started_s_+hold_transition_s_;}
     bool final_reference_reached()const noexcept {return ended&&!waiting_for_input&&state==Holding&&model_s>=final_index*input_dt;}
 
     void reset(const Vec& initial,const Limits& l,double now) noexcept {
@@ -91,7 +91,32 @@ public:
         if(state==Awaiting)return;
         bool constrained=false;
         if(state!=Braking) {
-          if(waiting_for_input) {
+          if(delay==0) {
+            // Causal zero-buffer mode: no future point is required. The latest
+            // received position is a ZOH reference; output p/v/a stays continuous
+            // through the same bounded-jerk tracker. Backward node derivatives
+            // feed only the persistent, band-limited velocity estimator.
+            const auto k=next_index-1;
+            const double age=now-points_[k%window].received_ns*1e-9;
+            if(waiting_for_input&&k!=hold_index_) {
+                paused_s+=std::max(0.0,now-hold_started_s_);
+                waiting_for_input=false;
+            }
+            if(!ended&&age>=input_dt+dt&&!waiting_for_input) {
+                hold_index_=k;hold_started_s_=points_[k%window].received_ns*1e-9+input_dt+dt;
+                waiting_for_input=true;++hold_count;
+            }
+            hold_elapsed_s_=waiting_for_input?std::max(0.0,now-hold_started_s_):0;
+            model_s=k*input_dt;
+            state=(waiting_for_input||ended)?Holding:Tracking;
+            for(unsigned j=0;j<axes;++j) {
+                const auto last=node(k,j);
+                reference[j]=last.p;
+                reference_v[j]=(waiting_for_input||ended)?0:last.v;
+                reference_a[j]=(waiting_for_input||ended)?0:last.a;
+                constrained|=reference_v[j]<limits.vmin[j]||reference_v[j]>limits.vmax[j]||reference_a[j]<limits.amin[j]||reference_a[j]>limits.amax[j];
+            }
+          } else if(waiting_for_input) {
             hold_reference(now);
             if(!hold_transition(now)&&next_index>hold_index_+lookahead){
                 const double shift=std::max(0.0,now-anchor_s-delay-hold_index_*input_dt);

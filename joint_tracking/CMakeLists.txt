@@ -54,3 +54,5 @@ add_executable(fixed_a_test fixed_a_test.cpp)
 add_test(NAME timed_fixed_A COMMAND fixed_a_test)
 add_executable(hold_resume_test hold_resume_test.cpp)
 add_test(NAME timed_hold_resume COMMAND hold_resume_test)
+# Standalone recorded-input replay: no SDK, socket, or hardware access.
+add_executable(tail_replay tail_replay.cpp)

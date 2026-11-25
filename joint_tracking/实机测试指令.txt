@@ -1,3 +1,6 @@
+0ms试验版本：需在当前运动停止后由操作者重启kaanhbin加载；本次没有重启或发送运动。
+默认timed_aj/timed_aj_test均为0ms；旧A使用--delay=0.04/--preset=A40。
+
 外部接入更新：直接timed_aj，自动内部编号；允许块间无点时保持末点并续接。
 不要只看state=3判断结束，使用final_reference_reached；详见FluxVLA新版接入协议.txt。
 
@@ -18,7 +21,7 @@ timed_aj_init --speed=5 --acceleration=25 --jerk=500
 timed_aj_test
 
 默认A（也可显式 --preset=A）。完整使用 actions_full.npy 的30个点，30Hz，每点一次，名义输入窗口1秒；
-末点在29/30秒。命令还包含40ms缓冲、受限跟踪的收敛和停止时间。
+末点在29/30秒。默认接收缓冲为0ms，仍包含受限跟踪的收敛和停止时间。
 这是原包同一块真实模型预测；原日志只执行过前20点，后10点当时未执行。
 本次按用户最新要求显式选择全部30点，不拼接、不缩放、不平移绝对关节姿态。
 没有用到夹爪值，没有夹爪IO，不需要上游、UDP发包脚本或第二个回放进程。
@@ -28,14 +31,19 @@ timed_aj_test
 对照参数只需换preset：
 timed_aj_test --preset=baseline
 timed_aj_test --preset=A
+timed_aj_test --preset=A40
 timed_aj_test --preset=B
 timed_aj_test --preset=C
 
 baseline：ω30，速度前馈0，加速度前馈0，无带限估计/淡出。
-A：ω25，速度前馈0.8，带宽3Hz，末点淡出40ms。
+A：0ms接收缓冲、因果最新目标保持；ω25，速度前馈0.8，带宽3Hz，末点淡出40ms。
+A40：原硬件测试A，40ms接收缓冲及五次插值，其余增益限值同A。
 B：ω22，速度前馈0.8，带宽4Hz，末点淡出40ms。
 C：ω20，速度前馈0.9，带宽4Hz，末点淡出20ms。
-A/B/C加速度前馈均0。全部保持30Hz、40ms缓冲、固定速度135/162°/s、加速度225°/s²及J5000。
+全部加速度前馈为0、30Hz单发、固定速度135/162°/s、加速度225°/s²及J5000。
+A默认0ms；A40/baseline/B/C仍用40ms。对照请每次先回init。
+外部默认timed_aj为0ms；旧版对照timed_aj --delay=0.04。
+用taj_status核对parameters.delay_s及reference_policy。
 现场对照后固化A为默认：timed_aj_test、timed_aj及TimedJointClient.start()一致。
 生产timed_aj已固定A；XML和电机V/A不能覆盖跟踪参数。旧调参项与A不同时报错。
 历史baseline/B/C仍通过测试命令显式选择；它们不改变生产timed_aj配置。核心Engine和历史离线工具保留ω30零前馈，
@@ -84,6 +92,7 @@ Modbus夹爪仍为虚拟，本轮关节测试不使用夹爪IO。
 需要正式有效反馈时仍使用已有record_start/heartbeat/record_stop流程。
 可设置TIMED_AJ_RECORD_DIR改变本次记录位置，默认目录按进程隔离，避免覆盖重复实验。
 
+以下为此前40ms版本的历史实机结果，不能作为本次0ms的验证。
 用户已完成实机测试并反馈各组效果均好；本次根据7次真实轨迹记录选择A。
 A两次原时间轴反馈RMS约0.443°，延后诊断93ms，末点方向过冲约0.110°，
 相比C少约0.058°过冲且更早收尾。记录及选择依据见deployment-20261125-default-A/选择说明.txt。

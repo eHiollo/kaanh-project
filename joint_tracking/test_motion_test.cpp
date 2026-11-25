@@ -25,14 +25,15 @@ void simulate(TestFeed& feed,Engine& engine,bool interrupt=false){
     if(!interrupt)for(unsigned j=0;j<axes;++j)require(std::abs(engine.p[j]-feed.points.back()[j])<.02*std::acos(-1)/180,"endpoint convergence");
 }
 int main(){
-    for(unsigned preset=0;preset<4;++preset){TestFeed feed;feed.points={sample_positions.begin(),sample_positions.end()};Engine engine;
-        engine.omega=preset==0?30:preset==1?25:preset==2?22:20;engine.velocity_ff=preset==0?0:preset==3?.9:.8;engine.velocity_bandwidth_hz=preset==0?0:preset==1?3:4;engine.terminal_ff_time_s=preset==0?0:preset==3?.02:.04;engine.reset(sample_initial,limits(),0);
+    for(unsigned preset=0;preset<5;++preset){TestFeed feed;feed.points={sample_positions.begin(),sample_positions.end()};Engine engine;const unsigned profile=preset==4?1:preset;
+        engine.omega=profile==0?30:profile==1?25:profile==2?22:20;engine.velocity_ff=profile==0?0:profile==3?.9:.8;engine.velocity_bandwidth_hz=profile==0?0:profile==1?3:4;engine.terminal_ff_time_s=profile==0?0:profile==3?.02:.04;if(preset==4){engine.delay=0;engine.hold_on_gap=true;}engine.reset(sample_initial,limits(),0);
         simulate(feed,engine);require(feed.next==30,"must replay all 30 original points");
     }
     Vec far=sample_initial;far[0]+=.3;far[6]-=.2;
     TestFeed init;init.points=init_points(far,limits(),5,25,500);Engine approach;approach.reset(far,limits(5,25,500),0);simulate(init,approach);
     require(init.points.front()==far&&init.points.back()==sample_initial,"exact package init endpoint");
     TestFeed cancelled;cancelled.points={sample_positions.begin(),sample_positions.end()};Engine e;e.reset(sample_initial,limits(),0);simulate(cancelled,e,true);
+    TestFeed cancel_zero;cancel_zero.points={sample_positions.begin(),sample_positions.end()};Engine z;z.delay=0;z.omega=25;z.velocity_ff=.8;z.velocity_bandwidth_hz=3;z.hold_on_gap=true;z.reset(sample_initial,limits(),0);simulate(cancel_zero,z,true);
     bool rejected=false;try{init_points(far,limits(),0,25,500);}catch(const std::exception&){rejected=true;}require(rejected,"zero speed must be rejected");
     std::cout<<"PASS full30 presets, one-send RT source/no allocations, auto completion, bounded init and active stop\n";
 }

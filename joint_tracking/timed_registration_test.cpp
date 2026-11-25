@@ -51,7 +51,9 @@ int main(int argc,char** argv){try{
             plan.parse("timed_aj");
             require(plan.uint64Param("stream_id")==0,"task numbering must be automatic by default");
             require(plan.doubleParam("omega")==25&&plan.doubleParam("velocity_ff")==.8&&plan.doubleParam("velocity_bandwidth")==3&&plan.doubleParam("terminal_ff_time")==.04,"upstream default must match hardware-selected A");
-            require(plan.doubleParam("delay")==.04&&plan.doubleParam("jerk")==5000&&plan.doubleParam("acceleration_ff")==0,"tracking limits/buffer changed");
+            require(plan.doubleParam("delay")==0&&plan.doubleParam("jerk")==5000&&plan.doubleParam("acceleration_ff")==0,"tracking limits/buffer changed");
+            plan.parse("timed_aj --delay=0.04");
+            require(plan.doubleParam("delay")==.04,"40ms comparison command missing");
             plan.parse("timed_aj --omega=30");
             bool rejected=false;try{plan.prepareNrt();}catch(const std::exception& e){rejected=std::string(e.what()).find("fixed to tested A")!=std::string::npos;}
             require(rejected,"explicit tuning must be rejected before robot/motor access");
@@ -61,6 +63,8 @@ int main(int argc,char** argv){try{
             require(plan.stringParam("preset")=="A","onboard default must match hardware-selected A");
             plan.parse("timed_aj_test --preset=baseline");
             require(plan.stringParam("preset")=="baseline","baseline must remain selectable");
+            plan.parse("timed_aj_test --preset=A40");
+            require(plan.stringParam("preset")=="A40","old A40 comparison command missing");
             plan.parse("timed_aj_test --preset=B");
             require(plan.stringParam("preset")=="B","test command parameters not parsed");
         }

@@ -17,6 +17,7 @@ Engine create(double inherited_speed,double inherited_acc){
     e.reset(sample_initial,l,0);return e;
 }
 int main(){try{
+    require(fixed_a::compatible(1./30,0,1,25,5000,.8,0,3,.04,0),"zero-buffer A rejected");
     require(fixed_a::compatible(1./30,.04,1,25,5000,.8,0,3,.04,0),"tested A rejected");
     const std::array<double,10> original={1./30,.04,1,25,5000,.8,0,3,.04,0};
     for(unsigned k=0;k<original.size();++k){auto changed=original;changed[k]+=1;

@@ -44,6 +44,16 @@ class TrackingTests(unittest.TestCase):
             commands.start_plan.assert_called_once_with('timed_aj')
         finally:client.socket.close()
 
+    def test_40ms_baseline_remains_selectable(self):
+        commands=Mock()
+        commands.command.side_effect=[dict(active=False,stream_id=8),dict(active=True,ready=True,stream_id=9)]
+        commands.state.return_value={'robot_msg':dict(op_mode='Manual',activate='Enabled',status='Normal',motion='Stopped')}
+        client=TimedJointClient(command_client=commands)
+        try:
+            client.start(delay=.04)
+            commands.start_plan.assert_called_once_with('timed_aj --delay=0.04')
+        finally:client.socket.close()
+
     def test_tuning_override_is_rejected_before_robot_access(self):
         commands=Mock();client=TimedJointClient(command_client=commands)
         try:

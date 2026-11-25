@@ -1,0 +1,24 @@
+Internal ctest changing into directory: /home/kaanh/Desktop/kaanh-project/build/joint-tracking
+Test project /home/kaanh/Desktop/kaanh-project/build/joint-tracking
+    Start 1: timed_core
+1/9 Test #1: timed_core .......................   Passed    0.04 sec
+    Start 2: timed_registration_real
+2/9 Test #2: timed_registration_real ..........   Passed    0.43 sec
+    Start 3: timed_registration_virtual
+3/9 Test #3: timed_registration_virtual .......   Passed    0.38 sec
+    Start 4: timed_registration_period
+4/9 Test #4: timed_registration_period ........   Passed    0.21 sec
+    Start 5: timed_registration_tampered
+5/9 Test #5: timed_registration_tampered ......   Passed    0.32 sec
+    Start 6: timed_registration_network
+6/9 Test #6: timed_registration_network .......   Passed    0.32 sec
+    Start 7: timed_internal_motion
+7/9 Test #7: timed_internal_motion ............   Passed    0.01 sec
+    Start 8: timed_fixed_A
+8/9 Test #8: timed_fixed_A ....................   Passed    0.01 sec
+    Start 9: timed_hold_resume
+9/9 Test #9: timed_hold_resume ................   Passed    0.05 sec
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =   1.78 sec
