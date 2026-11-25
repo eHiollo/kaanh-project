@@ -1,3 +1,6 @@
+末端入口timed_ee已实现，复用timed_aj/capture_fast。位姿m+xyzw、ee0右/ee1左。
+接入说明：timed_ee接入说明.txt；隔离虚拟测量：results/timed-ee-v1/结论.txt。
+
 实机运行时并行虚拟验证：parallel_virtual.py；用法见“虚拟并行测试说明.txt”。
 独立网络/端口/运行目录，测试专用虚拟总线适配，不修改或重启实机。
 

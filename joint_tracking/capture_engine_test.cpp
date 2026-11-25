@@ -8,10 +8,10 @@ void* operator new(std::size_t n){if(forbid_heap)std::abort();if(auto p=std::mal
 void operator delete(void* p)noexcept{std::free(p);}
 void operator delete(void* p,std::size_t)noexcept{std::free(p);}
 void require(bool ok,const char* why){if(!ok){std::cerr<<why<<'\n';std::abort();}}
-void run(bool always,bool stop_early){
+void run(bool always,bool stop_early,double tolerance=.5){
  Engine e;Limits l;for(unsigned j=0;j<axes;++j){l.pmin[j]=-4;l.pmax[j]=4;}fixed_a::apply_motion_limits(l);
  e.limits=l;fixed_a::apply_capture_fast(e);l=e.limits;
- e.delay=0;e.omega=25;e.velocity_ff=.8;e.velocity_bandwidth_hz=3;e.hold_on_gap=true;e.capture_enabled=true;e.capture_always=always;e.capture_tolerance=.5*fixed_a::rad;e.reset({},l,0);
+ e.delay=0;e.omega=25;e.velocity_ff=.8;e.velocity_bandwidth_hz=3;e.hold_on_gap=true;e.capture_enabled=true;e.capture_always=always;e.capture_tolerance=tolerance*fixed_a::rad;e.reset({},l,0);
  unsigned sent=0;Vec goal{};forbid_heap=true;
  for(unsigned c=0;c<11000;++c){double now=c*.004;
   if(stop_early&&c==150)e.brake(ManualStop);
@@ -31,4 +31,4 @@ void run(bool always,bool stop_early){
  else {require(sent==1000&&e.final_reference_reached(),"all targets reach final reference");for(unsigned j=0;j<axes;++j)require(std::abs(e.p[j]-goal[j])<=e.capture_tolerance+1e-10&&e.v[j]==0&&e.a[j]==0,"finite hold inside permitted band");}
  e.reset(e.p,l,50);require(e.state==Awaiting&&!e.capture_active&&!e.capture_was_waiting&&e.capture_plans==0,"reset clears capture state");
 }
-int main(){for(bool mode:{false,true}){run(mode,false);run(mode,true);}std::cout<<"PASS capture Engine: gap/direct 1000 constructed targets, reversals, C2 bounds, no RT heap, active stop and restart\n";}
+int main(){run(true,false,0);run(true,true,0);for(bool mode:{false,true}){run(mode,false);run(mode,true);}std::cout<<"PASS capture Engine: gap/direct 1000 constructed targets, reversals, C2 bounds, no RT heap, active stop and restart\n";}

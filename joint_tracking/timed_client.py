@@ -18,6 +18,10 @@ def encode_target(stream_id,index,position_rad,final=False):
 
 
 class TimedJointClient:
+    plan_command='timed_aj'
+    status_command='taj_status'
+    stop_command='taj_stop'
+
     def __init__(self,command_client=None,host='127.0.0.1',udp_port=10000):
         # Reuse an existing command channel when the host already controls the
         # SDK: its WebSocket listener serves one command connection at a time.
@@ -28,7 +32,7 @@ class TimedJointClient:
         self.stream_id=None;self.index=0;self.ended=False;self.last_position_deg=None
 
     def status(self):
-        return self.commands.command('taj_status')
+        return self.commands.command(self.status_command)
 
     def start(self,delay=0,omega=25,jerk_deg_s3=5000,lookahead=1,velocity_ff=.8,acceleration_ff=0,velocity_bandwidth_hz=3,terminal_ff_time_s=.04,startup_ff_time_s=0):
         # Matching legacy keywords remain accepted; production tuning is locked.
@@ -42,7 +46,7 @@ class TimedJointClient:
         if (robot['op_mode'],robot['activate'],robot['status'],robot['motion'])!=('Manual','Enabled','Normal','Stopped'):
             raise RuntimeError('start requires Manual / manual_en / Normal / Stopped')
         previous_id=status['stream_id']
-        self.commands.start_plan('timed_aj' if delay==0 else 'timed_aj --delay=0.04')
+        self.commands.start_plan(self.plan_command if delay==0 else self.plan_command+' --delay=0.04')
         for _ in range(250):
             status=self.status()
             if status['active'] and status['ready'] and status['stream_id']>previous_id:
@@ -84,7 +88,7 @@ class TimedJointClient:
     def stop(self):
         status=self.status()
         if self.stream_id is None or status['stream_id']!=self.stream_id:return status
-        self.commands.command('taj_stop')
+        self.commands.command(self.stop_command)
         for _ in range(250):
             status=self.status()
             if not status['active'] and self.commands.state()['robot_msg']['motion']=='Stopped':self.ended=True;return status

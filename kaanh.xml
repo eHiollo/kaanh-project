@@ -2313,6 +2313,11 @@
                     </GroupParam>
                 </Command>
             </HandClear>
+            <joint_tracking.TimedEe name="timed_ee">
+                <Command __prop_name__="command" name="timed_ee">
+                    <GroupParam name="options"><Param name="stream_id" default="0"/></GroupParam>
+                </Command>
+            </joint_tracking.TimedEe>
             <joint_tracking.TimedAj name="timed_aj">
                 <Command __prop_name__="command" name="timed_aj"><GroupParam name="options"><Param name="stream_id" default="1"/><Param name="input_dt" default="0.033333333333333333"/><Param name="delay" default="0.040"/><Param name="lookahead" default="1"/><Param name="omega" default="25"/><Param name="jerk" default="5000"/><Param name="velocity_ff" default="0.8"/><Param name="acceleration_ff" default="0"/><Param name="velocity_bandwidth" default="3"/><Param name="terminal_ff_time" default="0.040"/><Param name="startup_ff_time" default="0"/></GroupParam></Command>
             </joint_tracking.TimedAj>

@@ -6,6 +6,7 @@
 #include "timed_core.hpp"
 #include "fixed_a.hpp"
 #include "test_motion.hpp"
+#include "ee_kinematics.hpp"
 #include <atomic>
 #include <cerrno>
 #include <cstring>
@@ -39,6 +40,7 @@ struct Cycle {
     double pause_s=0;std::uint64_t holds=0;
 };
 struct Receipt { std::int64_t ns=0,end_ns=0;std::uint64_t stream=0,index=0;int accepted=0;Vec p{}; };
+struct EeReceipt {std::int64_t ns=0,end_ns=0,ik_ns=0;std::uint64_t index=0;int reason=0;EePoses poses{};};
 struct Service {
     std::atomic<bool> active{false},ready{false},accept{false},running{false};
     std::atomic<std::uint64_t> stream{0},last_stream{0},head{0},tail{0},received{0},rejected{0},duplicates{0};
@@ -46,6 +48,12 @@ struct Service {
     std::atomic<std::uint64_t> consumed{0},constraint_cycles{0};
     std::atomic<double> model_s{-1};
     std::atomic<unsigned> input_mode{0},input_points{0};
+    std::atomic<bool> cfg_ee{false};
+    std::shared_ptr<EeKinematics> ee_context; // NRT only, protected by inbound.
+    std::array<EeReceipt,event_capacity> ee_events{};
+    std::atomic<unsigned> ee_event_count{0};
+    std::array<std::atomic<double>,axes> command_q{},command_v{};
+    std::atomic<std::uint64_t> command_version{0};
     std::atomic<double> input_scale{1};
     std::atomic<double> cfg_omega{25},cfg_vf{.8},cfg_af{0},cfg_bandwidth{3},cfg_terminal{.04},cfg_startup{0},cfg_delay{fixed_a::delay},cfg_jerk{12000};
     std::atomic<bool> cfg_locked{true},cfg_fixed_limits{true};
@@ -91,10 +99,24 @@ struct Service {
                 if(current!=sid){current=sid;expected=0;}
                 if(idx<expected){++duplicates;continue;}
                 if(idx>expected){stop=SequenceGap;accept=false;++rejected;continue;}
-                const auto& values=doc.at("position_rad");
-                if(!values.is_array()||values.size()!=axes)throw std::runtime_error("expected position_rad[12]");
                 Point point;point.stream=sid;point.index=idx;point.received_ns=stamp;point.final=doc.value("final",false);
-                for(unsigned j=0;j<axes;++j){point.p[j]=values[j].get<double>();if(!std::isfinite(point.p[j]))throw std::runtime_error("non-finite joint");}
+                if(cfg_ee.load()){
+                    EePoses poses{};int failure=InvalidInput;std::int64_t ik_ns=0;
+                    try{
+                        if(doc.contains("position_rad")||doc.at("frame")!="wobj0"||doc.at("tool")!="tool0")throw std::runtime_error("EE frame/tool mismatch");
+                        const auto& values=doc.at("pose_m_quat");
+                        if(!values.is_array()||values.size()!=2)throw std::runtime_error("expected two EE poses");
+                        for(unsigned i=0;i<2;++i){if(!values[i].is_array()||values[i].size()!=7)throw std::runtime_error("expected xyz plus xyzw");for(unsigned j=0;j<7;++j)poses[i][j]=values[i][j].get<double>();}
+                        const auto begin=clock_ns();failure=ee_context?ee_context->solve(poses,point.p):IkFailure;ik_ns=clock_ns()-begin;
+                    }catch(...){failure=InvalidInput;}
+                    const auto k=ee_event_count.fetch_add(1);if(k<event_capacity)ee_events[k]={stamp,clock_ns(),ik_ns,idx,failure,poses};
+                    if(failure){stop=failure;accept=false;++rejected;continue;}
+                }else{
+                    if(doc.contains("pose_m_quat"))throw std::runtime_error("EE packet requires timed_ee");
+                    const auto& values=doc.at("position_rad");
+                    if(!values.is_array()||values.size()!=axes)throw std::runtime_error("expected position_rad[12]");
+                    for(unsigned j=0;j<axes;++j){point.p[j]=values[j].get<double>();if(!std::isfinite(point.p[j]))throw std::runtime_error("non-finite joint");}
+                }
                 const auto h=head.load(std::memory_order_relaxed),t=tail.load(std::memory_order_acquire);
                 if(h-t>=queue_capacity){stop=QueueFull;accept=false;++rejected;continue;}
                 queue[h%queue_capacity]=point;head.store(h+1,std::memory_order_release);
@@ -132,7 +154,7 @@ struct Service {
         Json flags=Json::array();for(const auto& flag:virtual_axes)flags.push_back(flag.load());
         Json vmin=Json::array(),vmax=Json::array(),amin=Json::array(),amax=Json::array(),jmax=Json::array();
         for(unsigned j=0;j<axes;++j){vmin.push_back(cfg_vmin[j].load()/fixed_a::rad);vmax.push_back(cfg_vmax[j].load()/fixed_a::rad);amin.push_back(cfg_amin[j].load()/fixed_a::rad);amax.push_back(cfg_amax[j].load()/fixed_a::rad);jmax.push_back(cfg_jmax[j].load()/fixed_a::rad);}
-        return Json{{"ret_code",0},{"implementation","joint_tracking.TimedAj"},{"udp_port",udp_port.load()},{"udp_bind_address",udp_bind_address},
+        return Json{{"ret_code",0},{"implementation",cfg_ee.load()?"joint_tracking.TimedEe":"joint_tracking.TimedAj"},{"control_space",cfg_ee.load()?"ee":"joint"},{"udp_port",udp_port.load()},{"udp_bind_address",udp_bind_address},
             {"parameter_policy",(cfg_capture_mode.load()&&input_mode.load()!=0)?"test_endpoint_capture":cfg_locked.load()?"fixed_A":"test_or_init"},
             {"tracking_profile",cfg_capture_mode.load()==2?"capture_fast":cfg_capture_mode.load()==1?"capture_hold":"legacy_tracker"},
             {"gap_policy",cfg_locked.load()?"hold_and_resume":"brake"},
@@ -153,6 +175,37 @@ struct Service {
             {"consumed",consumed.load()},{"queue_depth",head.load()-tail.load()},
             {"model_s",model_s.load()},{"constraint_cycles",constraint_cycles.load()}};
     }
+    Json ee_status(){
+        std::lock_guard<std::mutex> lock(inbound);auto result=status();
+        result["pose_convention"]="xyz_m_quaternion_xyzw";result["frame"]="wobj0";result["tool"]="tool0";
+        result["ee_order"]={"physical_right_ee0","physical_left_ee1"};
+        result["path_policy"]="per_target_ik_then_capture_fast_joint_tracking";
+        result["cartesian_line_guaranteed"]=false;result["max_joint_target_step_rad"]=.35;
+        if(ee_context&&cfg_ee.load()){
+            Vec q{},v{};bool valid=false;
+            for(unsigned retry=0;retry<64;++retry){
+                const auto seq=command_version.load(std::memory_order_acquire);if(seq&1)continue;
+                for(unsigned j=0;j<axes;++j){q[j]=command_q[j].load();v[j]=command_v[j].load();}
+                if(seq==command_version.load(std::memory_order_acquire)){valid=true;break;}
+            }
+            if(!valid)throw std::runtime_error("EE command snapshot busy");
+            const auto actual=ee_context->forward(q);result["command_pose_m_quat"]=actual;
+            result["goal_pose_m_quat"]=ee_context->pose_goal;
+            result["ee_endpoint_policy"]="exact_ik_goal";
+            result["endpoint_position_tolerance_m"]=.001;
+            result["endpoint_orientation_tolerance_rad"]=.1*fixed_a::rad;
+            std::array<double,2> position_error{},orientation_error{};
+            for(unsigned i=0;i<2;++i){
+                double p2=0,dot=0;for(unsigned j=0;j<3;++j)p2+=std::pow(actual[i][j]-ee_context->pose_goal[i][j],2);
+                for(unsigned j=3;j<7;++j)dot+=actual[i][j]*ee_context->pose_goal[i][j];
+                position_error[i]=std::sqrt(p2);orientation_error[i]=2*std::acos(std::clamp(std::abs(dot),0.,1.));
+            }
+            result["endpoint_position_error_m"]=position_error;result["endpoint_orientation_error_rad"]=orientation_error;
+            result["command_joint_rad"]=q;result["command_joint_velocity_rad_s"]=v;result["joint_goal_rad"]=ee_context->goal;
+            result["ee_pose_source"]="command_fk";
+        }
+        return result;
+    }
     void dump() {
         const char* root=std::getenv("TIMED_AJ_RECORD_DIR");if(!root)return;
         const std::string prefix=std::string(root)+"/stream_"+std::to_string(stream.load());
@@ -167,6 +220,11 @@ struct Service {
         std::ofstream ev(prefix+"_events.csv");ev<<std::setprecision(17)<<"monotonic_ns,end_ns,stream_id,index,accepted";
         for(unsigned j=0;j<axes;++j)ev<<",pos"<<j;ev<<'\n';
         for(unsigned i=0;i<std::min(event_count.load(),event_capacity);++i){const auto& e=events[i];ev<<e.ns<<','<<e.end_ns<<','<<e.stream<<','<<e.index<<','<<e.accepted;for(double p:e.p)ev<<','<<p;ev<<'\n';}
+        if(cfg_ee.load()){
+            std::ofstream ee(prefix+"_ee_events.csv");ee<<std::setprecision(17)<<"monotonic_ns,end_ns,ik_ns,index,reason";
+            for(unsigned i=0;i<2;++i)for(unsigned j=0;j<7;++j)ee<<",ee"<<i<<"_"<<j;ee<<'\n';
+            for(unsigned i=0;i<std::min(ee_event_count.load(),event_capacity);++i){const auto& e=ee_events[i];ee<<e.ns<<','<<e.end_ns<<','<<e.ik_ns<<','<<e.index<<','<<e.reason;for(auto pose:e.poses)for(double x:pose)ee<<','<<x;ee<<'\n';}
+        }
         auto meta=status();meta["active"]=false;meta["virtual_feedback"]=all_virtual.load();meta["production_feedback_valid"]=false;
         meta["feedback_note"]="Raw actualPos samples; bus/PDO validity is owned by the independent production recorder.";
         meta["overflow"]=cycle_count.load()>trace_capacity||event_count.load()>event_capacity;
@@ -219,7 +277,7 @@ protected:
         bool idle=false;if(!s.active.compare_exchange_strong(idle,true))throw std::runtime_error("timed tracking already active");
         run_=std::move(run);s.input_mode=0;s.input_points=0;s.input_scale=1;s.accept=false;s.ready=false;s.stop=0;s.state=Awaiting;s.reason=None;s.received=0;s.rejected=0;s.duplicates=0;s.consumed=0;s.constraint_cycles=0;
         s.cfg_omega=omega;s.cfg_vf=vf;s.cfg_af=af;s.cfg_bandwidth=bandwidth;s.cfg_terminal=terminal;s.cfg_startup=startup;s.cfg_delay=delay;s.cfg_jerk=jerk;
-        s.cfg_capture_mode=0;s.cfg_endpoint_tolerance=0;
+        s.cfg_capture_mode=0;s.cfg_endpoint_tolerance=0;s.cfg_ee=false;s.ee_context.reset();s.ee_event_count=0;
         s.cfg_locked=locked;s.cfg_fixed_limits=fixed_limits;s.record_limits(run_->engine.limits);
         s.waiting_for_input=false;s.hold_transition=false;s.end_received=false;s.final_reference=false;s.pause_s=0;s.hold_count=0;
         s.clear_pending(); // inactive RT + locked producer; discard old targets
@@ -237,6 +295,11 @@ protected:
         if(engine.state==Braking||engine.state==Stopped||engine.state==Fault)s.accept=false;
         modelBase()->setInputPos(engine.p.data());modelBase()->setInputVel(engine.v.data());modelBase()->setInputAcc(engine.a.data());
         const int fk=modelBase()->forwardKinematics();
+        if(s.cfg_ee.load()){
+            s.command_version.fetch_add(1,std::memory_order_acq_rel);
+            for(unsigned j=0;j<axes;++j){s.command_q[j]=engine.p[j];s.command_v[j]=engine.v[j];}
+            s.command_version.fetch_add(1,std::memory_order_release);
+        }
         s.state=engine.state;s.reason=engine.reason;s.model_s=engine.model_s;s.consumed=engine.consumed;s.constraint_cycles=engine.constraint_cycles;
         s.waiting_for_input=engine.waiting_for_input;s.hold_transition=engine.hold_transition(begin*1e-9);
         s.end_received=engine.ended;s.final_reference=engine.final_reference_reached();
@@ -256,6 +319,22 @@ public:
         return advanceRT(begin);
     }
     void collectNrt() override {auto& s=service();std::lock_guard<std::mutex> lock(s.inbound);s.accept=false;s.ready=false;s.clear_pending();s.dump();run_.reset();s.active=false;}
+};
+inline constexpr char ee_command_xml[]=R"(<Command name="timed_ee"><GroupParam name="options"><Param name="stream_id" default="0"/></GroupParam></Command>)";
+class TimedEe:public aris::core::CloneObject<TimedEe,TimedAj>{
+public:
+    TimedEe(){setName("timed_ee");command()=aris::core::Command{};aris::core::fromXmlString(command(),ee_command_xml);}
+    void prepareNrt()override{
+        requireReady();Vec initial{};Limits limits{};
+        for(unsigned j=0;j<axes;++j){auto& motor=controller()->motorPool()[j];initial[j]=motor.targetPos();limits.pmin[j]=motor.minPos();limits.pmax[j]=motor.maxPos();}
+        auto context=std::make_shared<EeKinematics>(aris::core::toXmlString(*modelBase()),initial,limits);
+        const auto requested=uint64Param("stream_id");
+        configure(requested?requested:service().last_stream.load()+1,fixed_a::input_dt,0,1,25,5000,.8,0,3,.04,0,true,true);
+        fixed_a::apply_capture_fast(run_->engine);run_->engine.capture_tolerance=0;
+        auto& s=service();std::lock_guard<std::mutex> lock(s.inbound);
+        s.ee_context=std::move(context);s.cfg_ee=true;s.cfg_capture_mode=2;s.cfg_endpoint_tolerance=0;s.cfg_jerk=12000;s.record_limits(run_->engine.limits);
+        for(unsigned j=0;j<axes;++j){s.command_q[j]=initial[j];s.command_v[j]=0;}s.command_version=0;
+    }
 };
 class TimedAjTest:public aris::core::CloneObject<TimedAjTest,TimedAj>{
 public:
@@ -316,6 +395,7 @@ public:
     }
 };
 ARIS_REGISTRATION {
+    aris::core::class_<TimedEe>("joint_tracking::TimedEe").inherit<TimedAj>();
     aris::core::class_<TimedAj>("joint_tracking::TimedAj").inherit<aris::plan::Plan>();
     aris::core::class_<TimedAjTest>("joint_tracking::TimedAjTest").inherit<TimedAj>();
     aris::core::class_<TimedAjInit>("joint_tracking::TimedAjInit").inherit<TimedAjTest>();
@@ -336,6 +416,9 @@ void aris::server::ControlServer::init() {
         plan.command()=aris::core::Command{};
         aris::core::fromXmlString(plan.command(),timed_aj::fixed_a::command_xml);installed=true;}
     if(!installed)planRoot().planPool().add<timed_aj::TimedAj>();
+    bool ee_installed=false;for(auto& plan:planRoot().planPool())if(plan.command().name()=="timed_ee"){
+        plan.command()=aris::core::Command{};aris::core::fromXmlString(plan.command(),timed_aj::ee_command_xml);ee_installed=true;}
+    if(!ee_installed)planRoot().planPool().add<timed_aj::TimedEe>();
     bool test_installed=false;for(auto& plan:planRoot().planPool())if(plan.command().name()=="timed_aj_test"){
         plan.command()=aris::core::Command{};
         aris::core::fromXmlString(plan.command(),timed_aj::fixed_a::test_command_xml);test_installed=true;}
@@ -348,6 +431,11 @@ void aris::server::ControlServer::init() {
 
 int kaanh::middleware::Shell::executeCmd(std::string_view text,std::function<void(std::string)> reply,aris::server::Interface* caller) {
     while(!text.empty()&&text.back()=='\0')text.remove_suffix(1);
+    if(text=="tee_status"||text=="tee_stop"){
+        auto& s=timed_aj::service();
+        if(text=="tee_stop"&&s.cfg_ee.load()){s.accept=false;s.stop=timed_aj::ManualStop;}
+        if(reply)reply(s.ee_status().dump());return 0;
+    }
     if(text=="taj_status"||text=="taj_stop") {
         auto& s=timed_aj::service();if(text=="taj_stop"){s.accept=false;s.stop=timed_aj::ManualStop;}
         if(reply)reply(s.status().dump());return 0;

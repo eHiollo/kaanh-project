@@ -1,0 +1,99 @@
+末端跟踪 timed_ee（2026-11-25）
+============================
+复用当前 timed_aj / capture_fast 的受限轨迹内核：30Hz每点一次、0ms接收缓冲、4ms控制、
+无限等待首点、普通块间末点保持后续接、控制器管理缓存与内部任务编号。
+本命令已注册为joint_tracking.TimedEe，现场XML也增加了注册项。
+新版共享库加载需重启kaanhbin；本次未重启或控制实机，所有运动验证均在隔离虚拟实例进行。
+
+timed_ee 启动一次 → 等ready/accepting → 30Hz发末端目标 → 整个流结束才停止。
+普通块不停止、不重启、不等到位；final=false。整个流最后一点才final=true。
+停止：tee_stop；状态：tee_status。状态JSON在响应顶层。
+timed_ee与timed_aj共享同一个执行器和UDP10000入口，互斥运行，不能同时启动。
+现有timed_aj的参数、协议和执行逻辑保持原样。
+
+推荐Python函数
+--------------
+依赖同目录timed_ee_client.py、timed_client.py、client.py：
+  from timed_ee_client import TimedEeClient
+  with TimedEeClient(command_client=existing_client,
+                     host='192.168.0.150',udp_port=10000) as robot:
+      start=robot.start()                # 异步启动timed_ee，自动编号
+      initial=start['command_pose_m_quat']
+      # 调用方按30Hz定时，每个新目标只调用一次：
+      robot.send([right_pose,left_pose])
+      # ...普通动作块之间可以进行观测/推理，无需停止Plan...
+      robot.send([last_right,last_left],final=True)
+      robot.wait_finished()
+      # with正常退出释放自己的任务；异常退出亦停止自己的任务。
+上述right_pose等为实际目标变量，initial是当前命令位姿参考，不自动生成动作或回init。
+复用已有共享命令连接，避免抢占实机连接；start前沿用Manual/manual_en/Normal/Stopped检查。
+发送循环不含GET、tee_status查询、相机采样或到位门控；不补发或突发追赶。
+wait_finished要求逆解终点收敛、速度≤0.5°/s且末端位置≤1mm、姿态≤0.1°持续40ms。
+这里检查命令FK；真实反馈误差仍由上游有效反馈确认。
+
+位姿与单位（必须核对）
+----------------------
+每包同时包含两个末端，顺序固定为[物理右臂ee0, 物理左臂ee1]。
+每个末端7个数：[x,y,z,qx,qy,qz,qw]，xyz单位米，四元数为xyzw。
+绝对位姿，表示各臂tool0相对各自wobj0；不是机体统一坐标系的隐含约定。
+工具、工件和基座标定来自当前SDK模型。固定使用tool0/wobj0，不跟随界面选择的其他工具/工件。
+其他坐标系、其他TCP、mm、deg、欧拉角、相对增量必须由上游明确转换，不能直接填入。
+四元数范数必须接近1（平方范数误差≤0.002）；仅修正浮点级归一化误差。
+q和-q表示同一方向，交替符号已测试，不会作为整圈转动执行。
+只控制一只手时，另一只手必须显式传入希望保持的当前位姿；不接受缺省/单臂/夹爪字段。
+
+普通UTF-8 JSON UDP10000，无ARIS头，无夹爪：
+  {"stream_id":8,"index":0,"pose_m_quat":[[x0,y0,z0,qx0,qy0,qz0,qw0],[x1,y1,z1,qx1,qy1,qz1,qw1]],"frame":"wobj0","tool":"tool0","final":false}
+这是字段示意，x0等必须替换为真实数值；不要把零姿态当作默认目标。
+stream_id/index由客户端维护，与joint协议一致，操作者不用手填。
+EE启动后不接收position_rad，joint启动后不接收pose_m_quat。
+
+执行方程与限制
+--------------
+收包线程在独立模型副本上做逆解；不修改实时线程的SDK模型，不调用旧TG重规划。
+UR逆解使用nearest-root模式8，以上一成功目标为种子，2π等价角取接近种子的值。
+逐包验证逆解FK残差：位置≤1微米、四元数点积残差≤1e-8。
+关节位置保护仍来自SDK；相邻逆解目标任一轴跳变>0.35rad时拒绝，不能通过切换支解突然翻腕。
+首点仍沿用joint每轴≤0.035rad的初始衔接检查；不是接收首点后自动作远距离衔接。
+有效逆解关节目标进入同一套capture_fast执行器：
+每臂J1–3速度135°/s、J4–6速度162°/s；加速度450°/s²、jerk12000°/s³。
+位置、速度、加速度状态连续；EE间断供点或final后，有限时间收敛到最新逆解关节终点并停稳。
+EE的capture_tolerance固定为0，不使用joint的每轴±0.5°提前停稳；timed_aj保持原样。
+末端命令完成检查固定为1mm、0.1°。收紧终点可能增加收尾时间或必要的修正运动，不突破V/A/J限值。
+限值写在代码中，不从XML电机V/A、旧速度倍率或TG参数推导。
+没有单独实现TCP速度/加速度/jerk上限；上述动力学约束都是关节约束。
+不是严格笛卡尔直线插补，也不保证TCP路径、姿态速度或末端误差独立受限。
+早期EE试验沿用joint每轴±0.5°，样例末端误差约6mm，未达到用户要求，已淘汰；
+新默认必须收敛到逆解终点。运动中的路径误差仍由时序与关节受限跟踪共同决定。
+
+状态与异常
+----------
+tee_status：原joint字段之外新增control_space=ee、implementation=joint_tracking.TimedEe、
+tracking_profile=capture_fast、pose_convention=xyz_m_quaternion_xyzw、frame=wobj0、tool=tool0、
+path_policy=per_target_ik_then_capture_fast_joint_tracking、cartesian_line_guaranteed=false。
+command_pose_m_quat来自同周期命令关节快照的独立FK，ee_pose_source=command_fk，不能冒充实机反馈。
+command_joint_rad、command_joint_velocity_rad_s、joint_goal_rad用于检查命令收敛。
+ee_endpoint_policy=exact_ik_goal、parameters.endpoint_tolerance_deg=0；
+goal_pose_m_quat保存最后有效目标，endpoint_position_error_m/endpoint_orientation_error_rad报告当前残差。
+endpoint_position_tolerance_m=0.001、endpoint_orientation_tolerance_rad=0.0017453292519943296。
+final_reference_reached仅表示最终参考消费到位，还要检查命令位置/速度/末端误差并保持40ms。
+waiting_for_input用于块间等待，不是流结束。实际反馈有效性沿用生产记录器的定义。
+reason=10表示逆解失败/残差不满足，reason=11表示逆解目标支解跳变；
+reason=5为位置越限、7为非法EE格式/四元数，其余reason同joint。
+不可达等异常触发受限制动，退出当前任务，不接受后续点；新任务清缓存、重新取当前命令为种子。
+tee_stop只停止EE模式；客户端仍先核对自己的内部编号，避免停止后来其他会话。
+
+验证与复现
+----------
+  cmake -S joint_tracking -B build/joint-tracking -DCMAKE_BUILD_TYPE=Release
+  cmake --build build/joint-tracking -j2
+  ctest --test-dir build/joint-tracking --output-on-failure
+  build/joint-tracking-venv/bin/python -m unittest discover -s joint_tracking -p 'test_*.py' -q
+  sudo build/joint-tracking-venv/bin/python joint_tracking/parallel_virtual.py build/ee-virtual/new-run01 --suite ee
+  build/joint-tracking-venv/bin/python joint_tracking/ee_analyze.py build/ee-virtual/new-run01/sdk build/ee-analysis/new-run01
+并行虚拟端口15867/15888、UDP20000，仅私有回环网络可达，测试完自行退出；不连接实机接口。
+测试含真实joint预测30点经FK派生的EE目标（不是原生末端模型输出），以及明确标注的构造双块、
+1000点±1.5ms抖动/换向/四元数符号交替、主动停止/重启、不可达目标制动和故障后重启。
+测量使用实际UDP接收时刻的原始目标零阶保持参考，误差曲线不平移；时延搜索仅作诊断。
+原始EE事件、逆解关节目标、每周期命令与虚拟反馈、单位轴序、耗时及独立FK时间轴均保存。
+结果见results/timed-ee-v1/结论.txt；虚拟软件结果不代表真实电机精度、振动或真实总线性能。

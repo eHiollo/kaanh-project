@@ -1,6 +1,7 @@
 """Run vendor controller with all-virtual config and local external interfaces."""
 import argparse
 import dataclasses
+import hashlib
 import json
 import math
 import os
@@ -133,7 +134,7 @@ class Session:
             if not os.environ.get('JT_HOST_NETNS'):raise RuntimeError('missing host namespace identity')
         self.output=Path(output).resolve()
         self.output.mkdir(parents=True,exist_ok=False)
-        self.runtime=prepare(ROOT/'build/joint-tracking-runs'/(self.output.parent.name+'-'+self.output.name),port_offset=offset)
+        self.runtime=prepare(ROOT/'build/joint-tracking-runs'/(self.output.parent.name+'-'+self.output.name+'-'+hashlib.sha256(str(self.output).encode()).hexdigest()[:8]),port_offset=offset)
         self.port_offset=offset;self.udp_port=10000+offset
         self.ports=validate(self.runtime/'kaanh.xml')
         if timed:

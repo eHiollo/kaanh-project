@@ -10,7 +10,7 @@ using Vec=std::array<double,axes>;
 struct Point { std::uint64_t stream=0,index=0; std::int64_t received_ns=0; Vec p{}; bool final=false; };
 struct Limits { Vec pmin{},pmax{},vmin{},vmax{},amin{},amax{},jerk{}; };
 enum State { Awaiting=0,Buffering=1,Tracking=2,Holding=3,Braking=4,Stopped=5,Fault=6 };
-enum Reason { None=0,ManualStop=1,Underrun=2,SequenceGap=3,QueueFull=4,PositionLimit=5,InitialMismatch=6,InvalidInput=7,WaitTimeout=8,CaptureInfeasible=9 };
+enum Reason { None=0,ManualStop=1,Underrun=2,SequenceGap=3,QueueFull=4,PositionLimit=5,InitialMismatch=6,InvalidInput=7,WaitTimeout=8,CaptureInfeasible=9,IkFailure=10,IkDiscontinuity=11 };
 struct Sample { double p=0,v=0,a=0; };
 
 // Quintic Hermite interpolation, using normalized time for numerical stability.
