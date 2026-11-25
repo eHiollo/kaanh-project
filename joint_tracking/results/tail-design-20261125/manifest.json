@@ -1,0 +1,43 @@
+{
+  "created_utc": "2026-11-25T09:10:27.603164+00:00",
+  "parent_commit": "3eb90dd9b2fd3b01e3d58e32a230b15eaa28eb7f",
+  "source_input": "joint_tracking/results/tail-20261125/replay_input.npz",
+  "source_input_sha256": "c82fa1777523ad3d599d65edff7743a8db72d6932bba22986de246e4717dd3cf",
+  "original_inputs": 2700,
+  "original_cycles": 32814,
+  "blocks": 135,
+  "input_kind": "previous real-run UDP targets, arrivals and cycle times",
+  "results_kind": "offline command trajectories, not new motor feedback",
+  "zero_buffer": true,
+  "block_end_metadata": false,
+  "production_files_modified": false,
+  "production_controller_restarted": false,
+  "robot_commands_sent": false,
+  "trial_library_deployed": false,
+  "trajectory_alignment": false,
+  "checks": "Every replay aborts on nonzero reason, fault, V/A/J bound violation, rejected target, or unconsumed input",
+  "position_limits_note": "Offline broad +/-4 rad only; isolated SDK prototype retains XML position protection",
+  "files_sha256": {
+    "joint_tracking/timed_core.hpp": "2ddc85e76ac93ad1bebb093f7ccf09951246cb076a01e4d2bc2e6cb1733aded1",
+    "joint_tracking/fixed_a.hpp": "c2942ce9ae44881528024f20636dcd8f1d14e2701bd37723822e00b795ae9a87",
+    "joint_tracking/timed_plan.cpp": "485f8422be4f2617ded9d50aa7ca8be7ba62f23a3152911c555de6ea0204390a",
+    "joint_tracking/libtimed_aj_plan.so": "3b804ea2cc87a41f4e7792cb0d3dac867cb24add54880708ddb6b359b7557323",
+    "joint_tracking/tail_design.py": "b548ec179faac7fa123e71f536540e4b2b68978a60b1e6a302272659c80e569f",
+    "joint_tracking/tail_virtual_start.py": "ca5c72f3180da69633dc817991b8b72b434bee88db4a1e0cc00fd33dadbd07fb"
+  },
+  "sdk_prototype": {
+    "library": "build/tail-design/sdk/libtail_trial.so",
+    "sha256": "c161681c0ca52f61a3c2f3d5ca54ae91345349f2aa33b664e386a1a725a187e1",
+    "compiled": true,
+    "deployed": false,
+    "parameters": "A300/J8000, gap omega35, gap velocity FF C2 fade20ms; stream omega25 unchanged"
+  },
+  "virtual_start_attempt": {
+    "all_virtual_copy": "build/tail-design/virtual-runtime/kaanh.xml",
+    "xml_sha256": "079e1ff2b56bfa3fa56732d27b6dff9469fe15957322811c2598254bcfeb85bc",
+    "status": "blocked_before_SDK_start",
+    "reason": "TCP502 Address already in use; existing controller PID3763164 left running",
+    "root_permission_used": true,
+    "controller_started": false
+  }
+}

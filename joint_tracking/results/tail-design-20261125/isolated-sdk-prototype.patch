@@ -1,0 +1,39 @@
+--- a/timed_core.hpp
++++ b/timed_core.hpp
+@@ -45,0 +46 @@
++    double trial_tail_omega=35,trial_tail_fade=.020;
+@@ -177,0 +179,7 @@
++        double effective_omega=omega;
++        if(delay==0&&waiting_for_input&&trial_tail_fade>0){
++            const double u=std::clamp(hold_elapsed_s_/trial_tail_fade,0.0,1.0);
++            const double mix=u*u*u*(10+u*(-15+6*u));
++            ff_scale*=1-mix;
++            effective_omega=omega+(trial_tail_omega-omega)*mix;
++        }
+@@ -191 +199 @@
+-                omega*omega*omega*(reference[j]-p[j])+3*omega*omega*(velocity_ff*ff_scale*estimated_velocity[j]-v[j])+3*omega*(acceleration_ff*(ff_scale*estimated_acceleration[j]+ff_scale_derivative*estimated_velocity[j])-a[j]);
++                effective_omega*effective_omega*effective_omega*(reference[j]-p[j])+3*effective_omega*effective_omega*(velocity_ff*ff_scale*estimated_velocity[j]-v[j])+3*effective_omega*(acceleration_ff*(ff_scale*estimated_acceleration[j]+ff_scale_derivative*estimated_velocity[j])-a[j]);
+--- a/fixed_a.hpp
++++ b/fixed_a.hpp
+@@ -7 +7 @@
+-inline constexpr double input_dt=1./30,delay=0,omega=25,jerk=5000;
++inline constexpr double input_dt=1./30,delay=0,omega=25,jerk=8000;
+@@ -11,2 +11,2 @@
+-inline constexpr double acceleration_deg_s2=225;
+-inline constexpr char command_xml[]=R"(<Command name="timed_aj"><GroupParam name="options"><Param name="stream_id" default="0"/><Param name="input_dt" default="0.033333333333333333"/><Param name="delay" default="0"/><Param name="lookahead" default="1"/><Param name="omega" default="25"/><Param name="jerk" default="5000"/><Param name="velocity_ff" default="0.8"/><Param name="acceleration_ff" default="0"/><Param name="velocity_bandwidth" default="3"/><Param name="terminal_ff_time" default="0.040"/><Param name="startup_ff_time" default="0"/></GroupParam></Command>)";
++inline constexpr double acceleration_deg_s2=300;
++inline constexpr char command_xml[]=R"(<Command name="timed_aj"><GroupParam name="options"><Param name="stream_id" default="0"/><Param name="input_dt" default="0.033333333333333333"/><Param name="delay" default="0"/><Param name="lookahead" default="1"/><Param name="omega" default="25"/><Param name="jerk" default="8000"/><Param name="velocity_ff" default="0.8"/><Param name="acceleration_ff" default="0"/><Param name="velocity_bandwidth" default="3"/><Param name="terminal_ff_time" default="0.040"/><Param name="startup_ff_time" default="0"/></GroupParam></Command>)";
+--- a/timed_plan.cpp
++++ b/timed_plan.cpp
+@@ -50 +50 @@
+-    std::atomic<double> cfg_omega{25},cfg_vf{.8},cfg_af{0},cfg_bandwidth{3},cfg_terminal{.04},cfg_startup{0},cfg_delay{fixed_a::delay},cfg_jerk{5000};
++    std::atomic<double> cfg_omega{25},cfg_vf{.8},cfg_af{0},cfg_bandwidth{3},cfg_terminal{.04},cfg_startup{0},cfg_delay{fixed_a::delay},cfg_jerk{8000};
+@@ -135 +135 @@
+-            {"parameter_policy",cfg_locked.load()?"fixed_A":"test_or_init"},
++            {"parameter_policy",cfg_locked.load()?"tail_trial_300_8000":"test_or_init"},
+@@ -141 +141 @@
+-            {"motion_limits",{{"source",cfg_fixed_limits.load()?"fixed_A":"motor_configuration"},{"velocity_min_deg_s",vmin},{"velocity_max_deg_s",vmax},{"acceleration_min_deg_s2",amin},{"acceleration_max_deg_s2",amax},{"jerk_max_deg_s3",jmax}}},
++            {"motion_limits",{{"source",cfg_fixed_limits.load()?"tail_trial_300_8000":"motor_configuration"},{"velocity_min_deg_s",vmin},{"velocity_max_deg_s",vmax},{"acceleration_min_deg_s2",amin},{"acceleration_max_deg_s2",amax},{"jerk_max_deg_s3",jmax}}},
+@@ -145 +145 @@
+-            {"parameters",{{"omega",cfg_omega.load()},{"velocity_ff",cfg_vf.load()},{"acceleration_ff",cfg_af.load()},
++            {"parameters",{{"gap_omega",35},{"gap_ff_fade_s",0.020},{"omega",cfg_omega.load()},{"velocity_ff",cfg_vf.load()},{"acceleration_ff",cfg_af.load()},
