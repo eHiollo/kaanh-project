@@ -1,0 +1,18 @@
+{
+  "name": "absolute_raw30_acc2500",
+  "case": {
+    "name": "absolute_raw30_acc2500",
+    "interface": "follower_aj",
+    "mode": "raw30",
+    "hz": 30,
+    "percent": 100,
+    "blocks": 1,
+    "disturbance": "none",
+    "filtered": false,
+    "motor_acc_deg_s2": 2500,
+    "planner_params": ""
+  },
+  "run_status": "failed",
+  "failure": "RuntimeError('initial pose transition timeout')",
+  "primary_timed_replay_started": false
+}

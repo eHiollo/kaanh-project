@@ -1,0 +1,77 @@
+COMMAND: objdump -d -C /usr/kaanh/kaanh-2.5.10.6/lib/release/libkaanh_lib.so --start-address=0x2133c0 --stop-address=0x2134d0
+
+/usr/kaanh/kaanh-2.5.10.6/lib/release/libkaanh_lib.so：     文件格式 elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000002133c0 <kaanh::follower::FollowerAjParam::addAjDataToTg(std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&)>:
+  2133c0:	f3 0f 1e fa          	endbr64
+  2133c4:	55                   	push   %rbp
+  2133c5:	48 89 e5             	mov    %rsp,%rbp
+  2133c8:	41 56                	push   %r14
+  2133ca:	41 55                	push   %r13
+  2133cc:	41 54                	push   %r12
+  2133ce:	53                   	push   %rbx
+  2133cf:	4c 8b 67 10          	mov    0x10(%rdi),%r12
+  2133d3:	4d 85 e4             	test   %r12,%r12
+  2133d6:	0f 84 d6 00 00 00    	je     2134b2 <kaanh::follower::FollowerAjParam::addAjDataToTg(std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&)+0xf2>
+  2133dc:	48 89 fb             	mov    %rdi,%rbx
+  2133df:	4c 89 e7             	mov    %r12,%rdi
+  2133e2:	49 89 f5             	mov    %rsi,%r13
+  2133e5:	49 89 d6             	mov    %rdx,%r14
+  2133e8:	e8 93 37 f3 ff       	call   146b80 <pthread_mutex_lock@plt>
+  2133ed:	85 c0                	test   %eax,%eax
+  2133ef:	0f 85 b6 00 00 00    	jne    2134ab <kaanh::follower::FollowerAjParam::addAjDataToTg(std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&)+0xeb>
+  2133f5:	49 8b 46 08          	mov    0x8(%r14),%rax
+  2133f9:	48 89 df             	mov    %rbx,%rdi
+  2133fc:	49 39 06             	cmp    %rax,(%r14)
+  2133ff:	74 5f                	je     213460 <kaanh::follower::FollowerAjParam::addAjDataToTg(std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&)+0xa0>
+  213401:	e8 3a 0f f3 ff       	call   144340 <kaanh::follower::FollowerParamBase::tg()@plt>
+  213406:	48 89 c7             	mov    %rax,%rdi
+  213409:	48 8b 43 10          	mov    0x10(%rbx),%rax
+  21340d:	49 8b 0e             	mov    (%r14),%rcx
+  213410:	48 83 ec 08          	sub    $0x8,%rsp
+  213414:	49 8b 55 00          	mov    0x0(%r13),%rdx
+  213418:	48 8b 98 f8 00 00 00 	mov    0xf8(%rax),%rbx
+  21341f:	4c 8b 88 b0 00 00 00 	mov    0xb0(%rax),%r9
+  213426:	4c 8b 80 98 00 00 00 	mov    0x98(%rax),%r8
+  21342d:	48 8d 73 01          	lea    0x1(%rbx),%rsi
+  213431:	48 89 b0 f8 00 00 00 	mov    %rsi,0xf8(%rax)
+  213438:	ff b0 c8 00 00 00    	push   0xc8(%rax)
+  21343e:	e8 3d 3c f3 ff       	call   147080 <aris::plan::TrajectoryGenerator::insertLinePos(long, double const*, double const*, double const*, double const*, double const*)@plt>
+  213443:	58                   	pop    %rax
+  213444:	5a                   	pop    %rdx
+  213445:	48 8d 65 e0          	lea    -0x20(%rbp),%rsp
+  213449:	4c 89 e7             	mov    %r12,%rdi
+  21344c:	5b                   	pop    %rbx
+  21344d:	41 5c                	pop    %r12
+  21344f:	41 5d                	pop    %r13
+  213451:	41 5e                	pop    %r14
+  213453:	5d                   	pop    %rbp
+  213454:	e9 f7 f4 f2 ff       	jmp    142950 <pthread_mutex_unlock@plt>
+  213459:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+  213460:	e8 db 0e f3 ff       	call   144340 <kaanh::follower::FollowerParamBase::tg()@plt>
+  213465:	48 8b 53 10          	mov    0x10(%rbx),%rdx
+  213469:	48 89 c7             	mov    %rax,%rdi
+  21346c:	4d 8b 55 00          	mov    0x0(%r13),%r10
+  213470:	48 83 ec 08          	sub    $0x8,%rsp
+  213474:	48 8b 82 f8 00 00 00 	mov    0xf8(%rdx),%rax
+  21347b:	4c 8b 8a b0 00 00 00 	mov    0xb0(%rdx),%r9
+  213482:	4c 8b 82 98 00 00 00 	mov    0x98(%rdx),%r8
+  213489:	48 8b 8a 80 00 00 00 	mov    0x80(%rdx),%rcx
+  213490:	48 8d 70 01          	lea    0x1(%rax),%rsi
+  213494:	48 89 b2 f8 00 00 00 	mov    %rsi,0xf8(%rdx)
+  21349b:	ff b2 c8 00 00 00    	push   0xc8(%rdx)
+  2134a1:	4c 89 d2             	mov    %r10,%rdx
+  2134a4:	e8 d7 3b f3 ff       	call   147080 <aris::plan::TrajectoryGenerator::insertLinePos(long, double const*, double const*, double const*, double const*, double const*)@plt>
+  2134a9:	eb 98                	jmp    213443 <kaanh::follower::FollowerAjParam::addAjDataToTg(std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&)+0x83>
+  2134ab:	89 c7                	mov    %eax,%edi
+  2134ad:	e8 1e ee f2 ff       	call   1422d0 <std::__throw_system_error(int)@plt>
+  2134b2:	bf 01 00 00 00       	mov    $0x1,%edi
+  2134b7:	e8 14 ee f2 ff       	call   1422d0 <std::__throw_system_error(int)@plt>
+  2134bc:	f3 0f 1e fa          	endbr64
+  2134c0:	48 89 c3             	mov    %rax,%rbx
+  2134c3:	e9 80 c1 f3 ff       	jmp    14f648 <kaanh::follower::FollowerAjParam::addAjDataToTg(std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&) [clone .cold]>
+  2134c8:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+  2134cf:	00

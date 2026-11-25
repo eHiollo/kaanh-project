@@ -1,0 +1,114 @@
+import json
+import socket
+import struct
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+import xml.etree.ElementTree as ET
+import numpy as np
+from analyze import errors, first_sustained, analytic_limits
+from client import packet
+from prepare import ROOT,prepare,validate,check_ports
+from trajectory import load,build
+
+
+class TrackingTests(unittest.TestCase):
+    def test_sample_and_mapping(self):
+        a,initial,events=load()
+        tr=build()
+        np.testing.assert_allclose(tr['q'][0,:6],np.rad2deg(a[0,7:13]))
+        np.testing.assert_allclose(tr['q'][0,6:],np.rad2deg(a[0,:6]))
+        self.assertEqual(len([x for x in events if x['event']=='sent']),40)
+        self.assertEqual(tr['q'].shape,(20,12))
+        self.assertEqual(tr['positions'].shape,(20,12))
+        np.testing.assert_array_equal(tr['positions'],tr['q'])
+        np.testing.assert_allclose(tr['times'],np.arange(20)/30)
+        self.assertEqual(tr['unselected_prediction_points_sent'],0)
+
+    def test_packet_header_units_and_no_grippers(self):
+        wire=packet(7,np.arange(12,dtype=float))
+        size,seq,*_=struct.unpack('<IIQqqq',wire[:40])
+        self.assertEqual(size,len(wire)-40)
+        body=json.loads(wire[40:].rstrip(b'\0'))
+        self.assertEqual(seq,0)
+        self.assertEqual(body['motor_pos'],list(range(12)))
+        self.assertFalse(body['filter'])
+        with self.assertRaises(ValueError):packet(1,[0]*14)
+        with self.assertRaises(ValueError):packet(1,[float('nan')]*12)
+
+    def test_interpolation_through_original_times_and_hold(self):
+        for hz in (60,125,250):
+            tr=build('spline',hz)
+            np.testing.assert_allclose(tr['spline'](tr['knots']),tr['q'],atol=1e-12)
+            np.testing.assert_array_equal(tr['positions'][-1],tr['q'][-1])
+            self.assertAlmostEqual(tr['duration'],20/30)
+            for order in (0,1,2):
+                knot=tr['knots'][8]
+                np.testing.assert_allclose(tr['spline'](knot-1e-10,order),
+                                           tr['spline'](knot+1e-10,order),atol=1e-4)
+            self.assertGreater(np.ptp(tr['positions'][:3,0]),0)
+
+    def test_historical_send_origin_not_shifted(self):
+        tr=build('historical',60)
+        self.assertGreater(tr['times'][0],.01)
+        self.assertLess(tr['times'][0],.02)
+        self.assertEqual(tr['positions'].shape,(40,12))
+
+    def test_constructed_blocks_labelled(self):
+        tr=build('spline',250,3)
+        self.assertTrue(tr['constructed'])
+        self.assertEqual(tr['q'].shape,(60,12))
+        self.assertAlmostEqual(tr['duration'],2)
+        np.testing.assert_allclose(tr['q'][20]-tr['q'][19],tr['q'][19]-tr['q'][18])
+
+    def test_bounded_long_stream_is_within_model_limits(self):
+        tr=build('raw30',30,10,'bounded_sine')
+        self.assertTrue(tr['constructed'])
+        self.assertEqual(tr['positions'].shape,(200,12))
+        self.assertAlmostEqual(tr['duration'],200/30)
+        limits=analytic_limits(tr['spline'],ROOT/'kaanh.xml')
+        self.assertFalse(any(x[k] for x in limits for k in
+                             ('position_exceeded','velocity_exceeded','acceleration_exceeded')))
+        np.testing.assert_allclose(tr['q'][40],tr['q'][0],atol=1e-12)
+
+    def test_virtual_config_preserves_limits(self):
+        with tempfile.TemporaryDirectory() as d:
+            dest=prepare(Path(d)/'runtime')
+            before=ET.parse(ROOT/'kaanh.xml').getroot()
+            after=ET.parse(dest/'kaanh.xml').getroot()
+            self.assertTrue(all(x.get('is_virtual')=='true' for x in after.findall('.//EthercatSlave')))
+            for a,b in zip(before.findall('.//MotorConfig'),after.findall('.//MotorConfig')):
+                self.assertEqual(a.attrib,b.attrib)
+            for a,b in zip(before.findall('.//Motion'),after.findall('.//Motion')):
+                self.assertEqual(a.attrib,b.attrib)
+            with patch('prepare.check_ports',return_value=[]):validate(dest/'kaanh.xml')
+            after.find('.//EthercatSlave').set('is_virtual','false')
+            ET.ElementTree(after).write(dest/'kaanh.xml')
+            with self.assertRaises(ValueError):validate(dest/'kaanh.xml')
+
+    def test_occupied_port_is_rejected(self):
+        with tempfile.TemporaryDirectory() as d, socket.socket() as s:
+            s.bind(('0.0.0.0',0));s.listen()
+            p=Path(d)/'test.xml';p.write_text(f'<root><Socket port="{s.getsockname()[1]}"/></root>')
+            with self.assertRaises(RuntimeError):check_ports(p)
+            self.assertGreater(s.fileno(),0)
+
+    def test_no_invalid_zero_or_time_shift_acceptance(self):
+        t=np.arange(0,1.001,.004)
+        ref=np.repeat(t[:,None],12,axis=1)
+        delayed=np.maximum(ref-.1,0)
+        self.assertGreater(min(errors(delayed,ref)['rms_deg']),.09)
+        delayed[0,0]=float('nan')
+        with self.assertRaises(ValueError):errors(delayed,ref)
+        self.assertAlmostEqual(first_sustained(t,t>=.7),.7,places=2)
+        with self.assertRaises(ValueError):first_sustained(np.array([0.,.01,.005]),np.ones(3,dtype=bool))
+        gap_time=np.array([0.,.004,.1,.104,.108])
+        self.assertIsNone(first_sustained(gap_time,np.ones(5,dtype=bool)))
+        tr=build('spline',250)
+        limits=analytic_limits(tr['spline'],ROOT/'kaanh.xml')
+        self.assertEqual(len(limits),12)
+        self.assertGreater(max(x['amax_deg_s2'] for x in limits),0)
+
+
+if __name__=='__main__':unittest.main()

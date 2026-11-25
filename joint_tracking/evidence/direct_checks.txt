@@ -1,0 +1,88 @@
+COMMAND: objdump -d -C /usr/kaanh/kaanh-2.5.10.6/lib/release/libkaanh_lib.so --start-address=0x217410 --stop-address=0x217540
+
+/usr/kaanh/kaanh-2.5.10.6/lib/release/libkaanh_lib.so：     文件格式 elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000217410 <kaanh::follower::FollowerAj::prepareNrt()+0x310>:
+  217410:	7c 24                	jl     217436 <kaanh::follower::FollowerAj::prepareNrt()+0x336>
+  217412:	40                   	rex
+  217413:	4c 8b 64 24 48       	mov    0x48(%rsp),%r12
+  217418:	49 29 fc             	sub    %rdi,%r12
+  21741b:	49 c1 fc 03          	sar    $0x3,%r12
+  21741f:	48 85 ff             	test   %rdi,%rdi
+  217422:	74 0d                	je     217431 <kaanh::follower::FollowerAj::prepareNrt()+0x331>
+  217424:	48 8b 74 24 50       	mov    0x50(%rsp),%rsi
+  217429:	48 29 fe             	sub    %rdi,%rsi
+  21742c:	e8 3f cd f2 ff       	call   144170 <operator delete(void*, unsigned long)@plt>
+  217431:	48 8b 43 10          	mov    0x10(%rbx),%rax
+  217435:	48 8b 70 10          	mov    0x10(%rax),%rsi
+  217439:	4c 39 e5             	cmp    %r12,%rbp
+  21743c:	73 62                	jae    2174a0 <kaanh::follower::FollowerAj::prepareNrt()+0x3a0>
+  21743e:	4c 89 ff             	mov    %r15,%rdi
+  217441:	e8 ba ed f2 ff       	call   146200 <kaanh::follower::FollowerAjParam::ctrlMotions()@plt>
+  217446:	48 8d 04 ed 00 00 00 	lea    0x0(,%rbp,8),%rax
+  21744d:	00
+  21744e:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+  217453:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+  217458:	48 8b 3c e8          	mov    (%rax,%rbp,8),%rdi
+  21745c:	48 8b 43 10          	mov    0x10(%rbx),%rax
+  217460:	48 8b 40 38          	mov    0x38(%rax),%rax
+  217464:	48 89 7c 24 08       	mov    %rdi,0x8(%rsp)
+  217469:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+  21746e:	48 8b 07             	mov    (%rdi),%rax
+  217471:	ff 90 80 00 00 00    	call   *0x80(%rax)
+  217477:	48 8b 7c 24 08       	mov    0x8(%rsp),%rdi
+  21747c:	49 89 c4             	mov    %rax,%r12
+  21747f:	48 8b 07             	mov    (%rdi),%rax
+  217482:	48 8b 50 78          	mov    0x78(%rax),%rdx
+  217486:	48 3b 15 e3 20 4d 00 	cmp    0x4d20e3(%rip),%rdx        # 6e9570 <aris::dynamic::MotionBase::pSize() const@@Base+0x4c31c0>
+  21748d:	0f 84 2d ff ff ff    	je     2173c0 <kaanh::follower::FollowerAj::prepareNrt()+0x2c0>
+  217493:	ff d2                	call   *%rdx
+  217495:	e9 29 ff ff ff       	jmp    2173c3 <kaanh::follower::FollowerAj::prepareNrt()+0x2c3>
+  21749a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+  2174a0:	45 31 e4             	xor    %r12d,%r12d
+  2174a3:	4c 8d b4 24 80 00 00 	lea    0x80(%rsp),%r14
+  2174aa:	00
+  2174ab:	eb 57                	jmp    217504 <kaanh::follower::FollowerAj::prepareNrt()+0x404>
+  2174ad:	0f 1f 00             	nopl   (%rax)
+  2174b0:	48 89 df             	mov    %rbx,%rdi
+  2174b3:	e8 f8 f9 f2 ff       	call   146eb0 <aris::plan::Plan::motorOptions()@plt>
+  2174b8:	4c 89 ef             	mov    %r13,%rdi
+  2174bb:	48 89 c5             	mov    %rax,%rbp
+  2174be:	48 8b 43 10          	mov    0x10(%rbx),%rax
+  2174c2:	48 8b 70 10          	mov    0x10(%rax),%rsi
+  2174c6:	e8 95 cb f2 ff       	call   144060 <kaanh::follower::FollowerAjParam::ctrlMotionId()@plt>
+  2174cb:	48 8b bc 24 a0 00 00 	mov    0xa0(%rsp),%rdi
+  2174d2:	00
+  2174d3:	48 8b 45 00          	mov    0x0(%rbp),%rax
+  2174d7:	4a 8b 14 e7          	mov    (%rdi,%r12,8),%rdx
+  2174db:	48 8d 2c d0          	lea    (%rax,%rdx,8),%rbp
+  2174df:	48 85 ff             	test   %rdi,%rdi
+  2174e2:	74 10                	je     2174f4 <kaanh::follower::FollowerAj::prepareNrt()+0x3f4>
+  2174e4:	48 8b b4 24 b0 00 00 	mov    0xb0(%rsp),%rsi
+  2174eb:	00
+  2174ec:	48 29 fe             	sub    %rdi,%rsi
+  2174ef:	e8 7c cc f2 ff       	call   144170 <operator delete(void*, unsigned long)@plt>
+  2174f4:	48 81 4d 00 00 00 01 	orq    $0x10010000,0x0(%rbp)
+  2174fb:	10
+  2174fc:	48 8b 43 10          	mov    0x10(%rbx),%rax
+  217500:	49 83 c4 01          	add    $0x1,%r12
+  217504:	48 8b 70 10          	mov    0x10(%rax),%rsi
+  217508:	4c 89 f7             	mov    %r14,%rdi
+  21750b:	e8 50 cb f2 ff       	call   144060 <kaanh::follower::FollowerAjParam::ctrlMotionId()@plt>
+  217510:	48 8b bc 24 80 00 00 	mov    0x80(%rsp),%rdi
+  217517:	00
+  217518:	48 8b ac 24 88 00 00 	mov    0x88(%rsp),%rbp
+  21751f:	00
+  217520:	48 29 fd             	sub    %rdi,%rbp
+  217523:	48 c1 fd 03          	sar    $0x3,%rbp
+  217527:	48 85 ff             	test   %rdi,%rdi
+  21752a:	74 10                	je     21753c <kaanh::follower::FollowerAj::prepareNrt()+0x43c>
+  21752c:	48 8b b4 24 90 00 00 	mov    0x90(%rsp),%rsi
+  217533:	00
+  217534:	48 29 fe             	sub    %rdi,%rsi
+  217537:	e8 34 cc f2 ff       	call   144170 <operator delete(void*, unsigned long)@plt>
+  21753c:	49 39 ec             	cmp    %rbp,%r12
+  21753f:	0f                   	.byte 0xf

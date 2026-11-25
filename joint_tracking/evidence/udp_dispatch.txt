@@ -1,0 +1,212 @@
+COMMAND: objdump -d -C /usr/kaanh/kaanh-2.5.10.6/lib/release/libkaanh_lib.so --start-address=0x222a90 --stop-address=0x222dd0
+
+/usr/kaanh/kaanh-2.5.10.6/lib/release/libkaanh_lib.so：     文件格式 elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000222a90 <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0xdb0>:
+  222a90:	2b 42 68             	sub    0x68(%rdx),%eax
+  222a93:	4c 39 c8             	cmp    %r9,%rax
+  222a96:	0f 85 28 05 00 00    	jne    222fc4 <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0x12e4>
+  222a9c:	48 8b 72 50          	mov    0x50(%rdx),%rsi
+  222aa0:	45 31 e4             	xor    %r12d,%r12d
+  222aa3:	48 3b 72 58          	cmp    0x58(%rdx),%rsi
+  222aa7:	0f 85 cb 00 00 00    	jne    222b78 <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0xe98>
+  222aad:	e9 85 01 00 00       	jmp    222c37 <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0xf57>
+  222ab2:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+  222ab8:	48 8b 42 10          	mov    0x10(%rdx),%rax
+  222abc:	48 3b 05 a5 67 4c 00 	cmp    0x4c67a5(%rip),%rax        # 6e9268 <MeanFilter::update(double)@@Base+0x4c2e68>
+  222ac3:	0f 85 a7 03 00 00    	jne    222e70 <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0x1190>
+  222ac9:	48 8b 47 10          	mov    0x10(%rdi),%rax
+  222acd:	8b 77 20             	mov    0x20(%rdi),%esi
+  222ad0:	44 8b 47 08          	mov    0x8(%rdi),%r8d
+  222ad4:	4c 8b 08             	mov    (%rax),%r9
+  222ad7:	44 39 c6             	cmp    %r8d,%esi
+  222ada:	75 20                	jne    222afc <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0xe1c>
+  222adc:	48 63 57 24          	movslq 0x24(%rdi),%rdx
+  222ae0:	f2 0f 10 4f 30       	movsd  0x30(%rdi),%xmm1
+  222ae5:	48 89 d0             	mov    %rdx,%rax
+  222ae8:	f2 41 0f 5c 0c d1    	subsd  (%r9,%rdx,8),%xmm1
+  222aee:	83 c0 01             	add    $0x1,%eax
+  222af1:	99                   	cltd
+  222af2:	f7 fe                	idiv   %esi
+  222af4:	f2 0f 11 4f 30       	movsd  %xmm1,0x30(%rdi)
+  222af9:	89 57 24             	mov    %edx,0x24(%rdi)
+  222afc:	48 63 57 28          	movslq 0x28(%rdi),%rdx
+  222b00:	83 c6 01             	add    $0x1,%esi
+  222b03:	66 0f ef c9          	pxor   %xmm1,%xmm1
+  222b07:	48 89 d0             	mov    %rdx,%rax
+  222b0a:	f2 41 0f 11 04 d1    	movsd  %xmm0,(%r9,%rdx,8)
+  222b10:	f2 0f 58 47 30       	addsd  0x30(%rdi),%xmm0
+  222b15:	83 c0 01             	add    $0x1,%eax
+  222b18:	99                   	cltd
+  222b19:	41 f7 f8             	idiv   %r8d
+  222b1c:	f2 0f 11 47 30       	movsd  %xmm0,0x30(%rdi)
+  222b21:	44 39 c6             	cmp    %r8d,%esi
+  222b24:	41 0f 4f f0          	cmovg  %r8d,%esi
+  222b28:	89 77 20             	mov    %esi,0x20(%rdi)
+  222b2b:	89 57 28             	mov    %edx,0x28(%rdi)
+  222b2e:	85 f6                	test   %esi,%esi
+  222b30:	74 10                	je     222b42 <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0xe62>
+  222b32:	66 0f ef d2          	pxor   %xmm2,%xmm2
+  222b36:	66 0f 28 c8          	movapd %xmm0,%xmm1
+  222b3a:	f2 0f 2a d6          	cvtsi2sd %esi,%xmm2
+  222b3e:	f2 0f 5e ca          	divsd  %xmm2,%xmm1
+  222b42:	4c 8b bc 24 b0 00 00 	mov    0xb0(%rsp),%r15
+  222b49:	00
+  222b4a:	f2 41 0f 11 0c 1f    	movsd  %xmm1,(%r15,%rbx,1)
+  222b50:	48 8b 51 10          	mov    0x10(%rcx),%rdx
+  222b54:	49 83 c4 01          	add    $0x1,%r12
+  222b58:	48 8b 72 50          	mov    0x50(%rdx),%rsi
+  222b5c:	48 8b 42 58          	mov    0x58(%rdx),%rax
+  222b60:	48 29 f0             	sub    %rsi,%rax
+  222b63:	48 c1 f8 02          	sar    $0x2,%rax
+  222b67:	49 39 c4             	cmp    %rax,%r12
+  222b6a:	0f 83 b8 00 00 00    	jae    222c28 <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0xf48>
+  222b70:	4c 8b 84 24 90 00 00 	mov    0x90(%rsp),%r8
+  222b77:	00
+  222b78:	4a 8d 1c e5 00 00 00 	lea    0x0(,%r12,8),%rbx
+  222b7f:	00
+  222b80:	42 83 3c a6 11       	cmpl   $0x11,(%rsi,%r12,4)
+  222b85:	49 8d 04 18          	lea    (%r8,%rbx,1),%rax
+  222b89:	f2 0f 10 00          	movsd  (%rax),%xmm0
+  222b8d:	0f 84 85 00 00 00    	je     222c18 <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0xf38>
+  222b93:	f2 0f 5e 05 3d 45 3c 	divsd  0x3c453d(%rip),%xmm0        # 5e70d8 <_fini+0x3d4>
+  222b9a:	00
+  222b9b:	48 8b 92 18 01 00 00 	mov    0x118(%rdx),%rdx
+  222ba2:	4a 8d 34 e5 00 00 00 	lea    0x0(,%r12,8),%rsi
+  222ba9:	00
+  222baa:	f2 0f 11 00          	movsd  %xmm0,(%rax)
+  222bae:	4c 29 e6             	sub    %r12,%rsi
+  222bb1:	48 8d 3c f2          	lea    (%rdx,%rsi,8),%rdi
+  222bb5:	48 8b 17             	mov    (%rdi),%rdx
+  222bb8:	40 84 ed             	test   %bpl,%bpl
+  222bbb:	0f 85 f7 fe ff ff    	jne    222ab8 <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0xdd8>
+  222bc1:	48 8b 52 18          	mov    0x18(%rdx),%rdx
+  222bc5:	48 3b 15 b4 66 4c 00 	cmp    0x4c66b4(%rip),%rdx        # 6e9280 <MeanFilter::reset()@@Base+0x4c2ea0>
+  222bcc:	0f 85 7e 02 00 00    	jne    222e50 <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0x1170>
+  222bd2:	48 c7 47 20 00 00 00 	movq   $0x0,0x20(%rdi)
+  222bd9:	00
+  222bda:	c7 47 28 00 00 00 00 	movl   $0x0,0x28(%rdi)
+  222be1:	48 c7 47 30 00 00 00 	movq   $0x0,0x30(%rdi)
+  222be8:	00
+  222be9:	f2 0f 10 00          	movsd  (%rax),%xmm0
+  222bed:	4c 8b bc 24 b0 00 00 	mov    0xb0(%rsp),%r15
+  222bf4:	00
+  222bf5:	f2 41 0f 11 04 1f    	movsd  %xmm0,(%r15,%rbx,1)
+  222bfb:	e9 50 ff ff ff       	jmp    222b50 <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0xe70>
+  222c00:	4d 85 e4             	test   %r12,%r12
+  222c03:	0f 84 77 f1 ff ff    	je     221d80 <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0xa0>
+  222c09:	48 8b 7c 24 28       	mov    0x28(%rsp),%rdi
+  222c0e:	e9 3a 03 00 00       	jmp    222f4d <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0x126d>
+  222c13:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+  222c18:	f2 0f 59 05 38 c4 3c 	mulsd  0x3cc438(%rip),%xmm0        # 5ef058 <_ZTSZN4aris4core6class_IN5kaanh8follower11UDPFollowerEE4propIMS4_FvPNS0_12PointerArrayINS3_17FollowerParamBaseENS0_16PointerArrayBaseESaIS8_EEEEMS4_FRSB_vES4_EENSt9enable_ifIXaaaaaa10is_class_vIT1_E28is_member_function_pointer_vIT_E28is_member_function_pointer_vIT0_E9is_same_vISK_MSJ_FvPNSt5decayIDTclpmcvPSJ_LDnEfL0p1_EEE4typeEEEERS5_E4typeESt17basic_string_viewIcSt11char_traitsIcEESK_SL_EUlPNS0_8InstanceEE_+0x218>
+  222c1f:	00
+  222c20:	e9 76 ff ff ff       	jmp    222b9b <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0xebb>
+  222c25:	0f 1f 00             	nopl   (%rax)
+  222c28:	48 8b 9c 24 b8 00 00 	mov    0xb8(%rsp),%rbx
+  222c2f:	00
+  222c30:	4c 29 fb             	sub    %r15,%rbx
+  222c33:	48 c1 fb 03          	sar    $0x3,%rbx
+  222c37:	48 8b 2d 72 7c 4c 00 	mov    0x4c7c72(%rip),%rbp        # 6ea8b0 <std::cout@GLIBCXX_3.4>
+  222c3e:	48 8b 55 00          	mov    0x0(%rbp),%rdx
+  222c42:	48 8b 42 e8          	mov    -0x18(%rdx),%rax
+  222c46:	48 01 e8             	add    %rbp,%rax
+  222c49:	81 48 18 84 00 00 00 	orl    $0x84,0x18(%rax)
+  222c50:	48 c7 40 08 10 00 00 	movq   $0x10,0x8(%rax)
+  222c57:	00
+  222c58:	48 8b 42 e8          	mov    -0x18(%rdx),%rax
+  222c5c:	4c 8b a4 28 f0 00 00 	mov    0xf0(%rax,%rbp,1),%r12
+  222c63:	00
+  222c64:	4d 85 e4             	test   %r12,%r12
+  222c67:	0f 84 21 07 00 00    	je     22338e <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0x16ae>
+  222c6d:	41 80 7c 24 38 00    	cmpb   $0x0,0x38(%r12)
+  222c73:	0f 84 1c 03 00 00    	je     222f95 <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0x12b5>
+  222c79:	41 0f be 74 24 43    	movsbl 0x43(%r12),%esi
+  222c7f:	48 89 ef             	mov    %rbp,%rdi
+  222c82:	45 31 e4             	xor    %r12d,%r12d
+  222c85:	4c 8d 2d 9f d8 3d 00 	lea    0x3dd89f(%rip),%r13        # 60052b <std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, std::__cxx11::regex_traits<char>, false>::_M_is_word(char) const::__s+0xa3>
+  222c8c:	e8 4f c3 f1 ff       	call   13efe0 <std::ostream::put(char)@plt>
+  222c91:	48 89 c7             	mov    %rax,%rdi
+  222c94:	e8 27 f7 f1 ff       	call   1423c0 <std::ostream::flush()@plt>
+  222c99:	48 85 db             	test   %rbx,%rbx
+  222c9c:	74 29                	je     222cc7 <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0xfe7>
+  222c9e:	66 90                	xchg   %ax,%ax
+  222ca0:	f2 43 0f 10 04 e7    	movsd  (%r15,%r12,8),%xmm0
+  222ca6:	48 89 ef             	mov    %rbp,%rdi
+  222ca9:	49 83 c4 01          	add    $0x1,%r12
+  222cad:	e8 6e 4b f2 ff       	call   147820 <std::ostream& std::ostream::_M_insert<double>(double)@plt>
+  222cb2:	ba 03 00 00 00       	mov    $0x3,%edx
+  222cb7:	4c 89 ee             	mov    %r13,%rsi
+  222cba:	48 89 c7             	mov    %rax,%rdi
+  222cbd:	e8 fe 20 f2 ff       	call   144dc0 <std::basic_ostream<char, std::char_traits<char> >& std::__ostream_insert<char, std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*, long)@plt>
+  222cc2:	49 39 dc             	cmp    %rbx,%r12
+  222cc5:	75 d9                	jne    222ca0 <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0xfc0>
+  222cc7:	48 8b 45 00          	mov    0x0(%rbp),%rax
+  222ccb:	48 8b 40 e8          	mov    -0x18(%rax),%rax
+  222ccf:	4c 8b a4 28 f0 00 00 	mov    0xf0(%rax,%rbp,1),%r12
+  222cd6:	00
+  222cd7:	4d 85 e4             	test   %r12,%r12
+  222cda:	0f 84 ae 06 00 00    	je     22338e <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0x16ae>
+  222ce0:	41 80 7c 24 38 00    	cmpb   $0x0,0x38(%r12)
+  222ce6:	0f 84 34 01 00 00    	je     222e20 <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0x1140>
+  222cec:	41 0f be 74 24 43    	movsbl 0x43(%r12),%esi
+  222cf2:	48 89 ef             	mov    %rbp,%rdi
+  222cf5:	e8 e6 c2 f1 ff       	call   13efe0 <std::ostream::put(char)@plt>
+  222cfa:	48 89 c7             	mov    %rax,%rdi
+  222cfd:	e8 be f6 f1 ff       	call   1423c0 <std::ostream::flush()@plt>
+  222d02:	48 8b 45 00          	mov    0x0(%rbp),%rax
+  222d06:	48 8b 40 e8          	mov    -0x18(%rax),%rax
+  222d0a:	4c 8b a4 28 f0 00 00 	mov    0xf0(%rax,%rbp,1),%r12
+  222d11:	00
+  222d12:	4d 85 e4             	test   %r12,%r12
+  222d15:	0f 84 73 06 00 00    	je     22338e <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0x16ae>
+  222d1b:	41 80 7c 24 38 00    	cmpb   $0x0,0x38(%r12)
+  222d21:	0f 84 5a 03 00 00    	je     223081 <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0x13a1>
+  222d27:	41 0f be 74 24 43    	movsbl 0x43(%r12),%esi
+  222d2d:	48 89 ef             	mov    %rbp,%rdi
+  222d30:	e8 ab c2 f1 ff       	call   13efe0 <std::ostream::put(char)@plt>
+  222d35:	48 89 c7             	mov    %rax,%rdi
+  222d38:	e8 83 f6 f1 ff       	call   1423c0 <std::ostream::flush()@plt>
+  222d3d:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+  222d42:	66 0f ef c0          	pxor   %xmm0,%xmm0
+  222d46:	4c 89 f6             	mov    %r14,%rsi
+  222d49:	48 8d 94 24 d0 00 00 	lea    0xd0(%rsp),%rdx
+  222d50:	00
+  222d51:	0f 29 84 24 d0 00 00 	movaps %xmm0,0xd0(%rsp)
+  222d58:	00
+  222d59:	48 c7 84 24 e0 00 00 	movq   $0x0,0xe0(%rsp)
+  222d60:	00 00 00 00 00
+  222d65:	48 8b 38             	mov    (%rax),%rdi
+  222d68:	e8 a3 04 f2 ff       	call   143210 <kaanh::follower::FollowerAjParam::addAjDataToTg(std::vector<double, std::allocator<double> > const&, std::vector<double, std::allocator<double> > const&)@plt>
+  222d6d:	48 8b bc 24 d0 00 00 	mov    0xd0(%rsp),%rdi
+  222d74:	00
+  222d75:	48 85 ff             	test   %rdi,%rdi
+  222d78:	74 10                	je     222d8a <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0x10aa>
+  222d7a:	48 8b b4 24 e0 00 00 	mov    0xe0(%rsp),%rsi
+  222d81:	00
+  222d82:	48 29 fe             	sub    %rdi,%rsi
+  222d85:	e8 e6 13 f2 ff       	call   144170 <operator delete(void*, unsigned long)@plt>
+  222d8a:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+  222d8f:	48 8d b4 24 b0 00 00 	lea    0xb0(%rsp),%rsi
+  222d96:	00
+  222d97:	48 8b 38             	mov    (%rax),%rdi
+  222d9a:	e8 f1 dc f1 ff       	call   140a90 <kaanh::follower::FollowerAjParam::addAjDataToQueue(std::vector<double, std::allocator<double> > const&)@plt>
+  222d9f:	48 8b bc 24 b0 00 00 	mov    0xb0(%rsp),%rdi
+  222da6:	00
+  222da7:	48 85 ff             	test   %rdi,%rdi
+  222daa:	74 10                	je     222dbc <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0x10dc>
+  222dac:	48 8b b4 24 c0 00 00 	mov    0xc0(%rsp),%rsi
+  222db3:	00
+  222db4:	48 29 fe             	sub    %rdi,%rsi
+  222db7:	e8 b4 13 f2 ff       	call   144170 <operator delete(void*, unsigned long)@plt>
+  222dbc:	48 8b bc 24 90 00 00 	mov    0x90(%rsp),%rdi
+  222dc3:	00
+  222dc4:	48 85 ff             	test   %rdi,%rdi
+  222dc7:	74 10                	je     222dd9 <kaanh::follower::FollowerAjParam::init()::{lambda(aris::core::SocketServer*, int, aris::core::Msg&)#1}::operator()(aris::core::SocketServer*, int, aris::core::Msg&) const+0x10f9>
+  222dc9:	48                   	rex.W
+  222dca:	8b                   	.byte 0x8b
+  222dcb:	b4 24                	mov    $0x24,%ah
+  222dcd:	a0                   	.byte 0xa0
+	...

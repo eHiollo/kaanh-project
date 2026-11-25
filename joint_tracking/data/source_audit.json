@@ -1,0 +1,111 @@
+{
+  "source_zip_sha256": "7d6f2b4e9de6761cbd6b8904e7b3c019242695e0b9e26ae9fdadac032a12151f",
+  "model_hz": 30,
+  "selected_points": 20,
+  "full_prediction_points": 30,
+  "unselected_sent": 0,
+  "nominal_duration_s": 0.6666666666666666,
+  "point_repeat": 2,
+  "wire_hz": 60,
+  "execution_start_s": 285299.489760764,
+  "first_udp_relative_s": 0.012464840023312718,
+  "last_udp_relative_s": 0.6603075420134701,
+  "packet_intervals_ms": {
+    "min": 14.64600901817903,
+    "median": 16.02115499554202,
+    "max": 20.439511979930103
+  },
+  "send_schedule_lag_ms": {
+    "min": 9.01350734056905,
+    "median": 11.294107651337981,
+    "max": 12.78779871063307
+  },
+  "arrival": {
+    "event": "arrival_wait_start",
+    "utc": "2026-11-23T09:11:33.434442+00:00",
+    "monotonic_s": 285300.157033295,
+    "cycle": 1,
+    "target": [
+      -0.49359574913978577,
+      -0.6384343504905701,
+      2.348597526550293,
+      -0.3836875557899475,
+      -1.8767647743225098,
+      -0.12855644524097443,
+      0.00309044704772532,
+      0.6229535937309265,
+      0.6828277111053467,
+      -2.3516650199890137,
+      0.5489400029182434,
+      1.9832056760787964,
+      -0.007529792841523886,
+      0.0038044576067477465
+    ],
+    "phase": "before_stop",
+    "enabled": true,
+    "arrival_timeout_s": 30.0,
+    "poll_hz": 30.0,
+    "position_tolerance_deg": 0.5,
+    "speed_tolerance_deg_s": null,
+    "stable_duration_s": 0.0,
+    "max_feedback_gap_s": 0.1
+  },
+  "position_reached": {
+    "event": "arrival_position_reached",
+    "utc": "2026-11-23T09:11:34.238846+00:00",
+    "monotonic_s": 285300.961431305,
+    "cycle": 1,
+    "received_monotonic_s": 285300.960662162,
+    "max_error_deg": 0.352995088579429,
+    "last_packet_sent_s": 285300.150068306,
+    "after_last_packet_s": 0.8105938559747301,
+    "send_clock": "host_udp_send_started",
+    "position_tolerance_deg": 0.5
+  },
+  "stopped": {
+    "event": "stop",
+    "utc": "2026-11-23T09:11:34.359781+00:00",
+    "monotonic_s": 285301.082385789,
+    "cycle": 1,
+    "reason": "follower_tail_end",
+    "confirmed": true
+  },
+  "tail_observation": {
+    "event": "tail_execution",
+    "utc": "2026-11-23T09:11:34.371512+00:00",
+    "monotonic_s": 285301.094099126,
+    "cycle": 1,
+    "reason": "arrival_confirmed",
+    "last_send_finished_s": 285300.150319659,
+    "observation_window_s": 0.9437590599991381,
+    "samples": 20,
+    "first_in_tolerance_s": 0.9429120930144563,
+    "settled_s": null,
+    "last_error_deg": 0.012300321576784656,
+    "censored": true,
+    "tolerance_deg": 0.2,
+    "speed_tolerance_deg_s": 0.5,
+    "stable_duration_s": 0.3,
+    "clock": "host_receive_monotonic",
+    "physical_arrival_confirmed": false
+  },
+  "axis_mapping": {
+    "ee0": "physical right: action columns 7..12, SDK motors 0..5",
+    "ee1": "physical left: action columns 0..5, SDK motors 6..11"
+  },
+  "missing_in_cycle_events": [
+    "follower start command and parameters",
+    "jog/program speed override",
+    "runtime motor limit readback",
+    "controller software build identity"
+  ],
+  "reference_checkout": {
+    "url": "https://github.com/eHiollo/FluxVLA/tree/inference_1118",
+    "commit": "3d506838e95ffcad22a602d28667d7deb75013af",
+    "configured_follower_percent": 12,
+    "configured_jog_percent": 100,
+    "configured_motor_acc_deg_s2": 250,
+    "filter": false,
+    "note": "Reference configuration supplies comparison hypotheses; not proof of historical effective startup settings"
+  }
+}

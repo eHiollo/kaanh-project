@@ -20,6 +20,8 @@ startup_login/：自动登录适配、构建入口和离线测试。
 runtime_recorder/：状态记录、日志解析工具和测试；默认容量上限 10 GiB。
 doc/：SDK 运行资源，保留厂商原目录。
 diagnostics/：诊断图片与说明。
+joint_tracking/：独立全虚拟30Hz跟踪回放、接口对照、同周期采样及曲线报告；
+  操作见 joint_tracking/README.txt，不修改现场控制配置。
 translate_resources/：翻译源文件、编译脚本及部署语言资源。
 startup_login/backup/、runtime_recorder/backup/：历史回退文件与校验记录。
 kaanhbin.original、kaanhbin.sdk-2.5.10.4 及根目录 .bak：历史部署备份。

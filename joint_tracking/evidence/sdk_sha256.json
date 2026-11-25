@@ -1,0 +1,10 @@
+{
+  "kaanh": {
+    "path": "/usr/kaanh/kaanh-2.5.10.6/lib/release/libkaanh_lib.so",
+    "sha256": "63cc7ca5646fe363c55cda6481275a8210f93359cb078650d70d3badb669ef08"
+  },
+  "aris": {
+    "path": "/usr/aris/aris-2.5.10.6/lib/release/libaris_lib.so",
+    "sha256": "494c32b2883918c1af35dcc19a2926f49a81c15dd60c1a4fccafe11550bef1b6"
+  }
+}

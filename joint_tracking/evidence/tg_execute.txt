@@ -1,0 +1,102 @@
+COMMAND: objdump -d -C /usr/kaanh/kaanh-2.5.10.6/lib/release/libkaanh_lib.so --start-address=0x225530 --stop-address=0x225690
+
+/usr/kaanh/kaanh-2.5.10.6/lib/release/libkaanh_lib.so：     文件格式 elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000225530 <kaanh::follower::FollowerAjTg::executeRT()>:
+  225530:	f3 0f 1e fa          	endbr64
+  225534:	41 56                	push   %r14
+  225536:	41 55                	push   %r13
+  225538:	41 54                	push   %r12
+  22553a:	55                   	push   %rbp
+  22553b:	48 89 fd             	mov    %rdi,%rbp
+  22553e:	53                   	push   %rbx
+  22553f:	48 83 ec 20          	sub    $0x20,%rsp
+  225543:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+  22554a:	00 00
+  22554c:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+  225551:	48 8b 47 10          	mov    0x10(%rdi),%rax
+  225555:	48 8b 38             	mov    (%rax),%rdi
+  225558:	e8 c3 24 f2 ff       	call   147a20 <kaanh::follower::UDPFollower::isRunning()@plt>
+  22555d:	84 c0                	test   %al,%al
+  22555f:	48 8b 45 10          	mov    0x10(%rbp),%rax
+  225563:	75 4b                	jne    2255b0 <kaanh::follower::FollowerAjTg::executeRT()+0x80>
+  225565:	48 8b 78 10          	mov    0x10(%rax),%rdi
+  225569:	e8 d2 ed f1 ff       	call   144340 <kaanh::follower::FollowerParamBase::tg()@plt>
+  22556e:	48 89 c7             	mov    %rax,%rdi
+  225571:	e8 0a 34 f2 ff       	call   148980 <aris::plan::TrajectoryGenerator::currentDs() const@plt>
+  225576:	f2 0f 10 15 ba 9a 3c 	movsd  0x3c9aba(%rip),%xmm2        # 5ef038 <_ZTSZN4aris4core6class_IN5kaanh8follower11UDPFollowerEE4propIMS4_FvPNS0_12PointerArrayINS3_17FollowerParamBaseENS0_16PointerArrayBaseESaIS8_EEEEMS4_FRSB_vES4_EENSt9enable_ifIXaaaaaa10is_class_vIT1_E28is_member_function_pointer_vIT_E28is_member_function_pointer_vIT0_E9is_same_vISK_MSJ_FvPNSt5decayIDTclpmcvPSJ_LDnEfL0p1_EEE4typeEEEERS5_E4typeESt17basic_string_viewIcSt11char_traitsIcEESK_SL_EUlPNS0_8InstanceEE_+0x1f8>
+  22557d:	00
+  22557e:	66 0f 2f d0          	comisd %xmm0,%xmm2
+  225582:	0f 86 a8 02 00 00    	jbe    225830 <kaanh::follower::FollowerAjTg::executeRT()+0x300>
+  225588:	31 c0                	xor    %eax,%eax
+  22558a:	48 8b 54 24 18       	mov    0x18(%rsp),%rdx
+  22558f:	64 48 2b 14 25 28 00 	sub    %fs:0x28,%rdx
+  225596:	00 00
+  225598:	0f 85 c9 03 00 00    	jne    225967 <kaanh::follower::FollowerAjTg::executeRT()+0x437>
+  22559e:	48 83 c4 20          	add    $0x20,%rsp
+  2255a2:	5b                   	pop    %rbx
+  2255a3:	5d                   	pop    %rbp
+  2255a4:	41 5c                	pop    %r12
+  2255a6:	41 5d                	pop    %r13
+  2255a8:	41 5e                	pop    %r14
+  2255aa:	c3                   	ret
+  2255ab:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+  2255b0:	48 8b 78 18          	mov    0x18(%rax),%rdi
+  2255b4:	e8 27 25 f2 ff       	call   147ae0 <kaanh::robot::Robot::robotOpMode() const@plt>
+  2255b9:	83 f8 01             	cmp    $0x1,%eax
+  2255bc:	48 8b 45 10          	mov    0x10(%rbp),%rax
+  2255c0:	48 8b 78 10          	mov    0x10(%rax),%rdi
+  2255c4:	0f 84 36 03 00 00    	je     225900 <kaanh::follower::FollowerAjTg::executeRT()+0x3d0>
+  2255ca:	e8 71 ed f1 ff       	call   144340 <kaanh::follower::FollowerParamBase::tg()@plt>
+  2255cf:	49 89 c4             	mov    %rax,%r12
+  2255d2:	48 8b 45 10          	mov    0x10(%rbp),%rax
+  2255d6:	48 8b 78 18          	mov    0x18(%rax),%rdi
+  2255da:	e8 b1 f1 f1 ff       	call   144790 <kaanh::robot::Robot::pgmVel() const@plt>
+  2255df:	0f b6 c0             	movzbl %al,%eax
+  2255e2:	66 0f ef c0          	pxor   %xmm0,%xmm0
+  2255e6:	4c 89 e7             	mov    %r12,%rdi
+  2255e9:	f2 0f 2a c0          	cvtsi2sd %eax,%xmm0
+  2255ed:	f2 0f 5e 05 cb 77 3c 	divsd  0x3c77cb(%rip),%xmm0        # 5ecdc0 <std::_Sp_make_shared_tag::_S_ti()::__tag+0x10>
+  2255f4:	00
+  2255f5:	e8 76 b9 f1 ff       	call   140f70 <aris::plan::TrajectoryGenerator::setTargetDs(double)@plt>
+  2255fa:	48 89 ef             	mov    %rbp,%rdi
+  2255fd:	e8 fe ac f1 ff       	call   140300 <aris::plan::Plan::count()@plt>
+  225602:	48 ba 29 5c 8f c2 f5 	movabs $0x8f5c28f5c28f5c29,%rdx
+  225609:	28 5c 8f
+  22560c:	48 0f af c2          	imul   %rdx,%rax
+  225610:	48 ba b8 1e 85 eb 51 	movabs $0x51eb851eb851eb8,%rdx
+  225617:	b8 1e 05
+  22561a:	48 01 d0             	add    %rdx,%rax
+  22561d:	48 ba 5c 8f c2 f5 28 	movabs $0x28f5c28f5c28f5c,%rdx
+  225624:	5c 8f 02
+  225627:	48 c1 c8 02          	ror    $0x2,%rax
+  22562b:	48 39 d0             	cmp    %rdx,%rax
+  22562e:	0f 86 44 02 00 00    	jbe    225878 <kaanh::follower::FollowerAjTg::executeRT()+0x348>
+  225634:	48 8b 45 10          	mov    0x10(%rbp),%rax
+  225638:	48 8b 78 10          	mov    0x10(%rax),%rdi
+  22563c:	e8 ff ec f1 ff       	call   144340 <kaanh::follower::FollowerParamBase::tg()@plt>
+  225641:	48 89 c7             	mov    %rax,%rdi
+  225644:	e8 27 0b f2 ff       	call   146170 <aris::plan::TrajectoryGenerator::leftTotalS() const@plt>
+  225649:	f2 0f 10 0d e7 99 3c 	movsd  0x3c99e7(%rip),%xmm1        # 5ef038 <_ZTSZN4aris4core6class_IN5kaanh8follower11UDPFollowerEE4propIMS4_FvPNS0_12PointerArrayINS3_17FollowerParamBaseENS0_16PointerArrayBaseESaIS8_EEEEMS4_FRSB_vES4_EENSt9enable_ifIXaaaaaa10is_class_vIT1_E28is_member_function_pointer_vIT_E28is_member_function_pointer_vIT0_E9is_same_vISK_MSJ_FvPNSt5decayIDTclpmcvPSJ_LDnEfL0p1_EEE4typeEEEERS5_E4typeESt17basic_string_viewIcSt11char_traitsIcEESK_SL_EUlPNS0_8InstanceEE_+0x1f8>
+  225650:	00
+  225651:	66 0f 2f c8          	comisd %xmm0,%xmm1
+  225655:	0f 87 c5 01 00 00    	ja     225820 <kaanh::follower::FollowerAjTg::executeRT()+0x2f0>
+  22565b:	48 8b 45 10          	mov    0x10(%rbp),%rax
+  22565f:	45 31 e4             	xor    %r12d,%r12d
+  225662:	49 89 e5             	mov    %rsp,%r13
+  225665:	48 8b 78 10          	mov    0x10(%rax),%rdi
+  225669:	e8 d2 ec f1 ff       	call   144340 <kaanh::follower::FollowerParamBase::tg()@plt>
+  22566e:	31 c9                	xor    %ecx,%ecx
+  225670:	31 d2                	xor    %edx,%edx
+  225672:	48 89 c7             	mov    %rax,%rdi
+  225675:	48 8b 45 10          	mov    0x10(%rbp),%rax
+  225679:	48 8b 70 20          	mov    0x20(%rax),%rsi
+  22567d:	e8 0e 1c f2 ff       	call   147290 <aris::plan::TrajectoryGenerator::getEePosAndMoveDt(double*, double*, double*)@plt>
+  225682:	eb 43                	jmp    2256c7 <kaanh::follower::FollowerAjTg::executeRT()+0x197>
+  225684:	0f 1f 40 00          	nopl   0x0(%rax)
+  225688:	48 8b 70 10          	mov    0x10(%rax),%rsi
+  22568c:	4c 89 ef             	mov    %r13,%rdi
+  22568f:	e8                   	.byte 0xe8

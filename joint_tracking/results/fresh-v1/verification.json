@@ -1,0 +1,238 @@
+{
+  "cases": 38,
+  "integrity_passed": true,
+  "recorded": 30,
+  "failed": 8,
+  "source_zip_sha256": "7d6f2b4e9de6761cbd6b8904e7b3c019242695e0b9e26ae9fdadac032a12151f",
+  "cases_audit": [
+    {
+      "name": "absolute_historical_p10",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "absolute_raw30_acc1000",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "absolute_raw30_acc2500",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "failed",
+      "timed_replay_started": false
+    },
+    {
+      "name": "absolute_raw30_acc2500_after_init",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "absolute_raw30_blocks10",
+      "observer_sha256": "05f4797dee474923eef322b1acd8f2c200d27edefb9d82dde87a3e70f6a902dd",
+      "run_status": "failed",
+      "timed_replay_started": true
+    },
+    {
+      "name": "absolute_raw30_blocks3",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "absolute_raw30_bounded_blocks10",
+      "observer_sha256": "05f4797dee474923eef322b1acd8f2c200d27edefb9d82dde87a3e70f6a902dd",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "absolute_raw30_gap",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "absolute_raw30_jitter",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "absolute_raw30_p10",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "absolute_raw30_p100",
+      "observer_sha256": "05f4797dee474923eef322b1acd8f2c200d27edefb9d82dde87a3e70f6a902dd",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "absolute_raw30_params40",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "absolute_raw30_stop_midway",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "absolute_repeat60_p10",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "absolute_repeat60_p100",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "absolute_repeat60_p100_acc1000",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "absolute_repeat60_p100_blocks3",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "absolute_repeat60_p100_gap",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "absolute_repeat60_p100_jitter",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "absolute_repeat60_p12",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "absolute_spline125_p100",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "absolute_spline250_p100",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "failed",
+      "timed_replay_started": true
+    },
+    {
+      "name": "absolute_spline60_p100",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "direct_raw30",
+      "observer_sha256": "05f4797dee474923eef322b1acd8f2c200d27edefb9d82dde87a3e70f6a902dd",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "direct_spline125",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "direct_spline250",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "failed",
+      "timed_replay_started": true
+    },
+    {
+      "name": "direct_spline250_blocks3",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "failed",
+      "timed_replay_started": true
+    },
+    {
+      "name": "direct_spline250_gap",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "failed",
+      "timed_replay_started": true
+    },
+    {
+      "name": "direct_spline250_jitter",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "failed",
+      "timed_replay_started": true
+    },
+    {
+      "name": "direct_spline250_stop_midway",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "direct_spline60",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "tg_raw30_blocks3",
+      "observer_sha256": "05f4797dee474923eef322b1acd8f2c200d27edefb9d82dde87a3e70f6a902dd",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "tg_raw30_bounded_blocks10",
+      "observer_sha256": "05f4797dee474923eef322b1acd8f2c200d27edefb9d82dde87a3e70f6a902dd",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "tg_raw30_filtered",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "tg_raw30_unfiltered",
+      "observer_sha256": "05f4797dee474923eef322b1acd8f2c200d27edefb9d82dde87a3e70f6a902dd",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "tg_spline125_filtered",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    },
+    {
+      "name": "tg_spline250_filtered",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "failed",
+      "timed_replay_started": true
+    },
+    {
+      "name": "tg_spline60_filtered",
+      "observer_sha256": "a6e845c015f952696c78b0b2f57a8b99f542a1a642555111a378bc244da55703",
+      "run_status": "recorded",
+      "timed_replay_started": true
+    }
+  ],
+  "note": "integrity passed is not a motion-performance pass; failed experiments retained"
+}

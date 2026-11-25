@@ -1,0 +1,454 @@
+{
+  "name": "direct_spline250_stop_midway",
+  "case": {
+    "name": "direct_spline250_stop_midway",
+    "interface": "follower_aj_direct",
+    "mode": "spline",
+    "hz": 250,
+    "percent": 100,
+    "blocks": 1,
+    "disturbance": "stop_midway",
+    "filtered": false,
+    "motor_acc_deg_s2": 250,
+    "planner_params": ""
+  },
+  "run_status": "recorded",
+  "failure": null,
+  "axis_order": [
+    "ee0_j1",
+    "ee0_j2",
+    "ee0_j3",
+    "ee0_j4",
+    "ee0_j5",
+    "ee0_j6",
+    "ee1_j1",
+    "ee1_j2",
+    "ee1_j3",
+    "ee1_j4",
+    "ee1_j5",
+    "ee1_j6"
+  ],
+  "duration_s": 0.6666666666666666,
+  "deadline_s": 0.6996666666666667,
+  "original_knots_unshifted": {
+    "rms_deg": [
+      2.2958244004809027,
+      0.0390870854247025,
+      1.7381108495431516,
+      1.1046150234108123,
+      0.9646685073936097,
+      2.122231295148724,
+      1.7507745224451716,
+      0.25690449576868063,
+      2.5810670001190203,
+      1.9382181684999376,
+      0.4129008694237552,
+      1.8953631156347097
+    ],
+    "peak_deg": [
+      4.182613696530694,
+      0.05820954347109364,
+      3.575081800928416,
+      2.4156357518906155,
+      1.7139690266750307,
+      3.8425990135080466,
+      3.3685907573776532,
+      0.47086406443494155,
+      4.906097767557753,
+      3.725443105961233,
+      0.7848351260246744,
+      3.598793473747845
+    ]
+  },
+  "original_knots_covered": 20,
+  "original_zoh_unshifted": {
+    "rms_deg": [
+      2.2927105765549323,
+      0.03842793996122534,
+      1.7359319935151396,
+      1.103184543926171,
+      0.9632573422357043,
+      2.1187800012756357,
+      1.748327165013421,
+      0.2564423363879512,
+      2.5777506349501023,
+      1.935921100379804,
+      0.41232691912419106,
+      1.8927741976016679
+    ],
+    "peak_deg": [
+      4.182613696530694,
+      0.05820954347109364,
+      3.575081800928416,
+      2.4156357518906155,
+      1.7139690266750307,
+      3.8425990135080466,
+      3.3685907573776532,
+      0.47086406443494155,
+      4.906097767557753,
+      3.725443105961233,
+      0.7848351260246744,
+      3.598793473747845
+    ]
+  },
+  "interpolated_reference_unshifted": {
+    "rms_deg": [
+      2.3824260506204986,
+      0.03847115092235032,
+      1.8210969907708714,
+      1.1640480680322873,
+      0.9991829987054753,
+      2.2009935452733984,
+      1.82428561775745,
+      0.266665367017711,
+      2.6870318623202736,
+      2.0195902389687674,
+      0.4297907164350197,
+      1.9730482122701527
+    ],
+    "peak_deg": [
+      4.182613696530694,
+      0.058188748982459515,
+      3.5750818009283876,
+      2.4156357518906155,
+      1.7139690266750307,
+      3.842599013508046,
+      3.3685907573776532,
+      0.47086406443494155,
+      4.906097767557753,
+      3.7254431059612294,
+      0.7848351260246744,
+      3.598793473747845
+    ]
+  },
+  "virtual_feedback_unshifted": {
+    "rms_deg": [
+      2.2927105765549323,
+      0.03842793996122534,
+      1.7359319935151396,
+      1.103184543926171,
+      0.9632573422357043,
+      2.1187800012756357,
+      1.748327165013421,
+      0.2564423363879512,
+      2.5777506349501023,
+      1.935921100379804,
+      0.41232691912419106,
+      1.8927741976016679
+    ],
+    "peak_deg": [
+      4.182613696530694,
+      0.05820954347109364,
+      3.575081800928416,
+      2.4156357518906155,
+      1.7139690266750307,
+      3.8425990135080466,
+      3.3685907573776532,
+      0.47086406443494155,
+      4.906097767557753,
+      3.725443105961233,
+      0.7848351260246744,
+      3.598793473747845
+    ]
+  },
+  "model_to_motor_max_deg": 0.0,
+  "feedback_source": "vendor_virtual_axis_only; invalid in production recorder",
+  "controller_errors": [],
+  "max_queue": 32,
+  "tg_left_max": 0.0,
+  "test_xml_sha256": "be74b7ed85a87a30649af1abb1a5a8a4e3c9a2abe5a48ab518dac5ed8838de84",
+  "completion": {
+    "0.01": {
+      "first_sustained_s": null,
+      "settled_s": null,
+      "within_deadline": false,
+      "position_within_deadline": false,
+      "settled_within_deadline": false
+    },
+    "0.1": {
+      "first_sustained_s": null,
+      "settled_s": null,
+      "within_deadline": false,
+      "position_within_deadline": false,
+      "settled_within_deadline": false
+    },
+    "0.3": {
+      "first_sustained_s": null,
+      "settled_s": null,
+      "within_deadline": false,
+      "position_within_deadline": false,
+      "settled_within_deadline": false
+    },
+    "0.5": {
+      "first_sustained_s": null,
+      "settled_s": null,
+      "within_deadline": false,
+      "position_within_deadline": false,
+      "settled_within_deadline": false
+    },
+    "1": {
+      "first_sustained_s": null,
+      "settled_s": null,
+      "within_deadline": false,
+      "position_within_deadline": false,
+      "settled_within_deadline": false
+    }
+  },
+  "spline_limits": [
+    {
+      "axis": 0,
+      "pmin_deg": 35.69261175328943,
+      "pmax_deg": 39.999428515575985,
+      "vmax_deg_s": 8.573723216155127,
+      "amax_deg_s2": 187.1553405626074,
+      "local_overshoot_deg": 0.0,
+      "position_exceeded": false,
+      "velocity_exceeded": false,
+      "acceleration_exceeded": false
+    },
+    {
+      "axis": 1,
+      "pmin_deg": 39.045876268571114,
+      "pmax_deg": 39.123145980914614,
+      "vmax_deg_s": 1.2107683347699527,
+      "amax_deg_s2": 100.11074996976289,
+      "local_overshoot_deg": 0.0037187872219632823,
+      "position_exceeded": false,
+      "velocity_exceeded": false,
+      "acceleration_exceeded": false
+    },
+    {
+      "axis": 2,
+      "pmin_deg": -134.74048047391884,
+      "pmax_deg": -131.13315704491166,
+      "vmax_deg_s": 9.398725570987764,
+      "amax_deg_s2": 73.63112985976018,
+      "local_overshoot_deg": 0.0,
+      "position_exceeded": false,
+      "velocity_exceeded": false,
+      "acceleration_exceeded": false
+    },
+    {
+      "axis": 3,
+      "pmin_deg": 29.03235937838971,
+      "pmax_deg": 31.45194537311444,
+      "vmax_deg_s": 7.71905108177047,
+      "amax_deg_s2": 166.5755307197213,
+      "local_overshoot_deg": 9.051899067813451e-05,
+      "position_exceeded": false,
+      "velocity_exceeded": false,
+      "acceleration_exceeded": false
+    },
+    {
+      "axis": 4,
+      "pmin_deg": 111.85583603714277,
+      "pmax_deg": 113.62931514570408,
+      "vmax_deg_s": 3.921896375771771,
+      "amax_deg_s2": 105.23097794374465,
+      "local_overshoot_deg": 0.0,
+      "position_exceeded": false,
+      "velocity_exceeded": false,
+      "acceleration_exceeded": false
+    },
+    {
+      "axis": 5,
+      "pmin_deg": -0.43142535042713814,
+      "pmax_deg": 3.59097964009702,
+      "vmax_deg_s": 8.637373450753046,
+      "amax_deg_s2": 155.0061839852669,
+      "local_overshoot_deg": 0.0,
+      "position_exceeded": false,
+      "velocity_exceeded": false,
+      "acceleration_exceeded": false
+    },
+    {
+      "axis": 6,
+      "pmin_deg": -31.747368130190416,
+      "pmax_deg": -28.28095321130786,
+      "vmax_deg_s": 8.182621952838794,
+      "amax_deg_s2": 124.34684019595255,
+      "local_overshoot_deg": 0.0,
+      "position_exceeded": false,
+      "velocity_exceeded": false,
+      "acceleration_exceeded": false
+    },
+    {
+      "axis": 7,
+      "pmin_deg": -36.579593779285624,
+      "pmax_deg": -36.073449441031,
+      "vmax_deg_s": 2.0097187014142173,
+      "amax_deg_s2": 108.33456542647066,
+      "local_overshoot_deg": 0.0036045035990142082,
+      "position_exceeded": false,
+      "velocity_exceeded": false,
+      "acceleration_exceeded": false
+    },
+    {
+      "axis": 8,
+      "pmin_deg": 129.54843021406361,
+      "pmax_deg": 134.56472604619609,
+      "vmax_deg_s": 10.520468095696781,
+      "amax_deg_s2": 112.73152566751774,
+      "local_overshoot_deg": 0.0,
+      "position_exceeded": false,
+      "velocity_exceeded": false,
+      "acceleration_exceeded": false
+    },
+    {
+      "axis": 9,
+      "pmin_deg": -21.983677598454303,
+      "pmax_deg": -18.244563764810376,
+      "vmax_deg_s": 8.388568085310109,
+      "amax_deg_s2": 74.13947885505192,
+      "local_overshoot_deg": 6.679139843512871e-05,
+      "position_exceeded": false,
+      "velocity_exceeded": false,
+      "acceleration_exceeded": false
+    },
+    {
+      "axis": 10,
+      "pmin_deg": -107.53070070750222,
+      "pmax_deg": -106.71844095102597,
+      "vmax_deg_s": 1.8542706655547394,
+      "amax_deg_s2": 35.2496614277177,
+      "local_overshoot_deg": 0.0,
+      "position_exceeded": false,
+      "velocity_exceeded": false,
+      "acceleration_exceeded": false
+    },
+    {
+      "axis": 11,
+      "pmin_deg": -11.083694598280069,
+      "pmax_deg": -7.365741741512512,
+      "vmax_deg_s": 8.20698121951243,
+      "amax_deg_s2": 102.71925719170348,
+      "local_overshoot_deg": 0.0,
+      "position_exceeded": false,
+      "velocity_exceeded": false,
+      "acceleration_exceeded": false
+    }
+  ],
+  "user_contract": "external_interpolation_control",
+  "recommendation_eligible_input": false,
+  "deadline_interpretation": "original D+33ms diagnostic reference only; user relaxed hard 0.7s completion requirement",
+  "observed_plan_types": [
+    3
+  ],
+  "registration_matches": true,
+  "sampling_acceptance_valid": true,
+  "cycle_interval_ms": {
+    "min": 3.7533740000000004,
+    "median": 3.997798499999927,
+    "p99": 4.095323050000143,
+    "max": 4.327918,
+    "gaps_over_6ms": 0
+  },
+  "output_velocity_peak_deg_s": [
+    2.1337133924162117,
+    3.423555439451775,
+    0.7288661870188662,
+    0.13131387716703102,
+    2.668137204784216,
+    10.916265627132816,
+    2.844527362588451,
+    3.9667011501605884,
+    3.449239659417799,
+    2.4809823371647326,
+    0.9110343909942458,
+    1.9593660461339368
+  ],
+  "output_acceleration_peak_deg_s2": [
+    283.65749073010903,
+    463.61455480139733,
+    153.259144949189,
+    17.45696728883997,
+    467.39070039939037,
+    1821.101183758097,
+    555.4924832498069,
+    612.473027392103,
+    663.932051807761,
+    352.39477194451246,
+    116.53082463005698,
+    453.11570058713096
+  ],
+  "spline_boundary": {
+    "initial_step_peak_deg": 0.09870050237491546,
+    "start_velocity_deg_s": [
+      -2.185581369219416,
+      0.32960823324134003,
+      -0.764054407028555,
+      -0.015754535334291466,
+      1.3663070211108843,
+      -4.199060565135799,
+      2.3308972674496315,
+      -0.7729197511862226,
+      2.679571311869349,
+      0.018943693884262095,
+      -0.5938951777030923,
+      2.6803584304885515
+    ],
+    "end_velocity_to_hold_jump_deg_s": [
+      8.446755019845781,
+      -0.770100040189376,
+      9.398725570987764,
+      -6.835814962299774,
+      -3.722506021014641,
+      8.637373450753046,
+      -7.436517265030311,
+      0.6402987205424244,
+      -10.033457643259524,
+      7.561253803324365,
+      1.8542706655547394,
+      -7.2496677573914035
+    ],
+    "note": "C2 between original knots; final constant hold has a velocity discontinuity; no time scaling or clipping"
+  },
+  "endpoint_error_at_deadline_deg": 4.906097767557753,
+  "endpoint_error_at_window_end_deg": 4.906097767557753,
+  "packet_window_finished_s": 0.667029709,
+  "events": {
+    "queue_add": 75,
+    "queue_consume": 11,
+    "tg_add": 75
+  },
+  "final_target_consumed_s": null,
+  "packet_processing": {
+    "sent": 75,
+    "callback_delivered": 75,
+    "tg_inserted": 75,
+    "ordinary_queue_added": 75,
+    "all_processed": true,
+    "tg_insert_ms": {
+      "min": 2.3563579999999997,
+      "median": 100.641385,
+      "p99": 150.78961894,
+      "max": 151.506027
+    },
+    "wire_to_callback_ms": {
+      "median": 2759.394981,
+      "p99": 6671.97787312,
+      "max": 6775.115640999999
+    },
+    "last_callback_s": 7.071355285,
+    "last_queue_add_s": 7.222009536000001,
+    "processed_targets_match_sent_prefix": true
+  },
+  "all_targets_available_s": 7.222010004,
+  "sender_deadline_lag_ms": {
+    "median": 0.16622300000000223,
+    "p99": 1.5906797800000003,
+    "max": 1.9771470000000022
+  },
+  "stop_restart": {
+    "first_stop_request_s": 0.296305598,
+    "low_speed_s": 0.300237062,
+    "latency_ms": 3.9314639999999956,
+    "restart_stopped": true,
+    "restart_inactive": true,
+    "note": "restart tested after all sent UDP packets processed; does not certify restart with stale network backlog"
+  },
+  "diagnostic_lag_search_censored": false,
+  "diagnostic_lag_search_max_ms": 1000,
+  "diagnostic_best_lag_ms": 198.0,
+  "constructed_block_boundaries": []
+}

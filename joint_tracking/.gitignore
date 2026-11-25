@@ -1,0 +1,6 @@
+# Extracted raw records are packaged with checksums in records.tar.gz.
+/results/fresh-v1/*-recording/
+/results/fresh-v1/*/config_manifest.json
+/results/fresh-v1/*/kaanh.virtual.xml
+/results/fresh-v1/*/trajectory.npz
+/results/fresh-v1/*/sent.jsonl

@@ -1,0 +1,198 @@
+COMMAND: objdump -d -C /usr/kaanh/kaanh-2.5.10.6/lib/release/libkaanh_lib.so --start-address=0x225980 --stop-address=0x225c40
+
+/usr/kaanh/kaanh-2.5.10.6/lib/release/libkaanh_lib.so：     文件格式 elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000225980 <kaanh::follower::FollowerAj::executeRT()>:
+  225980:	f3 0f 1e fa          	endbr64
+  225984:	41 57                	push   %r15
+  225986:	41 56                	push   %r14
+  225988:	49 89 fe             	mov    %rdi,%r14
+  22598b:	41 55                	push   %r13
+  22598d:	41 54                	push   %r12
+  22598f:	55                   	push   %rbp
+  225990:	53                   	push   %rbx
+  225991:	48 83 ec 28          	sub    $0x28,%rsp
+  225995:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+  22599c:	00 00
+  22599e:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+  2259a3:	48 8b 47 10          	mov    0x10(%rdi),%rax
+  2259a7:	48 8b 38             	mov    (%rax),%rdi
+  2259aa:	e8 71 20 f2 ff       	call   147a20 <kaanh::follower::UDPFollower::isRunning()@plt>
+  2259af:	41 89 c0             	mov    %eax,%r8d
+  2259b2:	31 c0                	xor    %eax,%eax
+  2259b4:	45 84 c0             	test   %r8b,%r8b
+  2259b7:	75 27                	jne    2259e0 <kaanh::follower::FollowerAj::executeRT()+0x60>
+  2259b9:	48 8b 54 24 18       	mov    0x18(%rsp),%rdx
+  2259be:	64 48 2b 14 25 28 00 	sub    %fs:0x28,%rdx
+  2259c5:	00 00
+  2259c7:	0f 85 f8 03 00 00    	jne    225dc5 <kaanh::follower::FollowerAj::executeRT()+0x445>
+  2259cd:	48 83 c4 28          	add    $0x28,%rsp
+  2259d1:	5b                   	pop    %rbx
+  2259d2:	5d                   	pop    %rbp
+  2259d3:	41 5c                	pop    %r12
+  2259d5:	41 5d                	pop    %r13
+  2259d7:	41 5e                	pop    %r14
+  2259d9:	41 5f                	pop    %r15
+  2259db:	c3                   	ret
+  2259dc:	0f 1f 40 00          	nopl   0x0(%rax)
+  2259e0:	49 8b 46 10          	mov    0x10(%r14),%rax
+  2259e4:	48 8b 78 10          	mov    0x10(%rax),%rdi
+  2259e8:	48 8d 70 20          	lea    0x20(%rax),%rsi
+  2259ec:	e8 3f 96 f1 ff       	call   13f030 <kaanh::follower::FollowerAjParam::getAjDataFromQueue(std::vector<double, std::allocator<double> >&)@plt>
+  2259f1:	84 c0                	test   %al,%al
+  2259f3:	0f 84 16 03 00 00    	je     225d0f <kaanh::follower::FollowerAj::executeRT()+0x38f>
+  2259f9:	4c 8b 3d b0 4e 4c 00 	mov    0x4c4eb0(%rip),%r15        # 6ea8b0 <std::cout@GLIBCXX_3.4>
+  225a00:	49 8b 46 10          	mov    0x10(%r14),%rax
+  225a04:	49 8b 17             	mov    (%r15),%rdx
+  225a07:	4c 8b 60 20          	mov    0x20(%rax),%r12
+  225a0b:	48 8b 68 28          	mov    0x28(%rax),%rbp
+  225a0f:	48 8b 42 e8          	mov    -0x18(%rdx),%rax
+  225a13:	4c 29 e5             	sub    %r12,%rbp
+  225a16:	4c 01 f8             	add    %r15,%rax
+  225a19:	48 c1 fd 03          	sar    $0x3,%rbp
+  225a1d:	81 48 18 84 00 00 00 	orl    $0x84,0x18(%rax)
+  225a24:	48 c7 40 08 10 00 00 	movq   $0x10,0x8(%rax)
+  225a2b:	00
+  225a2c:	48 8b 42 e8          	mov    -0x18(%rdx),%rax
+  225a30:	4e 8b ac 38 f0 00 00 	mov    0xf0(%rax,%r15,1),%r13
+  225a37:	00
+  225a38:	4d 85 ed             	test   %r13,%r13
+  225a3b:	0f 84 7f 03 00 00    	je     225dc0 <kaanh::follower::FollowerAj::executeRT()+0x440>
+  225a41:	41 80 7d 38 00       	cmpb   $0x0,0x38(%r13)
+  225a46:	0f 84 64 02 00 00    	je     225cb0 <kaanh::follower::FollowerAj::executeRT()+0x330>
+  225a4c:	41 0f be 75 43       	movsbl 0x43(%r13),%esi
+  225a51:	4c 89 ff             	mov    %r15,%rdi
+  225a54:	31 db                	xor    %ebx,%ebx
+  225a56:	4c 8d 2d ce aa 3d 00 	lea    0x3daace(%rip),%r13        # 60052b <std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, std::__cxx11::regex_traits<char>, false>::_M_is_word(char) const::__s+0xa3>
+  225a5d:	e8 7e 95 f1 ff       	call   13efe0 <std::ostream::put(char)@plt>
+  225a62:	48 89 c7             	mov    %rax,%rdi
+  225a65:	e8 56 c9 f1 ff       	call   1423c0 <std::ostream::flush()@plt>
+  225a6a:	48 85 ed             	test   %rbp,%rbp
+  225a6d:	74 28                	je     225a97 <kaanh::follower::FollowerAj::executeRT()+0x117>
+  225a6f:	90                   	nop
+  225a70:	f2 41 0f 10 04 dc    	movsd  (%r12,%rbx,8),%xmm0
+  225a76:	4c 89 ff             	mov    %r15,%rdi
+  225a79:	48 83 c3 01          	add    $0x1,%rbx
+  225a7d:	e8 9e 1d f2 ff       	call   147820 <std::ostream& std::ostream::_M_insert<double>(double)@plt>
+  225a82:	ba 03 00 00 00       	mov    $0x3,%edx
+  225a87:	4c 89 ee             	mov    %r13,%rsi
+  225a8a:	48 89 c7             	mov    %rax,%rdi
+  225a8d:	e8 2e f3 f1 ff       	call   144dc0 <std::basic_ostream<char, std::char_traits<char> >& std::__ostream_insert<char, std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*, long)@plt>
+  225a92:	48 39 dd             	cmp    %rbx,%rbp
+  225a95:	75 d9                	jne    225a70 <kaanh::follower::FollowerAj::executeRT()+0xf0>
+  225a97:	49 8b 07             	mov    (%r15),%rax
+  225a9a:	48 8b 40 e8          	mov    -0x18(%rax),%rax
+  225a9e:	4a 8b ac 38 f0 00 00 	mov    0xf0(%rax,%r15,1),%rbp
+  225aa5:	00
+  225aa6:	48 85 ed             	test   %rbp,%rbp
+  225aa9:	0f 84 11 03 00 00    	je     225dc0 <kaanh::follower::FollowerAj::executeRT()+0x440>
+  225aaf:	80 7d 38 00          	cmpb   $0x0,0x38(%rbp)
+  225ab3:	0f 84 27 02 00 00    	je     225ce0 <kaanh::follower::FollowerAj::executeRT()+0x360>
+  225ab9:	0f be 75 43          	movsbl 0x43(%rbp),%esi
+  225abd:	4c 89 ff             	mov    %r15,%rdi
+  225ac0:	e8 1b 95 f1 ff       	call   13efe0 <std::ostream::put(char)@plt>
+  225ac5:	48 89 c7             	mov    %rax,%rdi
+  225ac8:	e8 f3 c8 f1 ff       	call   1423c0 <std::ostream::flush()@plt>
+  225acd:	49 8b 07             	mov    (%r15),%rax
+  225ad0:	48 8b 40 e8          	mov    -0x18(%rax),%rax
+  225ad4:	4a 8b ac 38 f0 00 00 	mov    0xf0(%rax,%r15,1),%rbp
+  225adb:	00
+  225adc:	48 85 ed             	test   %rbp,%rbp
+  225adf:	0f 84 db 02 00 00    	je     225dc0 <kaanh::follower::FollowerAj::executeRT()+0x440>
+  225ae5:	80 7d 38 00          	cmpb   $0x0,0x38(%rbp)
+  225ae9:	0f 84 94 02 00 00    	je     225d83 <kaanh::follower::FollowerAj::executeRT()+0x403>
+  225aef:	0f be 75 43          	movsbl 0x43(%rbp),%esi
+  225af3:	4c 89 ff             	mov    %r15,%rdi
+  225af6:	31 ed                	xor    %ebp,%ebp
+  225af8:	49 89 e4             	mov    %rsp,%r12
+  225afb:	e8 e0 94 f1 ff       	call   13efe0 <std::ostream::put(char)@plt>
+  225b00:	48 89 c7             	mov    %rax,%rdi
+  225b03:	e8 b8 c8 f1 ff       	call   1423c0 <std::ostream::flush()@plt>
+  225b08:	eb 45                	jmp    225b4f <kaanh::follower::FollowerAj::executeRT()+0x1cf>
+  225b0a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+  225b10:	48 8b 70 10          	mov    0x10(%rax),%rsi
+  225b14:	4c 89 e7             	mov    %r12,%rdi
+  225b17:	e8 e4 06 f2 ff       	call   146200 <kaanh::follower::FollowerAjParam::ctrlMotions()@plt>
+  225b1c:	49 8b 46 10          	mov    0x10(%r14),%rax
+  225b20:	48 8b 40 20          	mov    0x20(%rax),%rax
+  225b24:	48 8d 34 e8          	lea    (%rax,%rbp,8),%rsi
+  225b28:	48 8b 04 24          	mov    (%rsp),%rax
+  225b2c:	48 8b 3c e8          	mov    (%rax,%rbp,8),%rdi
+  225b30:	e8 bb a3 f1 ff       	call   13fef0 <aris::dynamic::Motion::setP(double const*)@plt>
+  225b35:	48 8b 3c 24          	mov    (%rsp),%rdi
+  225b39:	48 85 ff             	test   %rdi,%rdi
+  225b3c:	74 0d                	je     225b4b <kaanh::follower::FollowerAj::executeRT()+0x1cb>
+  225b3e:	48 8b 74 24 10       	mov    0x10(%rsp),%rsi
+  225b43:	48 29 fe             	sub    %rdi,%rsi
+  225b46:	e8 25 e6 f1 ff       	call   144170 <operator delete(void*, unsigned long)@plt>
+  225b4b:	48 83 c5 01          	add    $0x1,%rbp
+  225b4f:	49 8b 46 10          	mov    0x10(%r14),%rax
+  225b53:	4c 89 e7             	mov    %r12,%rdi
+  225b56:	48 8b 70 10          	mov    0x10(%rax),%rsi
+  225b5a:	e8 a1 06 f2 ff       	call   146200 <kaanh::follower::FollowerAjParam::ctrlMotions()@plt>
+  225b5f:	48 8b 3c 24          	mov    (%rsp),%rdi
+  225b63:	48 8b 5c 24 08       	mov    0x8(%rsp),%rbx
+  225b68:	48 29 fb             	sub    %rdi,%rbx
+  225b6b:	48 c1 fb 03          	sar    $0x3,%rbx
+  225b6f:	48 85 ff             	test   %rdi,%rdi
+  225b72:	74 0d                	je     225b81 <kaanh::follower::FollowerAj::executeRT()+0x201>
+  225b74:	48 8b 74 24 10       	mov    0x10(%rsp),%rsi
+  225b79:	48 29 fe             	sub    %rdi,%rsi
+  225b7c:	e8 ef e5 f1 ff       	call   144170 <operator delete(void*, unsigned long)@plt>
+  225b81:	49 8b 46 10          	mov    0x10(%r14),%rax
+  225b85:	48 39 dd             	cmp    %rbx,%rbp
+  225b88:	72 86                	jb     225b10 <kaanh::follower::FollowerAj::executeRT()+0x190>
+  225b8a:	48 8b 78 08          	mov    0x8(%rax),%rdi
+  225b8e:	48 8b 07             	mov    (%rdi),%rax
+  225b91:	48 8b 40 38          	mov    0x38(%rax),%rax
+  225b95:	48 3b 05 44 54 4c 00 	cmp    0x4c5444(%rip),%rax        # 6eafe0 <aris::dynamic::MultiModel::forwardKinematics()@@Base+0x4fbc30>
+  225b9c:	0f 85 17 02 00 00    	jne    225db9 <kaanh::follower::FollowerAj::executeRT()+0x439>
+  225ba2:	e8 29 b2 f1 ff       	call   140dd0 <aris::dynamic::MultiModel::subModels()@plt>
+  225ba7:	48 8b 68 08          	mov    0x8(%rax),%rbp
+  225bab:	48 8b 18             	mov    (%rax),%rbx
+  225bae:	48 39 eb             	cmp    %rbp,%rbx
+  225bb1:	75 0e                	jne    225bc1 <kaanh::follower::FollowerAj::executeRT()+0x241>
+  225bb3:	eb 19                	jmp    225bce <kaanh::follower::FollowerAj::executeRT()+0x24e>
+  225bb5:	0f 1f 00             	nopl   (%rax)
+  225bb8:	48 83 c3 08          	add    $0x8,%rbx
+  225bbc:	48 39 dd             	cmp    %rbx,%rbp
+  225bbf:	74 0d                	je     225bce <kaanh::follower::FollowerAj::executeRT()+0x24e>
+  225bc1:	48 8b 3b             	mov    (%rbx),%rdi
+  225bc4:	48 8b 07             	mov    (%rdi),%rax
+  225bc7:	ff 50 38             	call   *0x38(%rax)
+  225bca:	85 c0                	test   %eax,%eax
+  225bcc:	74 ea                	je     225bb8 <kaanh::follower::FollowerAj::executeRT()+0x238>
+  225bce:	49 8b 46 10          	mov    0x10(%r14),%rax
+  225bd2:	48 8b 78 08          	mov    0x8(%rax),%rdi
+  225bd6:	e8 f5 b1 f1 ff       	call   140dd0 <aris::dynamic::MultiModel::subModels()@plt>
+  225bdb:	4c 8b 68 08          	mov    0x8(%rax),%r13
+  225bdf:	48 8b 28             	mov    (%rax),%rbp
+  225be2:	4c 39 ed             	cmp    %r13,%rbp
+  225be5:	75 12                	jne    225bf9 <kaanh::follower::FollowerAj::executeRT()+0x279>
+  225be7:	eb 77                	jmp    225c60 <kaanh::follower::FollowerAj::executeRT()+0x2e0>
+  225be9:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+  225bf0:	48 83 c5 08          	add    $0x8,%rbp
+  225bf4:	49 39 ed             	cmp    %rbp,%r13
+  225bf7:	74 67                	je     225c60 <kaanh::follower::FollowerAj::executeRT()+0x2e0>
+  225bf9:	48 8b 7d 00          	mov    0x0(%rbp),%rdi
+  225bfd:	48 85 ff             	test   %rdi,%rdi
+  225c00:	74 ee                	je     225bf0 <kaanh::follower::FollowerAj::executeRT()+0x270>
+  225c02:	48 8b 15 1f 26 4c 00 	mov    0x4c261f(%rip),%rdx        # 6e8228 <typeinfo for aris::dynamic::Model@Base>
+  225c09:	48 8b 35 d8 31 4c 00 	mov    0x4c31d8(%rip),%rsi        # 6e8de8 <typeinfo for aris::dynamic::ModelBase@@Base+0xa600>
+  225c10:	31 c9                	xor    %ecx,%ecx
+  225c12:	e8 99 f0 f1 ff       	call   144cb0 <__dynamic_cast@plt>
+  225c17:	48 85 c0             	test   %rax,%rax
+  225c1a:	74 d4                	je     225bf0 <kaanh::follower::FollowerAj::executeRT()+0x270>
+  225c1c:	48 89 c7             	mov    %rax,%rdi
+  225c1f:	e8 8c bd f1 ff       	call   1419b0 <aris::dynamic::Model::generalMotionPool()@plt>
+  225c24:	48 8b 58 10          	mov    0x10(%rax),%rbx
+  225c28:	4c 8b 60 18          	mov    0x18(%rax),%r12
+  225c2c:	4c 39 e3             	cmp    %r12,%rbx
+  225c2f:	74 bf                	je     225bf0 <kaanh::follower::FollowerAj::executeRT()+0x270>
+  225c31:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+  225c38:	48 8b 3b             	mov    (%rbx),%rdi
+  225c3b:	48 83 c3 08          	add    $0x8,%rbx
+  225c3f:	48                   	rex.W

@@ -1,0 +1,97 @@
+COMMAND: objdump -d -C /usr/aris/aris-2.5.10.6/lib/release/libaris_lib.so --start-address=0x4e01c0 --stop-address=0x4e0320
+
+/usr/aris/aris-2.5.10.6/lib/release/libaris_lib.so：     文件格式 elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000004e01c0 <aris::core::SocketServer::Imp::recv_from_sock(aris::core::SockData&)+0x830>:
+  4e01c0:	11 ca                	adc    %ecx,%edx
+  4e01c2:	ff 8b 55 08 48 8b    	decl   -0x74b7f7ab(%rbx)
+  4e01c8:	75 10                	jne    4e01da <aris::core::SocketServer::Imp::recv_from_sock(aris::core::SockData&)+0x84a>
+  4e01ca:	4c 89 e7             	mov    %r12,%rdi
+  4e01cd:	e8 fe 90 ca ff       	call   1892d0 <aris::core::MsgBase::copy(void const*, unsigned int)@plt>
+  4e01d2:	48 8d 75 50          	lea    0x50(%rbp),%rsi
+  4e01d6:	4c 89 e7             	mov    %r12,%rdi
+  4e01d9:	e8 72 18 ca ff       	call   181a50 <aris::core::MsgBase::setRemoteSockaddrin(void*)@plt>
+  4e01de:	48 83 bb 80 00 00 00 	cmpq   $0x0,0x80(%rbx)
+  4e01e5:	00
+  4e01e6:	74 27                	je     4e020f <aris::core::SocketServer::Imp::recv_from_sock(aris::core::SockData&)+0x87f>
+  4e01e8:	48 8b 53 30          	mov    0x30(%rbx),%rdx
+  4e01ec:	8b 45 00             	mov    0x0(%rbp),%eax
+  4e01ef:	48 8d 74 24 28       	lea    0x28(%rsp),%rsi
+  4e01f4:	48 8d 7b 70          	lea    0x70(%rbx),%rdi
+  4e01f8:	4c 89 e1             	mov    %r12,%rcx
+  4e01fb:	48 89 54 24 28       	mov    %rdx,0x28(%rsp)
+  4e0200:	48 8d 54 24 24       	lea    0x24(%rsp),%rdx
+  4e0205:	89 44 24 24          	mov    %eax,0x24(%rsp)
+  4e0209:	ff 93 88 00 00 00    	call   *0x88(%rbx)
+  4e020f:	48 8b 05 72 77 13 00 	mov    0x137772(%rip),%rax        # 617988 <_ZTSZN4aris4core6class_INS0_12SocketServerEE4propIMS2_FvjEMS2_KFjvES2_EENSt9enable_ifIXaaaaaa10is_class_vIT1_E28is_member_function_pointer_vIT_E28is_member_function_pointer_vIT0_Ent9is_same_vISB_MSA_FvPNSt5decayIDTclpmcvPSA_LDnEfL0p1_EEE4typeEEEERS3_E4typeESt17basic_string_viewIcSt11char_traitsIcEESB_SC_EUlPNS0_8InstanceEE_+0x1e8>
+  4e0216:	4c 89 e7             	mov    %r12,%rdi
+  4e0219:	48 89 45 04          	mov    %rax,0x4(%rbp)
+  4e021d:	e8 be 35 ca ff       	call   1837e0 <aris::core::Msg::~Msg()@plt>
+  4e0222:	e9 81 f8 ff ff       	jmp    4dfaa8 <aris::core::SocketServer::Imp::recv_from_sock(aris::core::SockData&)+0x118>
+  4e0227:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+  4e022e:	00 00
+  4e0230:	4c 8d 64 24 30       	lea    0x30(%rsp),%r12
+  4e0235:	31 f6                	xor    %esi,%esi
+  4e0237:	31 d2                	xor    %edx,%edx
+  4e0239:	c7 44 24 20 10 00 00 	movl   $0x10,0x20(%rsp)
+  4e0240:	00
+  4e0241:	4c 89 e7             	mov    %r12,%rdi
+  4e0244:	e8 87 10 ca ff       	call   1812d0 <aris::core::Msg::Msg(unsigned int, unsigned int)@plt>
+  4e0249:	be 00 04 00 00       	mov    $0x400,%esi
+  4e024e:	4c 89 e7             	mov    %r12,%rdi
+  4e0251:	e8 da 16 ca ff       	call   181930 <aris::core::Msg::resize(unsigned int)@plt>
+  4e0256:	4c 89 e7             	mov    %r12,%rdi
+  4e0259:	4c 8d b3 f0 00 00 00 	lea    0xf0(%rbx),%r14
+  4e0260:	e8 eb 3b ca ff       	call   183e50 <aris::core::Msg::header()@plt>
+  4e0265:	8b 7d 00             	mov    0x0(%rbp),%edi
+  4e0268:	48 89 c6             	mov    %rax,%rsi
+  4e026b:	4c 8d 4c 24 20       	lea    0x20(%rsp),%r9
+  4e0270:	4d 89 f0             	mov    %r14,%r8
+  4e0273:	31 c9                	xor    %ecx,%ecx
+  4e0275:	ba 00 04 00 00       	mov    $0x400,%edx
+  4e027a:	e8 01 38 ca ff       	call   183a80 <recvfrom@plt>
+  4e027f:	4c 89 e7             	mov    %r12,%rdi
+  4e0282:	89 44 24 04          	mov    %eax,0x4(%rsp)
+  4e0286:	49 89 c5             	mov    %rax,%r13
+  4e0289:	4c 63 f8             	movslq %eax,%r15
+  4e028c:	e8 7f 90 ca ff       	call   189310 <aris::core::Msg::header() const@plt>
+  4e0291:	8b 00                	mov    (%rax),%eax
+  4e0293:	48 83 c0 28          	add    $0x28,%rax
+  4e0297:	49 39 c7             	cmp    %rax,%r15
+  4e029a:	0f 85 60 05 00 00    	jne    4e0800 <aris::core::SocketServer::Imp::recv_from_sock(aris::core::SockData&)+0xe70>
+  4e02a0:	45 85 ed             	test   %r13d,%r13d
+  4e02a3:	0f 8e 87 00 00 00    	jle    4e0330 <aris::core::SocketServer::Imp::recv_from_sock(aris::core::SockData&)+0x9a0>
+  4e02a9:	48 83 bb 80 00 00 00 	cmpq   $0x0,0x80(%rbx)
+  4e02b0:	00
+  4e02b1:	74 7d                	je     4e0330 <aris::core::SocketServer::Imp::recv_from_sock(aris::core::SockData&)+0x9a0>
+  4e02b3:	4c 89 f6             	mov    %r14,%rsi
+  4e02b6:	4c 89 e7             	mov    %r12,%rdi
+  4e02b9:	e8 92 17 ca ff       	call   181a50 <aris::core::MsgBase::setRemoteSockaddrin(void*)@plt>
+  4e02be:	8b 45 00             	mov    0x0(%rbp),%eax
+  4e02c1:	48 8b 53 30          	mov    0x30(%rbx),%rdx
+  4e02c5:	48 83 bb 80 00 00 00 	cmpq   $0x0,0x80(%rbx)
+  4e02cc:	00
+  4e02cd:	48 89 54 24 28       	mov    %rdx,0x28(%rsp)
+  4e02d2:	89 44 24 24          	mov    %eax,0x24(%rsp)
+  4e02d6:	0f 84 f4 08 00 00    	je     4e0bd0 <aris::core::SocketServer::Imp::recv_from_sock(aris::core::SockData&)+0x1240>
+  4e02dc:	48 8d 54 24 24       	lea    0x24(%rsp),%rdx
+  4e02e1:	48 8d 74 24 28       	lea    0x28(%rsp),%rsi
+  4e02e6:	4c 89 e1             	mov    %r12,%rcx
+  4e02e9:	48 8d 7b 70          	lea    0x70(%rbx),%rdi
+  4e02ed:	ff 93 88 00 00 00    	call   *0x88(%rbx)
+  4e02f3:	e9 a8 f7 ff ff       	jmp    4dfaa0 <aris::core::SocketServer::Imp::recv_from_sock(aris::core::SockData&)+0x110>
+  4e02f8:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+  4e02ff:	00
+  4e0300:	83 c0 28             	add    $0x28,%eax
+  4e0303:	89 45 04             	mov    %eax,0x4(%rbp)
+  4e0306:	39 d0                	cmp    %edx,%eax
+  4e0308:	0f 8e ce fa ff ff    	jle    4dfddc <aris::core::SocketServer::Imp::recv_from_sock(aris::core::SockData&)+0x44c>
+  4e030e:	39 c2                	cmp    %eax,%edx
+  4e0310:	0f 8c 92 f7 ff ff    	jl     4dfaa8 <aris::core::SocketServer::Imp::recv_from_sock(aris::core::SockData&)+0x118>
+  4e0316:	48 8b 45 10          	mov    0x10(%rbp),%rax
+  4e031a:	8b 00                	mov    (%rax),%eax
+  4e031c:	39 43 28             	cmp    %eax,0x28(%rbx)
+  4e031f:	73                   	.byte 0x73

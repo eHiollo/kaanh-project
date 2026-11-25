@@ -1,0 +1,3 @@
+# Preserve original exported sample bytes, including its CRLF CSV files.
+data/model_action_sample/* -text
+data/model_action_sample/*.csv whitespace=cr-at-eol

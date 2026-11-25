@@ -1,0 +1,163 @@
+COMMAND: objdump -d -C /usr/kaanh/kaanh-2.5.10.6/lib/release/libkaanh_lib.so --start-address=0x2188e3 --stop-address=0x218ba0
+
+/usr/kaanh/kaanh-2.5.10.6/lib/release/libkaanh_lib.so：     文件格式 elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000002188e3 <kaanh::follower::FollowerAjAbsolute2::prepareNrt()+0x353>:
+  2188e3:	48 89 df             	mov    %rbx,%rdi
+  2188e6:	4c 8b 6b 10          	mov    0x10(%rbx),%r13
+  2188ea:	e8 01 be f2 ff       	call   1446f0 <aris::plan::Plan::controller()@plt>
+  2188ef:	48 89 c7             	mov    %rax,%rdi
+  2188f2:	e8 d9 0c f3 ff       	call   1495d0 <aris::control::Controller::motorPool()@plt>
+  2188f7:	48 8b 53 10          	mov    0x10(%rbx),%rdx
+  2188fb:	48 89 ef             	mov    %rbp,%rdi
+  2188fe:	48 89 04 24          	mov    %rax,(%rsp)
+  218902:	48 8b 72 10          	mov    0x10(%rdx),%rsi
+  218906:	e8 55 b7 f2 ff       	call   144060 <kaanh::follower::FollowerAjParam::ctrlMotionId()@plt>
+  21890b:	48 8b 54 24 20       	mov    0x20(%rsp),%rdx
+  218910:	48 8b 04 24          	mov    (%rsp),%rax
+  218914:	4a 8b 14 3a          	mov    (%rdx,%r15,1),%rdx
+  218918:	48 8b 00             	mov    (%rax),%rax
+  21891b:	48 8b 3c d0          	mov    (%rax,%rdx,8),%rdi
+  21891f:	e8 cc d5 f2 ff       	call   145ef0 <aris::control::Motor::maxAcc() const@plt>
+  218924:	f2 0f 10 0d fc 66 3d 	movsd  0x3d66fc(%rip),%xmm1        # 5ef028 <_ZTSZN4aris4core6class_IN5kaanh8follower11UDPFollowerEE4propIMS4_FvPNS0_12PointerArrayINS3_17FollowerParamBaseENS0_16PointerArrayBaseESaIS8_EEEEMS4_FRSB_vES4_EENSt9enable_ifIXaaaaaa10is_class_vIT1_E28is_member_function_pointer_vIT_E28is_member_function_pointer_vIT0_E9is_same_vISK_MSJ_FvPNSt5decayIDTclpmcvPSJ_LDnEfL0p1_EEE4typeEEEERS5_E4typeESt17basic_string_viewIcSt11char_traitsIcEESK_SL_EUlPNS0_8InstanceEE_+0x1e8>
+  21892b:	00
+  21892c:	48 8b 43 10          	mov    0x10(%rbx),%rax
+  218930:	66 0f ef d2          	pxor   %xmm2,%xmm2
+  218934:	f2 0f 59 c8          	mulsd  %xmm0,%xmm1
+  218938:	f2 0f 10 40 58       	movsd  0x58(%rax),%xmm0
+  21893d:	66 0f 2e d0          	ucomisd %xmm0,%xmm2
+  218941:	0f 87 66 05 00 00    	ja     218ead <kaanh::follower::FollowerAjAbsolute2::prepareNrt()+0x91d>
+  218947:	f2 0f 51 c0          	sqrtsd %xmm0,%xmm0
+  21894b:	f2 0f 59 c1          	mulsd  %xmm1,%xmm0
+  21894f:	49 8b b5 80 00 00 00 	mov    0x80(%r13),%rsi
+  218956:	f2 0f 11 44 24 18    	movsd  %xmm0,0x18(%rsp)
+  21895c:	49 3b b5 88 00 00 00 	cmp    0x88(%r13),%rsi
+  218963:	0f 84 c7 02 00 00    	je     218c30 <kaanh::follower::FollowerAjAbsolute2::prepareNrt()+0x6a0>
+  218969:	f2 0f 11 06          	movsd  %xmm0,(%rsi)
+  21896d:	48 83 c6 08          	add    $0x8,%rsi
+  218971:	49 89 b5 80 00 00 00 	mov    %rsi,0x80(%r13)
+  218978:	48 8b 7c 24 20       	mov    0x20(%rsp),%rdi
+  21897d:	48 85 ff             	test   %rdi,%rdi
+  218980:	74 0d                	je     21898f <kaanh::follower::FollowerAjAbsolute2::prepareNrt()+0x3ff>
+  218982:	48 8b 74 24 30       	mov    0x30(%rsp),%rsi
+  218987:	48 29 fe             	sub    %rdi,%rsi
+  21898a:	e8 e1 b7 f2 ff       	call   144170 <operator delete(void*, unsigned long)@plt>
+  21898f:	48 89 df             	mov    %rbx,%rdi
+  218992:	4c 8b 6b 10          	mov    0x10(%rbx),%r13
+  218996:	e8 55 bd f2 ff       	call   1446f0 <aris::plan::Plan::controller()@plt>
+  21899b:	48 89 c7             	mov    %rax,%rdi
+  21899e:	e8 2d 0c f3 ff       	call   1495d0 <aris::control::Controller::motorPool()@plt>
+  2189a3:	48 8b 53 10          	mov    0x10(%rbx),%rdx
+  2189a7:	48 89 ef             	mov    %rbp,%rdi
+  2189aa:	48 89 04 24          	mov    %rax,(%rsp)
+  2189ae:	48 8b 72 10          	mov    0x10(%rdx),%rsi
+  2189b2:	e8 a9 b6 f2 ff       	call   144060 <kaanh::follower::FollowerAjParam::ctrlMotionId()@plt>
+  2189b7:	48 8b 54 24 20       	mov    0x20(%rsp),%rdx
+  2189bc:	48 8b 04 24          	mov    (%rsp),%rax
+  2189c0:	4a 8b 14 3a          	mov    (%rdx,%r15,1),%rdx
+  2189c4:	48 8b 00             	mov    (%rax),%rax
+  2189c7:	48 8b 3c d0          	mov    (%rax,%rdx,8),%rdi
+  2189cb:	e8 20 d5 f2 ff       	call   145ef0 <aris::control::Motor::maxAcc() const@plt>
+  2189d0:	f2 0f 59 05 50 66 3d 	mulsd  0x3d6650(%rip),%xmm0        # 5ef028 <_ZTSZN4aris4core6class_IN5kaanh8follower11UDPFollowerEE4propIMS4_FvPNS0_12PointerArrayINS3_17FollowerParamBaseENS0_16PointerArrayBaseESaIS8_EEEEMS4_FRSB_vES4_EENSt9enable_ifIXaaaaaa10is_class_vIT1_E28is_member_function_pointer_vIT_E28is_member_function_pointer_vIT0_E9is_same_vISK_MSJ_FvPNSt5decayIDTclpmcvPSJ_LDnEfL0p1_EEE4typeEEEERS5_E4typeESt17basic_string_viewIcSt11char_traitsIcEESK_SL_EUlPNS0_8InstanceEE_+0x1e8>
+  2189d7:	00
+  2189d8:	48 8b 3d a9 0e 4d 00 	mov    0x4d0ea9(%rip),%rdi        # 6e9888 <kaanh::multi_motion::MoveParam::instance()::inst@@Base-0xa818>
+  2189df:	66 49 0f 7e c7       	movq   %xmm0,%r15
+  2189e4:	e8 e7 9f f2 ff       	call   1429d0 <kaanh::multi_motion::MoveParam::getAccDecJerkLimit() const@plt>
+  2189e9:	66 49 0f 6e c7       	movq   %r15,%xmm0
+  2189ee:	49 8b b5 98 00 00 00 	mov    0x98(%r13),%rsi
+  2189f5:	f2 0f 59 00          	mulsd  (%rax),%xmm0
+  2189f9:	f2 0f 11 44 24 18    	movsd  %xmm0,0x18(%rsp)
+  2189ff:	49 3b b5 a0 00 00 00 	cmp    0xa0(%r13),%rsi
+  218a06:	0f 84 04 02 00 00    	je     218c10 <kaanh::follower::FollowerAjAbsolute2::prepareNrt()+0x680>
+  218a0c:	f2 0f 11 06          	movsd  %xmm0,(%rsi)
+  218a10:	48 83 c6 08          	add    $0x8,%rsi
+  218a14:	49 89 b5 98 00 00 00 	mov    %rsi,0x98(%r13)
+  218a1b:	48 8b 7c 24 20       	mov    0x20(%rsp),%rdi
+  218a20:	48 85 ff             	test   %rdi,%rdi
+  218a23:	74 0d                	je     218a32 <kaanh::follower::FollowerAjAbsolute2::prepareNrt()+0x4a2>
+  218a25:	48 8b 74 24 30       	mov    0x30(%rsp),%rsi
+  218a2a:	48 29 fe             	sub    %rdi,%rsi
+  218a2d:	e8 3e b7 f2 ff       	call   144170 <operator delete(void*, unsigned long)@plt>
+  218a32:	48 8b 53 10          	mov    0x10(%rbx),%rdx
+  218a36:	f2 0f 10 05 e2 44 3d 	movsd  0x3d44e2(%rip),%xmm0        # 5ecf20 <std::_Sp_make_shared_tag::_S_ti()::__tag+0x170>
+  218a3d:	00
+  218a3e:	48 8b b2 b0 00 00 00 	mov    0xb0(%rdx),%rsi
+  218a45:	f2 0f 11 44 24 20    	movsd  %xmm0,0x20(%rsp)
+  218a4b:	48 3b b2 b8 00 00 00 	cmp    0xb8(%rdx),%rsi
+  218a52:	0f 84 98 01 00 00    	je     218bf0 <kaanh::follower::FollowerAjAbsolute2::prepareNrt()+0x660>
+  218a58:	f2 0f 11 06          	movsd  %xmm0,(%rsi)
+  218a5c:	48 83 c6 08          	add    $0x8,%rsi
+  218a60:	48 89 b2 b0 00 00 00 	mov    %rsi,0xb0(%rdx)
+  218a67:	48 c7 44 24 20 00 00 	movq   $0x0,0x20(%rsp)
+  218a6e:	00 00
+  218a70:	48 8b b2 c8 00 00 00 	mov    0xc8(%rdx),%rsi
+  218a77:	48 3b b2 d0 00 00 00 	cmp    0xd0(%rdx),%rsi
+  218a7e:	0f 84 4c 01 00 00    	je     218bd0 <kaanh::follower::FollowerAjAbsolute2::prepareNrt()+0x640>
+  218a84:	48 c7 06 00 00 00 00 	movq   $0x0,(%rsi)
+  218a8b:	48 83 c6 08          	add    $0x8,%rsi
+  218a8f:	48 89 b2 c8 00 00 00 	mov    %rsi,0xc8(%rdx)
+  218a96:	48 c7 44 24 20 00 00 	movq   $0x0,0x20(%rsp)
+  218a9d:	00 00
+  218a9f:	48 8b b2 e0 00 00 00 	mov    0xe0(%rdx),%rsi
+  218aa6:	48 3b b2 e8 00 00 00 	cmp    0xe8(%rdx),%rsi
+  218aad:	0f 84 fd 00 00 00    	je     218bb0 <kaanh::follower::FollowerAjAbsolute2::prepareNrt()+0x620>
+  218ab3:	48 c7 06 00 00 00 00 	movq   $0x0,(%rsi)
+  218aba:	48 83 c6 08          	add    $0x8,%rsi
+  218abe:	48 89 b2 e0 00 00 00 	mov    %rsi,0xe0(%rdx)
+  218ac5:	49 83 c4 01          	add    $0x1,%r12
+  218ac9:	48 8b 72 10          	mov    0x10(%rdx),%rsi
+  218acd:	48 89 ef             	mov    %rbp,%rdi
+  218ad0:	e8 8b b5 f2 ff       	call   144060 <kaanh::follower::FollowerAjParam::ctrlMotionId()@plt>
+  218ad5:	48 8b 7c 24 20       	mov    0x20(%rsp),%rdi
+  218ada:	4c 8b 6c 24 28       	mov    0x28(%rsp),%r13
+  218adf:	49 29 fd             	sub    %rdi,%r13
+  218ae2:	49 c1 fd 03          	sar    $0x3,%r13
+  218ae6:	48 85 ff             	test   %rdi,%rdi
+  218ae9:	74 0d                	je     218af8 <kaanh::follower::FollowerAjAbsolute2::prepareNrt()+0x568>
+  218aeb:	48 8b 74 24 30       	mov    0x30(%rsp),%rsi
+  218af0:	48 29 fe             	sub    %rdi,%rsi
+  218af3:	e8 78 b6 f2 ff       	call   144170 <operator delete(void*, unsigned long)@plt>
+  218af8:	4d 39 ec             	cmp    %r13,%r12
+  218afb:	0f 83 47 01 00 00    	jae    218c48 <kaanh::follower::FollowerAjAbsolute2::prepareNrt()+0x6b8>
+  218b01:	be 0b 00 00 00       	mov    $0xb,%esi
+  218b06:	4c 89 f2             	mov    %r14,%rdx
+  218b09:	48 89 df             	mov    %rbx,%rdi
+  218b0c:	e8 bf 04 f3 ff       	call   148fd0 <aris::plan::Plan::int32Param(std::basic_string_view<char, std::char_traits<char> >)@plt>
+  218b11:	4c 8b 6b 10          	mov    0x10(%rbx),%r13
+  218b15:	66 0f ef c0          	pxor   %xmm0,%xmm0
+  218b19:	48 89 df             	mov    %rbx,%rdi
+  218b1c:	f2 0f 2a c0          	cvtsi2sd %eax,%xmm0
+  218b20:	f2 0f 5e 05 98 42 3d 	divsd  0x3d4298(%rip),%xmm0        # 5ecdc0 <std::_Sp_make_shared_tag::_S_ti()::__tag+0x10>
+  218b27:	00
+  218b28:	4e 8d 3c e5 00 00 00 	lea    0x0(,%r12,8),%r15
+  218b2f:	00
+  218b30:	f2 41 0f 11 45 58    	movsd  %xmm0,0x58(%r13)
+  218b36:	e8 b5 bb f2 ff       	call   1446f0 <aris::plan::Plan::controller()@plt>
+  218b3b:	48 89 c7             	mov    %rax,%rdi
+  218b3e:	e8 8d 0a f3 ff       	call   1495d0 <aris::control::Controller::motorPool()@plt>
+  218b43:	48 8b 53 10          	mov    0x10(%rbx),%rdx
+  218b47:	48 89 ef             	mov    %rbp,%rdi
+  218b4a:	48 89 04 24          	mov    %rax,(%rsp)
+  218b4e:	48 8b 72 10          	mov    0x10(%rdx),%rsi
+  218b52:	e8 09 b5 f2 ff       	call   144060 <kaanh::follower::FollowerAjParam::ctrlMotionId()@plt>
+  218b57:	48 8b 54 24 20       	mov    0x20(%rsp),%rdx
+  218b5c:	48 8b 04 24          	mov    (%rsp),%rax
+  218b60:	4a 8b 14 e2          	mov    (%rdx,%r12,8),%rdx
+  218b64:	48 8b 00             	mov    (%rax),%rax
+  218b67:	48 8b 3c d0          	mov    (%rax,%rdx,8),%rdi
+  218b6b:	e8 a0 b5 f2 ff       	call   144110 <aris::control::Motor::maxVel() const@plt>
+  218b70:	48 8b 43 10          	mov    0x10(%rbx),%rax
+  218b74:	f2 0f 59 05 ac 64 3d 	mulsd  0x3d64ac(%rip),%xmm0        # 5ef028 <_ZTSZN4aris4core6class_IN5kaanh8follower11UDPFollowerEE4propIMS4_FvPNS0_12PointerArrayINS3_17FollowerParamBaseENS0_16PointerArrayBaseESaIS8_EEEEMS4_FRSB_vES4_EENSt9enable_ifIXaaaaaa10is_class_vIT1_E28is_member_function_pointer_vIT_E28is_member_function_pointer_vIT0_E9is_same_vISK_MSJ_FvPNSt5decayIDTclpmcvPSJ_LDnEfL0p1_EEE4typeEEEERS5_E4typeESt17basic_string_viewIcSt11char_traitsIcEESK_SL_EUlPNS0_8InstanceEE_+0x1e8>
+  218b7b:	00
+  218b7c:	49 8b 75 68          	mov    0x68(%r13),%rsi
+  218b80:	f2 0f 59 40 58       	mulsd  0x58(%rax),%xmm0
+  218b85:	f2 0f 11 44 24 18    	movsd  %xmm0,0x18(%rsp)
+  218b8b:	49 3b 75 70          	cmp    0x70(%r13),%rsi
+  218b8f:	0f 85 2b fd ff ff    	jne    2188c0 <kaanh::follower::FollowerAjAbsolute2::prepareNrt()+0x330>
+  218b95:	48 8d 54 24 18       	lea    0x18(%rsp),%rdx
+  218b9a:	49 8d 7d 60          	lea    0x60(%r13),%rdi
+  218b9e:	e8                   	.byte 0xe8
+  218b9f:	4d                   	rex.WRB
