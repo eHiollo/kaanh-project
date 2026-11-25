@@ -13,7 +13,7 @@ import numpy as np
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def verify(root,package=False):
+def verify(root,package=False,expected_cases=9,require_client=True):
     root=Path(root).resolve();rows=[];raw=[]
     source_sha=sha(root.parents[1]/'data/model_action_sample.zip')
     for path in sorted(root.glob('*/run.json')):
@@ -42,17 +42,19 @@ def verify(root,package=False):
             receiver_max_ms=m['transport']['wire_to_receiver_ms']['max'],
             rt_max_us=m['execution_cost_us']['max'],verified=True))
         raw.extend(folder/p for p in ('trajectory.npz','sent.jsonl','kaanh.virtual.xml','ethercat.virtual.xml','config_manifest.json','run.json'))
-    assert len(rows)==9
-    smoke=json.loads((root/'client_api_smoke.json').read_text())
-    assert smoke['verified'] and smoke['controller_returncode']==0
-    assert smoke['plan_sha256']==sha(root/'environment/libtimed_aj_plan.so')
+    assert len(rows)==expected_cases
+    if require_client:
+        smoke=json.loads((root/'client_api_smoke.json').read_text())
+        assert smoke['verified'] and smoke['controller_returncode']==0
+        assert smoke['plan_sha256']==sha(root/'environment/libtimed_aj_plan.so')
     for d in root.glob('*-recording'):raw.extend(p for p in d.rglob('*') if p.is_file())
     raw.extend(p for p in (root/'environment').rglob('*') if p.is_file())
-    raw.append(root/'client_api_smoke.json');raw=sorted(set(raw))
+    if require_client:raw.append(root/'client_api_smoke.json')
+    raw=sorted(set(raw))
     with (root/'summary.csv').open('w') as f:
         writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');writer.writeheader();writer.writerows(rows)
-    result=dict(cases=len(rows),verified=True,source_zip_sha256=source_sha,client_api_verified=True,
-                motion_acceptance='not established: endpoint overshoot remains; virtual software checks only',
+    result=dict(cases=len(rows),verified=True,source_zip_sha256=source_sha,client_api_verified=require_client,
+                motion_acceptance='hardware acceptance not established; virtual software checks only',
                 note='all virtual axes; bounded software behavior only; no hardware precision or vibration acceptance',cases_audit=rows)
     (root/'verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     if package:
@@ -74,4 +76,5 @@ def verify(root,package=False):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('results',type=Path);parser.add_argument('--package',action='store_true')
-    a=parser.parse_args();print(json.dumps(verify(a.results,a.package),ensure_ascii=False,indent=2))
+    parser.add_argument('--cases',type=int,default=9);parser.add_argument('--screening',action='store_true')
+    a=parser.parse_args();print(json.dumps(verify(a.results,a.package,a.cases,not a.screening),ensure_ascii=False,indent=2))

@@ -1,0 +1,159 @@
+{
+  "verified": true,
+  "source_zip_sha256": "7d6f2b4e9de6761cbd6b8904e7b3c019242695e0b9e26ae9fdadac032a12151f",
+  "plan_sha256": "7b0a9ce33adfded2ea0e709df9a6f5c5c88bc0c233f9d7bda86a1150fc5fa658",
+  "recording_directory": "client-api-recording",
+  "started": {
+    "accepting": true,
+    "active": true,
+    "constraint_cycles": 0,
+    "consumed": 0,
+    "duplicates": 0,
+    "model_s": -1.0,
+    "queue_depth": 0,
+    "ready": true,
+    "reason": 0,
+    "received": 0,
+    "rejected": 0,
+    "ret_code": 0,
+    "state": 0,
+    "stream_id": 1
+  },
+  "origin_monotonic_ns": 423874220764885,
+  "finished": {
+    "accepting": false,
+    "active": true,
+    "constraint_cycles": 28,
+    "consumed": 20,
+    "duplicates": 0,
+    "model_s": 0.9275905089825391,
+    "queue_depth": 0,
+    "ready": true,
+    "reason": 0,
+    "received": 20,
+    "rejected": 0,
+    "ret_code": 0,
+    "state": 3,
+    "stream_id": 1
+  },
+  "finished_s": 0.9777413019910455,
+  "stopped": {
+    "accepting": false,
+    "active": false,
+    "constraint_cycles": 28,
+    "consumed": 20,
+    "duplicates": 0,
+    "model_s": 0.9356151519832201,
+    "queue_depth": 0,
+    "ready": false,
+    "reason": 1,
+    "received": 20,
+    "rejected": 0,
+    "ret_code": 0,
+    "state": 5,
+    "stream_id": 1
+  },
+  "robot": {
+    "activate": "Enabled",
+    "cs_error_code": 0,
+    "cs_error_msg": "",
+    "motion": "Stopped",
+    "op_mode": "Manual",
+    "status": "Normal",
+    "tool": [
+      0,
+      0
+    ],
+    "tool_mode": [
+      "Tool",
+      "Tool"
+    ],
+    "wobj": [
+      0,
+      0
+    ]
+  },
+  "frames": [
+    {
+      "index": 0,
+      "send_start_ns": 423874220883197
+    },
+    {
+      "index": 1,
+      "send_start_ns": 423874254183774
+    },
+    {
+      "index": 2,
+      "send_start_ns": 423874287515468
+    },
+    {
+      "index": 3,
+      "send_start_ns": 423874320881573
+    },
+    {
+      "index": 4,
+      "send_start_ns": 423874354199760
+    },
+    {
+      "index": 5,
+      "send_start_ns": 423874387515642
+    },
+    {
+      "index": 6,
+      "send_start_ns": 423874420851960
+    },
+    {
+      "index": 7,
+      "send_start_ns": 423874454183508
+    },
+    {
+      "index": 8,
+      "send_start_ns": 423874487516248
+    },
+    {
+      "index": 9,
+      "send_start_ns": 423874520851371
+    },
+    {
+      "index": 10,
+      "send_start_ns": 423874554170914
+    },
+    {
+      "index": 11,
+      "send_start_ns": 423874587515462
+    },
+    {
+      "index": 12,
+      "send_start_ns": 423874620853088
+    },
+    {
+      "index": 13,
+      "send_start_ns": 423874654170058
+    },
+    {
+      "index": 14,
+      "send_start_ns": 423874687494893
+    },
+    {
+      "index": 15,
+      "send_start_ns": 423874720854494
+    },
+    {
+      "index": 16,
+      "send_start_ns": 423874754183320
+    },
+    {
+      "index": 17,
+      "send_start_ns": 423874787516096
+    },
+    {
+      "index": 18,
+      "send_start_ns": 423874820819271
+    },
+    {
+      "index": 19,
+      "send_start_ns": 423874854156483
+    }
+  ],
+  "controller_returncode": 0
+}

@@ -1,0 +1,89 @@
+40 ms缓冲的平滑性调整（SDK全虚拟轴）
+==================================
+
+本阶段针对用户“平滑性怎么样，你调整测试”开展参数筛选与SDK回放。
+此前4dd1442的40 ms版本保留在results/timed40-v1，结果没有覆盖。
+当前虚拟默认改为omega=30，velocity_ff=0，acceleration_ff=0。
+仍为40 ms固定缓冲、30 Hz、每点一次、4 ms周期、12轴，不执行夹爪IO。
+速度/加速度仍取有效电机限制的90%，输出加速度225°/s²、jerk上限5000°/s³。
+
+改动原因
+--------
+此前控制器把相邻点计算出的参考速度与加速度直接作为前馈，
+这些动态变化会传到输出，在末点造成明显越点后反向修正。
+新增可调前馈权重（0～1）；当前将两者设为0，以位置参考驱动受限三阶跟踪。
+这会过滤动态波动，同时引入额外跟随延后；不是只有40 ms缓存延迟。
+没有重发模型点、修改原始目标、偷偷缩放时间或事后平移误差曲线。
+
+筛选与验证
+----------
+离线使用同一实时核心，筛选6个omega、3个jerk、4个速度前馈权重、
+3个加速度前馈权重，共216组参数，在20点和200点数据上各运行一次。
+离线初始位置取首个选择目标，不模拟SDK启动/网络调度，仅用于缩小候选范围。
+其CSV、输入、约束与C++工具源码保存在候选记录压缩包environment/screening内。
+
+三组候选都在独立SDK全虚拟实例中回放20点原样例：
+1. 去前馈omega35/J5000：约0.849 s低速停稳，jerk RMS约445°/s³，跟随延后约120 ms。
+2. 均衡omega30/J5000：约0.881 s低速停稳，jerk RMS约336°/s³，跟随延后约133 ms。
+3. 柔和omega25/J2500：约0.925 s低速停稳，jerk RMS约243°/s³，跟随延后约152 ms。
+以上均关闭速度/加速度前馈。跟随延后是诊断拟合值，不是严格时延上界。
+选择第2组继续完成九组正式验证。
+
+主要结果
+--------
+相对此前40 ms版本，20点原样例jerk RMS约从2575降到336°/s³（降低约87%），
+10 Hz以上速度波动RMS约从0.326降到0.031°/s（降低约91%）。
+此前约0.61°的末点过冲在这次虚拟回放中降到小于0.001°的数值量级，
+低速停稳从约0.913 s变为约0.881 s，末尾明显反向回摆消失。
+
+代价必须同时看：单块原始时间轴十二轴合并RMS从约0.123°增至约0.563°，
+运动中的跟随延后估计从约36 ms增至约133 ms。
+单块最差轴RMS约0.885°；1000点构造连续轨迹最差轴RMS约1.933°。
+完整逐轴RMS与峰值在报告中单列；这些误差没有扣除延后，也没有按平滑参考替代验收。
+
+200点有界构造轨迹名义6.666667 s，约6.909252 s低速停稳；
+1000点有界构造轨迹名义33.333333 s，约33.577752 s低速停稳。
+两者末尾收敛约0.24 s，未形成随点数增长的接收积压。
+原样例、三块/十块/五十块、发送抖动、缺包、停止、静态独立帧、无final断流
+均核对SDK电机目标与Plan一致、动态限制、4ms采样、预期制动、重启和拒绝旧流。
+
+评价方法
+--------
+平滑性数据是250 Hz软件电机目标，不是实际电机振动测量。
+jerk RMS与加速度总变差按0～名义时长+0.8 s固定窗口，逐轴和十二轴合并均保存。
+速度高频指标使用运动窗口的Hann窗FFT，统计10 Hz以上成分，仅用于软件诊断。
+中止组窗口可能截断，其平滑性统计不用于参数排名。
+延后估计是原始点线性参考的诊断拟合，所有验收误差和曲线仍保留原始发送时间轴。
+停稳辅助条件为各轴末点误差≤0.1°、速度≤0.5°/s，持续40 ms。
+小于0.001°的虚拟数值不代表真实电机具有同等精度。
+
+结论与边界
+----------
+当前设置的软件指令明显更平缓，末尾回摆改善；这是用运动中跟随延后与位置误差换来的。
+不能把高频软件速度波动降低91%写成“真实机械振动降低91%”。
+上层仍只按固定频率发目标，控制器负责插补、平滑跟随和约束处理。
+现场XML、标定、启动脚本及原厂二进制未修改，原型仍强制拒绝真实轴。
+当前只能作为虚拟软件验证结果，真实电机、负载、位置精度和结构振动尚未验收。
+
+结果与复现
+----------
+最新报告：results/smooth40-v1/report/index.html
+候选组：results/smooth-scan-v1；每个候选目录含run、metrics、smoothness与曲线。
+每阶段原始记录和二进制/源码在records.tar.gz，逐文件校验见manifest.json。
+上层客户端验证见最新结果目录client_api_smoke.json。
+
+cmake -S joint_tracking -B build/joint-tracking -DCMAKE_BUILD_TYPE=Release
+cmake --build build/joint-tracking -j2
+ctest --test-dir build/joint-tracking --output-on-failure
+build/joint-tracking-venv/bin/python -m unittest discover -s joint_tracking -p 'test_*.py' -v
+sudo -n build/joint-tracking-venv/bin/python joint_tracking/timed_suite.py build/smooth-suite
+sudo -n build/joint-tracking-venv/bin/python joint_tracking/timed_client_smoke.py build/smooth-client
+# 回到此前完整前馈配置对照（仍是新建独立虚拟实例）
+sudo -n build/joint-tracking-venv/bin/python joint_tracking/timed_replay.py build/previous-ff --omega 35 --velocity-ff 1 --acceleration-ff 1
+# 解包原始记录后离线重绘
+build/joint-tracking-venv/bin/python joint_tracking/smooth_report.py joint_tracking/results/smooth40-v1
+# 审计原始记录
+build/joint-tracking-venv/bin/python joint_tracking/timed_verify.py joint_tracking/results/smooth40-v1
+build/joint-tracking-venv/bin/python joint_tracking/timed_verify.py joint_tracking/results/smooth-scan-v1 --cases 3 --screening
+# 离线筛选工具，输入在候选包内environment/screening
+build/joint-tracking/timed_tune raw20.txt limits.txt > raw20.csv

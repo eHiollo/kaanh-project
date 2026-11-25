@@ -120,18 +120,18 @@ class TimedAj final:public aris::core::CloneObject<TimedAj,aris::plan::Plan> {
 public:
     TimedAj() {
         setName("timed_aj");
-        aris::core::fromXmlString(command(),R"(<Command name="timed_aj"><GroupParam name="options"><Param name="stream_id" default="1"/><Param name="input_dt" default="0.033333333333333333"/><Param name="delay" default="0.040"/><Param name="lookahead" default="1"/><Param name="omega" default="35"/><Param name="jerk" default="5000"/></GroupParam></Command>)");
+        aris::core::fromXmlString(command(),R"(<Command name="timed_aj"><GroupParam name="options"><Param name="stream_id" default="1"/><Param name="input_dt" default="0.033333333333333333"/><Param name="delay" default="0.040"/><Param name="lookahead" default="1"/><Param name="omega" default="30"/><Param name="jerk" default="5000"/><Param name="velocity_ff" default="0"/><Param name="acceleration_ff" default="0"/></GroupParam></Command>)");
     }
     void prepareNrt() override {
         auto& s=service();
         const auto id=uint64Param("stream_id"),lookahead=uint64Param("lookahead");
-        const auto input_dt=doubleParam("input_dt"),delay=doubleParam("delay"),omega=doubleParam("omega"),jerk=doubleParam("jerk");
+        const auto input_dt=doubleParam("input_dt"),delay=doubleParam("delay"),omega=doubleParam("omega"),jerk=doubleParam("jerk"),vf=doubleParam("velocity_ff"),af=doubleParam("acceleration_ff");
         if(id==0||id<=s.last_stream.load())throw std::runtime_error("stream_id must increase after restart");
-        if(!std::isfinite(input_dt)||input_dt<.004||input_dt>.1||!std::isfinite(delay)||(lookahead!=1&&lookahead!=2)||delay<lookahead*input_dt+.004||delay>.5||!std::isfinite(omega)||omega<5||omega>60||!std::isfinite(jerk)||jerk<100||jerk>20000)throw std::runtime_error("invalid timed tracking parameters");
+        if(!std::isfinite(input_dt)||input_dt<.004||input_dt>.1||!std::isfinite(delay)||(lookahead!=1&&lookahead!=2)||delay<lookahead*input_dt+.004||delay>.5||!std::isfinite(omega)||omega<5||omega>60||!std::isfinite(jerk)||jerk<100||jerk>20000||!std::isfinite(vf)||vf<0||vf>1||!std::isfinite(af)||af<0||af>1)throw std::runtime_error("invalid timed tracking parameters");
         auto& robot=kaanh::robot::Robot::instanceInCs();
         if(robot.robotOpMode()!=kaanh::robot::RobotOpMode::kManual||robot.robotActivate()!=kaanh::robot::RobotActivate::kEnabled||robot.robotStatus()!=kaanh::robot::RobotStatus::kNormal)throw std::runtime_error("timed tracking requires manual_en in Manual mode");
         auto run=std::make_shared<Runtime>();
-        run->engine.lookahead=static_cast<unsigned>(lookahead);run->engine.input_dt=input_dt;run->engine.delay=delay;run->engine.omega=omega;
+        run->engine.lookahead=static_cast<unsigned>(lookahead);run->engine.input_dt=input_dt;run->engine.delay=delay;run->engine.omega=omega;run->engine.velocity_ff=vf;run->engine.acceleration_ff=af;
         for(unsigned j=0;j<axes;++j){auto& m=controller()->motorPool()[j];auto& l=run->engine.limits;
             l.pmin[j]=m.minPos();l.pmax[j]=m.maxPos();l.vmin[j]=m.minVel()*.9;l.vmax[j]=m.maxVel()*.9;
             l.amin[j]=m.minAcc()*.9;l.amax[j]=m.maxAcc()*.9;l.jerk[j]=jerk*std::acos(-1)/180;}

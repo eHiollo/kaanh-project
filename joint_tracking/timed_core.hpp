@@ -30,7 +30,8 @@ public:
     Limits limits{};
     State state=Awaiting;
     Reason reason=None;
-    double input_dt=1.0/30,delay=.040,omega=35,dt=.004;
+    double input_dt=1.0/30,delay=.040,omega=30,dt=.004;
+    double velocity_ff=0,acceleration_ff=0;
     unsigned lookahead=1;
     double started_s=0,anchor_s=0,model_s=-1;
     std::uint64_t next_index=0,final_index=0,consumed=0,constraint_cycles=0;
@@ -95,7 +96,7 @@ public:
             // input. Acceleration slewing after a second-order PD controller
             // adds unmodelled lag and can create a saturated limit cycle.
             const double desired_jerk=state==Braking?-400*v[j]-40*a[j]:
-                omega*omega*omega*(reference[j]-p[j])+3*omega*omega*(reference_v[j]-v[j])+3*omega*(reference_a[j]-a[j]);
+                omega*omega*omega*(reference[j]-p[j])+3*omega*omega*(velocity_ff*reference_v[j]-v[j])+3*omega*(acceleration_ff*reference_a[j]-a[j]);
             double lo=std::max(-jerk,(limits.amin[j]-a[j])/dt);
             double hi=std::min(jerk,(limits.amax[j]-a[j])/dt);
             // Preserve velocity viability: leave enough velocity margin to

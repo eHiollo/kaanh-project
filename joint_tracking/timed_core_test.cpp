@@ -21,7 +21,7 @@ int main(){
     for(unsigned i=1;i<9;++i){const double at=i/30.0+continuity.delay;
         continuity.step(at-1e-7);const double p=continuity.reference[0],v=continuity.reference_v[0],a=continuity.reference_a[0];
         continuity.step(at+1e-7);require(std::abs(p-continuity.reference[0])<1e-6&&std::abs(v-continuity.reference_v[0])<1e-5&&std::abs(a-continuity.reference_a[0])<1e-3,"reference must remain C2 across nodes");}
-    Engine e;e.lookahead=lookahead;e.delay=lookahead==1?.040:.100;e.reset({},limits(),0);unsigned sent=0;double peak_error=0;Vec prev_a{};
+    Engine e;e.omega=35;e.velocity_ff=e.acceleration_ff=1;e.lookahead=lookahead;e.delay=lookahead==1?.040:.100;e.reset({},limits(),0);unsigned sent=0;double peak_error=0;Vec prev_a{};
     for(unsigned cycle=0;cycle<2200;++cycle){double now=cycle*.004;
         while(sent<200&&now+1e-9>=sent/30.0+(sent%4)*.001){Point p;p.index=sent;p.received_ns=std::llround((sent/30.0+(sent%4)*.001)*1e9);p.final=sent==199;p.p.fill(.07*std::sin(sent*std::acos(-1)/20));require(e.push(p),"long-stream input rejected");++sent;}
         e.step(now);require(e.state!=Fault&&e.state!=Braking,"unexpected long-stream stop");
@@ -34,6 +34,14 @@ int main(){
     e.brake(ManualStop);for(unsigned k=0;k<1000&&e.state!=Stopped;++k)e.step(9+k*.004);
     require(e.state==Stopped,"manual stop completion");
     }
+    Engine smooth;smooth.reset({},limits(),0);unsigned smooth_sent=0;double smooth_peak=0;Vec smooth_acc{};
+    for(unsigned c=0;c<700;++c){const double now=c*.004;
+        while(smooth_sent<20&&now+1e-9>=smooth_sent/30.){Point point;point.index=smooth_sent++;point.received_ns=std::llround(point.index/30.*1e9);point.p.fill(point.index*.002);point.final=point.index==19;require(smooth.push(point),"smooth monotone input");}
+        smooth.step(now);require(smooth.state!=Fault&&smooth.state!=Braking,"smooth monotone stream stopped");
+        for(unsigned j=0;j<axes;++j){require(std::abs(smooth.a[j]-smooth_acc[j])<=87*.004+1e-9,"smooth jerk bound");smooth_acc[j]=smooth.a[j];}
+        smooth_peak=std::max(smooth_peak,smooth.p[0]);
+    }
+    require(smooth_peak<=.038+1e-6&&std::abs(smooth.p[0]-.038)<1e-6,"smooth monotone endpoint must settle without overshoot");
     Engine moving;moving.reset({},limits(),0);unsigned moving_sent=0;
     for(unsigned c=0;c<75;++c){const double now=c*.004;while(moving_sent<20&&now+1e-9>=moving_sent/30.0){Point p;p.index=moving_sent++;p.received_ns=std::llround(p.index/30.0*1e9);p.p.fill(p.index*.005);moving.push(p);}moving.step(now);}
     require(std::abs(moving.v[0])>.01,"moving stop test must start in motion");

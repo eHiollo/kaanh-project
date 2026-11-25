@@ -23,7 +23,7 @@ def stop(c):
     raise RuntimeError('custom Plan stop not confirmed within 5s')
 
 
-def run(output, blocks=1, block_pattern='translated', disturbance='none', delay=.04, omega=35, jerk=5000, acceleration=250,motion='sample',omit_final=False,lookahead=1):
+def run(output, blocks=1, block_pattern='translated', disturbance='none', delay=.04, omega=30, jerk=5000, acceleration=250,motion='sample',omit_final=False,lookahead=1,velocity_ff=0,acceleration_ff=0):
     output=Path(output).resolve();output.mkdir(parents=True,exist_ok=False)
     tr=build('raw30',30,blocks,block_pattern)
     if motion=='hold':
@@ -31,7 +31,7 @@ def run(output, blocks=1, block_pattern='translated', disturbance='none', delay=
     np.savez(output/'trajectory.npz',knots=tr['knots'],q=tr['q'],initial=tr['initial'])
     config=dict(blocks=blocks,block_pattern=block_pattern,constructed=blocks>1 or motion!='sample',motion=motion,omit_final=omit_final,
                 input_dt_s=1/30,delay_s=delay,lookahead=lookahead,derivative_method='backward' if lookahead==1 else 'centered',omega=omega,jerk_deg_s3=jerk,
-                motor_acc_deg_s2=acceleration,disturbance=disturbance,duration_s=tr['duration'],
+                velocity_ff=velocity_ff,acceleration_ff=acceleration_ff,motor_acc_deg_s2=acceleration,disturbance=disturbance,duration_s=tr['duration'],
                 source_zip_sha256=sha(ROOT/'joint_tracking/data/model_action_sample.zip'),
                 controller_sha256=sha(ROOT/'kaanhbin.sdk-2.5.10.6'),
                 plan_sha256=sha(ROOT/'build/joint-tracking/libtimed_aj_plan.so'),
@@ -45,7 +45,7 @@ def run(output, blocks=1, block_pattern='translated', disturbance='none', delay=
         move_initial(c,tr['initial'])
         config['effective_motor_configuration']=motor_limits(c,acceleration)
         config['initial_state']=c.state()
-        c.start_plan(f'timed_aj --stream_id=1 --delay={delay} --omega={omega} --jerk={jerk} --lookahead={lookahead}')
+        c.start_plan(f'timed_aj --stream_id=1 --delay={delay} --omega={omega} --jerk={jerk} --lookahead={lookahead} --velocity_ff={velocity_ff} --acceleration_ff={acceleration_ff}')
         for _ in range(200):
             if c.command('taj_status')['ready']:break
             time.sleep(.01)
@@ -70,7 +70,7 @@ def run(output, blocks=1, block_pattern='translated', disturbance='none', delay=
             config['stop_confirmed_ns']=time.monotonic_ns()
             # A fresh stream must reject a simulated stale datagram; only one
             # new target is sent for the restart hold.
-            c.start_plan(f'timed_aj --stream_id=2 --delay={delay} --omega={omega} --jerk={jerk} --lookahead={lookahead}')
+            c.start_plan(f'timed_aj --stream_id=2 --delay={delay} --omega={omega} --jerk={jerk} --lookahead={lookahead} --velocity_ff={velocity_ff} --acceleration_ff={acceleration_ff}')
             for _ in range(200):
                 if c.command('taj_status')['ready']:break
                 time.sleep(.01)
@@ -102,10 +102,11 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('output',type=Path)
     p.add_argument('--blocks',type=int,default=1);p.add_argument('--block-pattern',choices=['translated','bounded_sine'],default='translated')
     p.add_argument('--disturbance',choices=['none','jitter','gap','stop_midway'],default='none')
-    p.add_argument('--delay',type=float,default=.04);p.add_argument('--omega',type=float,default=35)
+    p.add_argument('--delay',type=float,default=.04);p.add_argument('--omega',type=float,default=30)
     p.add_argument('--jerk',type=float,default=5000);p.add_argument('--motor-acc',type=float,default=250)
     p.add_argument('--motion',choices=['sample','hold'],default='sample');p.add_argument('--omit-final',action='store_true')
     p.add_argument('--lookahead',type=int,choices=[1,2],default=1)
-    a=p.parse_args();result=run(a.output,a.blocks,a.block_pattern,a.disturbance,a.delay,a.omega,a.jerk,a.motor_acc,a.motion,a.omit_final,a.lookahead)
+    p.add_argument('--velocity-ff',type=float,default=0);p.add_argument('--acceleration-ff',type=float,default=0)
+    a=p.parse_args();result=run(a.output,a.blocks,a.block_pattern,a.disturbance,a.delay,a.omega,a.jerk,a.motor_acc,a.motion,a.omit_final,a.lookahead,a.velocity_ff,a.acceleration_ff)
     print(json.dumps({k:result.get(k) for k in ('run_status','failure','before_stop','after_stop','restart_before_stop','controller_returncode')},ensure_ascii=False),flush=True)
     raise SystemExit(0 if result['run_status']=='recorded' else 1)

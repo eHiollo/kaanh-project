@@ -22,3 +22,4 @@ set_target_properties(timed_aj_plan PROPERTIES BUILD_RPATH "/opt/etherlab/lib;/u
 enable_testing()
 add_executable(timed_core_test timed_core_test.cpp)
 add_test(NAME timed_core COMMAND timed_core_test)
+add_executable(timed_tune timed_tune.cpp)

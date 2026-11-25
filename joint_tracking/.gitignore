@@ -16,3 +16,15 @@
 /results/timed40-v1/*/*.virtual.xml
 /results/timed40-v1/*/trajectory.npz
 /results/timed40-v1/*/sent.jsonl
+/results/smooth-scan-v1/*-recording/
+/results/smooth-scan-v1/environment/
+/results/smooth-scan-v1/*/config_manifest.json
+/results/smooth-scan-v1/*/*.virtual.xml
+/results/smooth-scan-v1/*/trajectory.npz
+/results/smooth-scan-v1/*/sent.jsonl
+/results/smooth40-v1/*-recording/
+/results/smooth40-v1/environment/
+/results/smooth40-v1/*/config_manifest.json
+/results/smooth40-v1/*/*.virtual.xml
+/results/smooth40-v1/*/trajectory.npz
+/results/smooth40-v1/*/sent.jsonl

@@ -24,7 +24,10 @@ SDK为2.5.10.6，控制周期4 ms。启动前强制全部14个EtherCAT从站虚�
 不会发送或使用原模型未选择的后十点作为运动指令。
 
 输出跟踪以jerk为控制输入，使用三阶临界阻尼反馈和显式速度/加速度可行区间。
-默认omega=35，jerk=5000°/s³，速度和加速度使用电机有效限制的90%。
+平滑性调整后去掉参考速度和参考加速度的前馈，主要响应位置参考；
+不直接追逐点间差分的动态变化。代价是额外跟随延后和原始时间轴位置误差，
+不等同于只增加40 ms延迟。参数对照和最新结论见平滑性调整结论.txt。
+当前默认omega=30，参考速度/加速度前馈权重为0，jerk=5000°/s³，速度和加速度使用电机有效限制的90%。
 基准电机加速度为250°/s²，因此原型输出上限为225°/s²。
 90%是显式的软件裕量，生产XML未修改。SDK的位置、使能、连续性等检查保留。
 输入点或插补参考可能比有限加速度/jerk可实现的轨迹更急，输出会受限制并产生
@@ -49,7 +52,7 @@ SDK为2.5.10.6，控制周期4 ms。启动前强制全部14个EtherCAT从站虚�
 重启必须增加stream_id。过期流数据拒绝；重复index丢弃且不重置模型时钟。
 
 手动模式manual_en使能后，完成初始姿态衔接并确认Stopped，再启动：
-timed_aj --stream_id=1 --input_dt=0.033333333333333333 --delay=0.040 --lookahead=1 --omega=35 --jerk=5000
+timed_aj --stream_id=1 --input_dt=0.033333333333333333 --delay=0.040 --lookahead=1 --omega=30 --jerk=5000 --velocity_ff=0 --acceleration_ff=0
 taj_status：active表示Plan占用，ready表示RT已实际开始，accepting表示可继续收包。
 必须等ready后再发送；final包入队后accepting变false，不影响剩余轨迹执行。
 taj_stop：撤销接收资格并请求受约束制动；ACK不表示已停，需等active=false且Stopped。
@@ -106,7 +109,8 @@ SDK启动、使能等待和初始姿态衔接不算动作时间；模型首包�
 每组新建独立测试目录和实例，端口占用就退出，不结束既有进程。
 记录停止后从NRT线程输出；所有测试实例结束后退出。
 
-最新40 ms结果在results/timed40-v1；此前100 ms双点前瞻保留在results/timed-v2。
+最新平滑性调整结果在results/smooth40-v1，使用smooth_report.py生成对照报告。
+此前40 ms结果在results/timed40-v1；此前100 ms双点前瞻保留在results/timed-v2。
 前者采用后向节点导数，后者采用中心导数，不能将差异全部归因于缓冲参数。
 100 ms原二进制和C++源码在其records.tar.gz内environment目录。
 当前源码仍支持--lookahead=2 --delay=0.100，最短缓冲至少lookahead×input_dt+4 ms。
@@ -132,4 +136,4 @@ timed_report.py生成中文报告和新旧对照曲线。
 连续50块使用位置有界的构造正弦数据，不代表模型真实连续预测50块。
 源码中的lookahead=2也经过核心测试，可用以下命令重新测试该设置：
 # 在新目录运行，不能覆盖旧测试目录
-sudo -n build/joint-tracking-venv/bin/python joint_tracking/timed_suite.py build/custom-100ms --delay .100 --lookahead 2
+sudo -n build/joint-tracking-venv/bin/python joint_tracking/timed_suite.py build/custom-100ms --delay .100 --lookahead 2 --omega 35 --velocity-ff 1 --acceleration-ff 1
