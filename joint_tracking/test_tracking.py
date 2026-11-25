@@ -23,10 +23,18 @@ class TrackingTests(unittest.TestCase):
         client=TimedJointClient(command_client=commands)
         try:
             self.assertEqual(client.start()['stream_id'],9)
-            options=dict(part.removeprefix('--').split('=') for part in commands.start_plan.call_args.args[0].split()[1:])
-            for key,value in dict(omega=25,velocity_ff=.8,velocity_bandwidth=3,terminal_ff_time=.04,
-                                  delay=.04,jerk=5000,acceleration_ff=0,lookahead=1).items():
-                self.assertEqual(float(options[key]),value)
+            commands.start_plan.assert_called_once_with('timed_aj --stream_id=9')
+        finally:client.socket.close()
+
+    def test_tuning_override_is_rejected_before_robot_access(self):
+        commands=Mock();client=TimedJointClient(command_client=commands)
+        try:
+            for options in [dict(omega=30),dict(delay=.1),dict(jerk_deg_s3=10000),dict(lookahead=2),
+                            dict(velocity_ff=0),dict(acceleration_ff=1),dict(velocity_bandwidth_hz=4),
+                            dict(terminal_ff_time_s=0),dict(startup_ff_time_s=.04),dict(omega=float('nan'))]:
+                with self.assertRaises(ValueError):client.start(**options)
+            commands.assert_not_called()
+            self.assertEqual(commands.mock_calls,[])
         finally:client.socket.close()
 
     def test_timed_protocol_keeps_radians_and_rejects_bad_targets(self):

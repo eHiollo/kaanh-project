@@ -2,6 +2,7 @@
 // by an offline test double. Never start EtherCAT, controller RT or robot motion.
 #include "aris.hpp"
 #include "kaanh/middleware/shell.hpp"
+#include "fixed_a.hpp"
 #include <dlfcn.h>
 #include <cstdlib>
 #include <fstream>
@@ -14,6 +15,12 @@ int main(int argc,char** argv){try{
     const std::string scenario=argv[2];
     std::ifstream source(argv[1]);std::string xml((std::istreambuf_iterator<char>(source)),{});
     require(!xml.empty(),"missing test XML");
+    if(scenario=="tampered"){
+        auto begin=xml.find("<joint_tracking.TimedAj name=\"timed_aj\">");
+        auto end=xml.find("</joint_tracking.TimedAj>",begin);
+        require(begin!=std::string::npos&&end!=std::string::npos,"timed XML missing");
+        xml.replace(begin,end-begin,"<joint_tracking.TimedAj name=\"timed_aj\"><Command __prop_name__=\"command\" name=\"timed_aj\"><GroupParam name=\"options\"><Param name=\"stream_id\" default=\"1\"/><Param name=\"omega\" default=\"60\"/><Param name=\"delay\" default=\"0.100\"/></GroupParam></Command>");
+    }
     if(scenario=="virtual")for(std::size_t i=0;(i=xml.find("is_virtual=\"false\"",i))!=std::string::npos;){xml.replace(i,18,"is_virtual=\"true\"");i+=17;}
     auto& cs=aris::server::ControlServer::instance();aris::core::fromXmlString(cs,xml);
     auto count=reinterpret_cast<int(*)()>(dlsym(RTLD_DEFAULT,"offline_init_calls"));require(count,"offline init double missing; refusing to call init");
@@ -37,6 +44,9 @@ int main(int argc,char** argv){try{
             plan.parse("timed_aj");
             require(plan.doubleParam("omega")==25&&plan.doubleParam("velocity_ff")==.8&&plan.doubleParam("velocity_bandwidth")==3&&plan.doubleParam("terminal_ff_time")==.04,"upstream default must match hardware-selected A");
             require(plan.doubleParam("delay")==.04&&plan.doubleParam("jerk")==5000&&plan.doubleParam("acceleration_ff")==0,"tracking limits/buffer changed");
+            plan.parse("timed_aj --omega=30");
+            bool rejected=false;try{plan.prepareNrt();}catch(const std::exception& e){rejected=std::string(e.what()).find("fixed to tested A")!=std::string::npos;}
+            require(rejected,"explicit tuning must be rejected before robot/motor access");
         }
         if(plan.command().name()=="timed_aj_test"){
             ++test_count;plan.parse("timed_aj_test");
@@ -55,6 +65,11 @@ int main(int argc,char** argv){try{
     auto* shell=dynamic_cast<kaanh::middleware::Shell*>(&cs.middleWare());require(shell,"SDK shell missing");
     auto command=[&](const char* text){Json result;static_cast<aris::server::MiddleWare*>(shell)->executeCmd(text,[&](std::string reply){result=Json::parse(reply);},nullptr);return result;};
     auto status=command("taj_status");require(status["implementation"]=="joint_tracking.TimedAj","middleware status not intercepted");
+    require(status["parameter_policy"]=="fixed_A"&&status["motion_limits"]["source"]=="fixed_A","fixed limits not visible");
+    for(unsigned j=0;j<12;++j){
+        require(std::abs(status["motion_limits"]["velocity_max_deg_s"][j].get<double>()-timed_aj::fixed_a::velocity_deg_s[j])<1e-9,"wrong fixed velocity");
+        require(std::abs(status["motion_limits"]["acceleration_max_deg_s2"][j].get<double>()-225)<1e-9,"wrong fixed acceleration");
+    }
     require(status["feedback_source"]==(scenario=="virtual"?"virtual":"real"),"feedback source is mislabelled");
     for(auto& flag:status["virtual_axes"])require(flag== (scenario=="virtual"),"per-axis feedback source mismatch");
     require(!status["active"].get<bool>()&&!status["ready"].get<bool>()&&!status["accepting"].get<bool>(),"registration must not start motion");

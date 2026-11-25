@@ -4,6 +4,7 @@
 #include "kaanh/robot/robot.hpp"
 #include "kaanhbot/robot/system_sema.hpp"
 #include "timed_core.hpp"
+#include "fixed_a.hpp"
 #include "test_motion.hpp"
 #include <atomic>
 #include <cstring>
@@ -44,6 +45,8 @@ struct Service {
     std::atomic<unsigned> input_mode{0},input_points{0};
     std::atomic<double> input_scale{1};
     std::atomic<double> cfg_omega{25},cfg_vf{.8},cfg_af{0},cfg_bandwidth{3},cfg_terminal{.04},cfg_startup{0},cfg_delay{.04},cfg_jerk{5000};
+    std::atomic<bool> cfg_locked{true},cfg_fixed_limits{true};
+    std::array<std::atomic<double>,axes> cfg_vmin{},cfg_vmax{},cfg_amin{},cfg_amax{},cfg_jmax{};
     std::array<std::atomic<bool>,axes> virtual_axes{};
     std::atomic<bool> all_virtual{true},any_virtual{true};
     std::atomic<unsigned> udp_port{10000};
@@ -54,6 +57,10 @@ struct Service {
     int fd=-1;
     std::mutex inbound; // NRT receiver/prepare/collect only; never used by RT.
     std::thread worker;
+    Service(){Limits l;fixed_a::apply_motion_limits(l);record_limits(l);}
+    void record_limits(const Limits& l){
+        for(unsigned j=0;j<axes;++j){cfg_vmin[j]=l.vmin[j];cfg_vmax[j]=l.vmax[j];cfg_amin[j]=l.amin[j];cfg_amax[j]=l.amax[j];cfg_jmax[j]=l.jerk[j];}
+    }
     void receive_loop() {
         char bytes[4096];std::uint64_t current=0,expected=0;
         while(running.load()) {
@@ -104,7 +111,11 @@ struct Service {
     }
     Json status() const {
         Json flags=Json::array();for(const auto& flag:virtual_axes)flags.push_back(flag.load());
+        Json vmin=Json::array(),vmax=Json::array(),amin=Json::array(),amax=Json::array(),jmax=Json::array();
+        for(unsigned j=0;j<axes;++j){vmin.push_back(cfg_vmin[j].load()/fixed_a::rad);vmax.push_back(cfg_vmax[j].load()/fixed_a::rad);amin.push_back(cfg_amin[j].load()/fixed_a::rad);amax.push_back(cfg_amax[j].load()/fixed_a::rad);jmax.push_back(cfg_jmax[j].load()/fixed_a::rad);}
         return Json{{"ret_code",0},{"implementation","joint_tracking.TimedAj"},{"udp_port",udp_port.load()},
+            {"parameter_policy",cfg_locked.load()?"fixed_A":"test_or_init"},
+            {"motion_limits",{{"source",cfg_fixed_limits.load()?"fixed_A":"motor_configuration"},{"velocity_min_deg_s",vmin},{"velocity_max_deg_s",vmax},{"acceleration_min_deg_s2",amin},{"acceleration_max_deg_s2",amax},{"jerk_max_deg_s3",jmax}}},
             {"input_source",input_mode.load()==0?"udp":input_mode.load()==1?"sample30":input_mode.load()==2?"constructed_long":"init"},
             {"stop_requested",stop.load()!=None},{"input_points",input_points.load()},{"input_scale",input_scale.load()},
             {"feedback_source",all_virtual.load()?"virtual":any_virtual.load()?"mixed":"real"},{"virtual_axes",flags},
@@ -145,19 +156,22 @@ protected:
 public:
     TimedAj() {
         setName("timed_aj");
-        aris::core::fromXmlString(command(),R"(<Command name="timed_aj"><GroupParam name="options"><Param name="stream_id" default="1"/><Param name="input_dt" default="0.033333333333333333"/><Param name="delay" default="0.040"/><Param name="lookahead" default="1"/><Param name="omega" default="25"/><Param name="jerk" default="5000"/><Param name="velocity_ff" default="0.8"/><Param name="acceleration_ff" default="0"/><Param name="velocity_bandwidth" default="3"/><Param name="terminal_ff_time" default="0.040"/><Param name="startup_ff_time" default="0"/></GroupParam></Command>)");
+        aris::core::fromXmlString(command(),fixed_a::command_xml);
     }
     void prepareNrt() override {
         const auto id=uint64Param("stream_id"),lookahead=uint64Param("lookahead");
         const auto input_dt=doubleParam("input_dt"),delay=doubleParam("delay"),omega=doubleParam("omega"),jerk=doubleParam("jerk"),vf=doubleParam("velocity_ff"),af=doubleParam("acceleration_ff"),bandwidth=doubleParam("velocity_bandwidth"),terminal=doubleParam("terminal_ff_time"),startup=doubleParam("startup_ff_time");
-        configure(id,input_dt,delay,lookahead,omega,jerk,vf,af,bandwidth,terminal,startup);
+        if(!fixed_a::compatible(input_dt,delay,lookahead,omega,jerk,vf,af,bandwidth,terminal,startup))
+            throw std::runtime_error("timed_aj is fixed to tested A; only stream_id may vary");
+        configure(id,fixed_a::input_dt,fixed_a::delay,fixed_a::lookahead,fixed_a::omega,fixed_a::jerk,
+                  fixed_a::velocity_ff,fixed_a::acceleration_ff,fixed_a::bandwidth,fixed_a::terminal,fixed_a::startup,true,true);
     }
 protected:
     void requireReady(){
         auto& robot=kaanh::robot::Robot::instanceInCs();
         if(robot.robotOpMode()!=kaanh::robot::RobotOpMode::kManual||robot.robotActivate()!=kaanh::robot::RobotActivate::kEnabled||robot.robotStatus()!=kaanh::robot::RobotStatus::kNormal||robot.robotMotion()!=kaanh::robot::RobotMotion::kStopped)throw std::runtime_error("timed tracking requires Manual/manual_en/Normal/Stopped");
     }
-    void configure(std::uint64_t id,double input_dt,double delay,std::uint64_t lookahead,double omega,double jerk,double vf,double af,double bandwidth,double terminal,double startup){
+    void configure(std::uint64_t id,double input_dt,double delay,std::uint64_t lookahead,double omega,double jerk,double vf,double af,double bandwidth,double terminal,double startup,bool fixed_limits=false,bool locked=false){
         auto& s=service();
         if(id==0||id<=s.last_stream.load())throw std::runtime_error("stream_id must increase after restart");
         if(!std::isfinite(input_dt)||input_dt<.004||input_dt>.1||!std::isfinite(delay)||(lookahead!=1&&lookahead!=2)||delay<lookahead*input_dt+.004||delay>.5||!std::isfinite(omega)||omega<5||omega>60||!std::isfinite(jerk)||jerk<100||jerk>20000||!std::isfinite(vf)||vf<0||vf>1||!std::isfinite(af)||af<0||af>1||!std::isfinite(bandwidth)||bandwidth<0||bandwidth>20||!std::isfinite(terminal)||(terminal!=0&&(terminal<.02||terminal>.3))||!std::isfinite(startup)||(startup!=0&&(startup<.02||startup>.3)))throw std::runtime_error("invalid timed tracking parameters");
@@ -165,13 +179,15 @@ protected:
         auto run=std::make_shared<Runtime>();
         run->engine.lookahead=static_cast<unsigned>(lookahead);run->engine.input_dt=input_dt;run->engine.delay=delay;run->engine.omega=omega;run->engine.velocity_ff=vf;run->engine.acceleration_ff=af;run->engine.velocity_bandwidth_hz=bandwidth;run->engine.terminal_ff_time_s=terminal;run->engine.startup_ff_time_s=startup;
         for(unsigned j=0;j<axes;++j){auto& m=controller()->motorPool()[j];auto& l=run->engine.limits;
-            l.pmin[j]=m.minPos();l.pmax[j]=m.maxPos();l.vmin[j]=m.minVel()*.9;l.vmax[j]=m.maxVel()*.9;
-            l.amin[j]=m.minAcc()*.9;l.amax[j]=m.maxAcc()*.9;l.jerk[j]=jerk*std::acos(-1)/180;}
+            l.pmin[j]=m.minPos();l.pmax[j]=m.maxPos();
+            if(!fixed_limits){l.vmin[j]=m.minVel()*.9;l.vmax[j]=m.maxVel()*.9;l.amin[j]=m.minAcc()*.9;l.amax[j]=m.maxAcc()*.9;l.jerk[j]=jerk*fixed_a::rad;}}
+        if(fixed_limits)fixed_a::apply_motion_limits(run->engine.limits);
         motorOptions().resize(controller()->motorPool().size());for(auto& option:motorOptions())option|=USE_TARGET_POS;
         std::lock_guard<std::mutex> lock(s.inbound);
         bool idle=false;if(!s.active.compare_exchange_strong(idle,true))throw std::runtime_error("timed tracking already active");
         run_=std::move(run);s.input_mode=0;s.input_points=0;s.input_scale=1;s.accept=false;s.ready=false;s.stop=0;s.state=Awaiting;s.reason=None;s.received=0;s.rejected=0;s.duplicates=0;s.consumed=0;s.constraint_cycles=0;
         s.cfg_omega=omega;s.cfg_vf=vf;s.cfg_af=af;s.cfg_bandwidth=bandwidth;s.cfg_terminal=terminal;s.cfg_startup=startup;s.cfg_delay=delay;s.cfg_jerk=jerk;
+        s.cfg_locked=locked;s.cfg_fixed_limits=fixed_limits;s.record_limits(run_->engine.limits);
         s.tail.store(s.head.load(),std::memory_order_release); // inactive RT + locked producer
         s.cycle_count=0;s.event_count=0;s.model_s=-1;s.stream=id;s.last_stream=id;
         option()|=NOT_PRINT_EXECUTE_COUNT;
@@ -205,7 +221,7 @@ class TimedAjTest:public aris::core::CloneObject<TimedAjTest,TimedAj>{
 public:
     TimedAjTest(){
         setName("timed_aj_test");
-        aris::core::fromXmlString(command(),R"(<Command name="timed_aj_test"><GroupParam name="options"><Param name="preset" default="A"/></GroupParam></Command>)");
+        aris::core::fromXmlString(command(),fixed_a::test_command_xml);
     }
     void prepareNrt()override{
         requireReady();const auto preset=stringParam("preset");
@@ -218,7 +234,7 @@ public:
         for(unsigned j=0;j<axes;++j){auto& m=controller()->motorPool()[j];
             if(std::abs(m.targetPos()-sample_initial[j])>.2*std::acos(-1)/180)throw std::runtime_error("return to package init pose first: timed_aj_init");
             for(const auto& point:points)if(point[j]<m.minPos()||point[j]>m.maxPos())throw std::runtime_error("replay exceeds joint position limit");}
-        configure(service().last_stream.load()+1,1./30,.04,1,omega,5000,vf,0,band,terminal,0);
+        configure(service().last_stream.load()+1,1./30,.04,1,omega,5000,vf,0,band,terminal,0,true,preset=="A");
         run_->internal=true;run_->feed.points=std::move(points);
         service().input_mode=1;service().input_points=run_->feed.points.size();
     }
@@ -246,6 +262,7 @@ public:
         auto points=init_points(initial,limits,speed,acceleration,jerk);
         configure(service().last_stream.load()+1,1./30,.04,1,30,jerk,0,0,0,0,0);
         for(unsigned j=0;j<axes;++j){auto& l=run_->engine.limits;l.vmin[j]=std::max(l.vmin[j],-speed*rad);l.vmax[j]=std::min(l.vmax[j],speed*rad);l.amin[j]=std::max(l.amin[j],-acceleration*rad);l.amax[j]=std::min(l.amax[j],acceleration*rad);}
+        service().record_limits(run_->engine.limits);
         run_->internal=true;run_->feed.points=std::move(points);service().input_mode=3;service().input_points=run_->feed.points.size();
     }
 };
@@ -265,9 +282,14 @@ void aris::server::ControlServer::init() {
     for(unsigned j=0;j<timed_aj::axes;++j){const bool flag=ec->slavePool()[j+2].isVirtual();s.virtual_axes[j]=flag;all_virtual&=flag;any_virtual|=flag;}
     s.all_virtual=all_virtual;s.any_virtual=any_virtual;
     bool installed=false;
-    for(auto& plan:planRoot().planPool())if(plan.command().name()=="timed_aj")installed=true;
+    // XML registers the Plan; its command defaults cannot override fixed A.
+    for(auto& plan:planRoot().planPool())if(plan.command().name()=="timed_aj"){
+        plan.command()=aris::core::Command{};
+        aris::core::fromXmlString(plan.command(),timed_aj::fixed_a::command_xml);installed=true;}
     if(!installed)planRoot().planPool().add<timed_aj::TimedAj>();
-    bool test_installed=false;for(auto& plan:planRoot().planPool())if(plan.command().name()=="timed_aj_test")test_installed=true;
+    bool test_installed=false;for(auto& plan:planRoot().planPool())if(plan.command().name()=="timed_aj_test"){
+        plan.command()=aris::core::Command{};
+        aris::core::fromXmlString(plan.command(),timed_aj::fixed_a::test_command_xml);test_installed=true;}
     if(!test_installed)planRoot().planPool().add<timed_aj::TimedAjTest>();
     bool init_installed=false;for(auto& plan:planRoot().planPool())if(plan.command().name()=="timed_aj_init")init_installed=true;
     if(!init_installed)planRoot().planPool().add<timed_aj::TimedAjInit>();

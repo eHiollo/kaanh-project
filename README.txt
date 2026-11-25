@@ -55,6 +55,7 @@ FollowerAj 直通方案尚未接入本项目。
 ----------------
 manual_en 后先 timed_aj_init --speed=5 --acceleration=25 --jerk=500，
 结束后 timed_aj_test，默认A，内部回放原包完整30点，无需上游发包。
-timed_aj及TimedJointClient.start()默认参数同步为A；baseline/B/C仍可显式切换。
+timed_aj及TimedJointClient.start()固定为A，V/A/J为代码常量，XML默认不能覆盖。
+baseline/B/C仍可通过timed_aj_test显式对照；回init保留原低速设置。
 原日志仅执行过前20点，后10点来自同一块预测，现按用户要求一并执行。
 中止用 taj_stop，查看用 taj_status；每次换组前回init。

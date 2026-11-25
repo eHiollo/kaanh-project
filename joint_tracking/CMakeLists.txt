@@ -37,7 +37,7 @@ target_link_libraries(timed_registration_test PRIVATE
  /usr/kaanhcode/kaanhcode-2.0.0/lib/release/libkaanhcode_lib.so dl)
 target_link_options(timed_registration_test PRIVATE -Wl,--disable-new-dtags)
 set_target_properties(timed_registration_test PROPERTIES BUILD_RPATH "/opt/etherlab/lib;/usr/kaanhbot/kaanhbot-2.5.10.6/lib/release;/usr/kaanh/kaanh-2.5.10.6/lib/release;/usr/aris/aris-2.5.10.6/lib/release;/usr/kaanhcode/kaanhcode-2.0.0/lib/release")
-foreach(scenario real virtual period)
+foreach(scenario real virtual period tampered)
  add_test(NAME timed_registration_${scenario} COMMAND ${CMAKE_COMMAND} -E env
   "LD_PRELOAD=$<TARGET_FILE:timed_aj_plan>:${CMAKE_CURRENT_SOURCE_DIR}/../startup_login/libkaanh_startup_login.so:$<TARGET_FILE:timed_offline_init>"
   "KAANH_STARTUP_AUTO_LOGIN=0" "TIMED_AJ_UDP_PORT=0" "TIMED_AJ_RECORD_DIR=${CMAKE_CURRENT_BINARY_DIR}"
@@ -46,3 +46,5 @@ foreach(scenario real virtual period)
 endforeach()
 add_executable(test_motion_test test_motion_test.cpp)
 add_test(NAME timed_internal_motion COMMAND test_motion_test)
+add_executable(fixed_a_test fixed_a_test.cpp)
+add_test(NAME timed_fixed_A COMMAND fixed_a_test)

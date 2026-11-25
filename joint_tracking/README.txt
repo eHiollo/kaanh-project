@@ -1,3 +1,7 @@
+生产timed_aj已锁定A及动态上限：每臂速度135/162°/s、加速度225°/s²、J5000，
+不再从XML/电机配置取V/A，不接受其他调参；位置与SDK保护仍有效。
+详见fixed_a.hpp；taj_status新增parameter_policy与motion_limits可查固定值。
+
 实机选择（2026-11-25）：已将A设为timed_aj_test、timed_aj和Python客户端默认。
 上游接入使用timed_aj；地址、协议、连续块及Python示例见“上游接入说明.txt”。
 给上游AI的独立协议与参数归属见“FluxVLA新版接入协议.txt”；无新增GET完成字段。

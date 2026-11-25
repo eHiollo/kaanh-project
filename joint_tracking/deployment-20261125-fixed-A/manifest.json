@@ -1,0 +1,67 @@
+{
+  "created_utc": "2026-11-25T07:10:53.276332+00:00",
+  "parent_commit": "14786036e09a7c95923e20def5da7beb2acbe3d1",
+  "policy": "fixed_A",
+  "source": "joint_tracking/fixed_a.hpp",
+  "fixed": {
+    "input_dt_s": 0.03333333333333333,
+    "delay_s": 0.04,
+    "lookahead": 1,
+    "omega": 25,
+    "velocity_ff": 0.8,
+    "acceleration_ff": 0,
+    "velocity_bandwidth_hz": 3,
+    "terminal_ff_time_s": 0.04,
+    "startup_ff_time_s": 0,
+    "velocity_max_deg_s": [
+      135,
+      135,
+      135,
+      162,
+      162,
+      162,
+      135,
+      135,
+      135,
+      162,
+      162,
+      162
+    ],
+    "acceleration_max_deg_s2": 225,
+    "jerk_max_deg_s3": 5000
+  },
+  "enforcement": [
+    "canonical command definitions before SDK init ignore XML defaults",
+    "non-A legacy tuning rejected before robot/motor access",
+    "production motion V/A/J come from constants, not motor configuration",
+    "same fixed motion limits for onboard test presets; explicit presets remain test-only",
+    "init command keeps low speed and existing motor-config protections"
+  ],
+  "tests": {
+    "ctest": "7/7 passed; SDK init mocked; no bus or robot motion",
+    "python_unittest": "13/13 passed",
+    "launcher": "7/7 passed with fake controller",
+    "fixed_policy": "full30 identical under inherited V/A .001 and 1e6; previous A output parity within 1e-12 rad/rad/s/rad/s2",
+    "dynamic_dependencies": "all resolved",
+    "deployment_byte_identical_to_build": true
+  },
+  "safety": "position limits, SDK protection, activation/status checks retained; SDK protection may reject lower configured limits; no safety check bypassed",
+  "network": "unchanged, loopback UDP10000 only",
+  "controller_restarted": false,
+  "robot_commands_sent": false,
+  "xml_modified_by_this_change": false,
+  "current_user_xml_sha256": "4f546f0c9d35adebae26fc5e377d73aeedf007c125a77238fd514fac02086735",
+  "files_sha256": {
+    "joint_tracking/fixed_a.hpp": "915b780f8d1c430ad7dba799441951026a85ac323a5997147e536edbb2ec6a4e",
+    "joint_tracking/fixed_a_test.cpp": "3744f252888a79dfc343d26872151330de94d434a35bdc5c39520d5f7b3c1944",
+    "joint_tracking/timed_plan.cpp": "bd1e69d2f18da7821aee7be0d92f5a897fa6a8e324962feaf70aae4bc507dd7a",
+    "joint_tracking/timed_registration_test.cpp": "0bf88aeea2af92e11e538dbf58e4a48d9ff77770741432af05a793f498c156ad",
+    "joint_tracking/timed_client.py": "18f919a9fd6e3782c641cfbee299bb5e61345408f3615626b6a680d616b6a527",
+    "joint_tracking/test_tracking.py": "be2e3708aaf33da61c5fcb2b4912d6cf3d20cab5f4d976420aecac1700e77e9f",
+    "joint_tracking/CMakeLists.txt": "52311f88a665305baff5b15593629a132725d4f982d8d9570b2ee29ebc6fd674",
+    "joint_tracking/libtimed_aj_plan.so": "347416bb9d65dd76b1037db8d499ecd073d5d088dc91d062a94f23a1006083b1",
+    "joint_tracking/timed_aj_upstream_protocol.zip": "915bed7b65ccaedbec583b23aa125a08179233e2db75bb1d396a9108a036fd49",
+    "joint_tracking/FluxVLA新版接入协议.txt": "68d7292932c189ee05805d3eb2844c9ccaa0b930a2c0868046752a93fa789146",
+    "joint_tracking/deployment-20261125-fixed-A/ctest.log": "475d0b547f70181a0f7f877899e9ac27218f59f81fdc5152e827ae4a8c0b1f68"
+  }
+}
