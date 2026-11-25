@@ -1,3 +1,6 @@
+有限时长收尾新试验：timed_aj_test --preset=capture_hold/capture_direct/capture_fast。
+生产timed_aj默认仍为此前A；详细参数与离线/SDK结果见results/endpoint-capture-v1/结论.txt。
+
 2026-11-25 0ms试验更新
 ---------------------
 默认timed_aj与timed_aj_test改为0ms接收缓冲，因果最新目标受限跟踪。

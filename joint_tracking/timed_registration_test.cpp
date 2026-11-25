@@ -22,6 +22,13 @@ int main(int argc,char** argv){try{
     const std::string scenario=argv[2];
     std::ifstream source(argv[1]);std::string xml((std::istreambuf_iterator<char>(source)),{});
     require(!xml.empty(),"missing test XML");
+    if(scenario=="missing")for(const std::string name:{"TimedAj","TimedAjTest","TimedAjInit"}){
+        const auto open="<joint_tracking."+name+" name=";
+        const auto close="</joint_tracking."+name+">";
+        const auto begin=xml.find(open);require(begin!=std::string::npos,"missing source plan");
+        const auto end=xml.find(close,begin);require(end!=std::string::npos,"missing closing plan");
+        xml.erase(begin,end+close.size()-begin);
+    }
     if(scenario=="tampered"){
         auto begin=xml.find("<joint_tracking.TimedAj name=\"timed_aj\">");
         auto end=xml.find("</joint_tracking.TimedAj>",begin);
@@ -65,6 +72,12 @@ int main(int argc,char** argv){try{
             require(plan.stringParam("preset")=="baseline","baseline must remain selectable");
             plan.parse("timed_aj_test --preset=A40");
             require(plan.stringParam("preset")=="A40","old A40 comparison command missing");
+            plan.parse("timed_aj_test --preset=capture_hold");
+            require(plan.stringParam("preset")=="capture_hold","capture hold preset missing");
+            plan.parse("timed_aj_test --preset=capture_direct");
+            require(plan.stringParam("preset")=="capture_direct","capture direct preset missing");
+            plan.parse("timed_aj_test --preset=capture_fast");
+            require(plan.stringParam("preset")=="capture_fast","capture fast preset missing");
             plan.parse("timed_aj_test --preset=B");
             require(plan.stringParam("preset")=="B","test command parameters not parsed");
         }

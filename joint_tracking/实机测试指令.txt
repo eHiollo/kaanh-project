@@ -1,3 +1,26 @@
+有限时长收尾试验（当前生产默认仍为0ms A）
+========================================
+新增预设只通过timed_aj_test选择，外部timed_aj仍按此前A运行。
+每次先执行 timed_aj_init --speed=5 --acceleration=25 --jerk=500，结束后选一条：
+  timed_aj_test --preset=capture_hold
+  timed_aj_test --preset=capture_direct
+  timed_aj_test --preset=capture_fast
+capture_hold：块内A、缺点后有限刹停，末点允许±0.5°。
+capture_direct：每点重规划到点停稳，缺点后末点允许±0.3°。
+capture_fast：每点重规划到点停稳，缺点后末点允许±0.5°。
+三者均为0ms接收缓冲、30Hz单发；每臂速度135/162°/s、加速度450°/s²、jerk12000°/s³。
+这些是独立测试参数，未设为生产默认；SDK位置等保护仍生效。
+上游无需提供块尾标志；接收端按既有33.33+4ms无新点判据转入缺点保持。
+末点发出后机械臂还需刹停时间；没有固定等待225ms，也没有发完即停的保证。
+新预设内部30点最后一点final=false，模拟普通块尾并保留间隙判断时间；
+原A测试预设最后一点仍final=true。因此SDK两类预设的收尾数字不能当作同一协议的直接对照。
+公平的同输入无标志多块对照见results/endpoint-capture-v1/结论.txt。
+查看taj_status：parameter_policy/motion_limits.source=test_endpoint_capture，
+parameters.endpoint_capture_mode=1表示仅块尾，=2表示每点；endpoint_tolerance_deg显示实际误差带。
+预设将停止位置留在允许带内，不强追到精确末点。内部自回放结束后active=false、reason=0。
+规划找不到经约束验证的路径时reason=9并执行受限制动，不清零速度/加速度硬停。
+模块支持逐轴不同停稳时刻，整块停稳时间按最慢轴计算。
+
 0ms试验版本：需在当前运动停止后由操作者重启kaanhbin加载；本次没有重启或发送运动。
 默认timed_aj/timed_aj_test均为0ms；旧A使用--delay=0.04/--preset=A40。
 

@@ -36,7 +36,7 @@ struct TestFeed {
     }
     bool settled(const Engine& e)noexcept {
         bool near=e.state==Holding;
-        for(unsigned j=0;j<axes;++j)near&=std::abs(e.p[j]-e.reference[j])<.01*std::acos(-1)/180&&std::abs(e.v[j])<.05*std::acos(-1)/180&&std::abs(e.a[j])<std::acos(-1)/180;
+        for(unsigned j=0;j<axes;++j)near&=std::abs(e.p[j]-e.reference[j])<(e.capture_enabled?e.capture_tolerance+1e-10:.01*std::acos(-1)/180)&&std::abs(e.v[j])<.05*std::acos(-1)/180&&std::abs(e.a[j])<std::acos(-1)/180;
         quiet_cycles=near?quiet_cycles+1:0;return quiet_cycles>=10;
     }
 };

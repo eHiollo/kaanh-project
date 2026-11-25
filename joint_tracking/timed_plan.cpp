@@ -49,6 +49,7 @@ struct Service {
     std::atomic<double> input_scale{1};
     std::atomic<double> cfg_omega{25},cfg_vf{.8},cfg_af{0},cfg_bandwidth{3},cfg_terminal{.04},cfg_startup{0},cfg_delay{fixed_a::delay},cfg_jerk{5000};
     std::atomic<bool> cfg_locked{true},cfg_fixed_limits{true};
+    std::atomic<unsigned> cfg_capture_mode{0};std::atomic<double> cfg_endpoint_tolerance{0};
     std::atomic<bool> waiting_for_input{false},hold_transition{false},end_received{false},final_reference{false};
     std::atomic<double> pause_s{0};std::atomic<std::uint64_t> hold_count{0};
     std::array<std::atomic<double>,axes> cfg_vmin{},cfg_vmax{},cfg_amin{},cfg_amax{},cfg_jmax{};
@@ -132,18 +133,18 @@ struct Service {
         Json vmin=Json::array(),vmax=Json::array(),amin=Json::array(),amax=Json::array(),jmax=Json::array();
         for(unsigned j=0;j<axes;++j){vmin.push_back(cfg_vmin[j].load()/fixed_a::rad);vmax.push_back(cfg_vmax[j].load()/fixed_a::rad);amin.push_back(cfg_amin[j].load()/fixed_a::rad);amax.push_back(cfg_amax[j].load()/fixed_a::rad);jmax.push_back(cfg_jmax[j].load()/fixed_a::rad);}
         return Json{{"ret_code",0},{"implementation","joint_tracking.TimedAj"},{"udp_port",udp_port.load()},{"udp_bind_address",udp_bind_address},
-            {"parameter_policy",cfg_locked.load()?"fixed_A":"test_or_init"},
+            {"parameter_policy",cfg_capture_mode.load()?"test_endpoint_capture":cfg_locked.load()?"fixed_A":"test_or_init"},
             {"gap_policy",cfg_locked.load()?"hold_and_resume":"brake"},
-            {"reference_policy",cfg_delay.load()==0?"causal_latest_target":"buffered_quintic"},
+            {"reference_policy",cfg_capture_mode.load()==2?"finite_endpoint_capture":cfg_delay.load()==0?"causal_latest_target":"buffered_quintic"},
             {"waiting_for_input",waiting_for_input.load()},{"hold_transition",hold_transition.load()},
             {"end_received",end_received.load()},{"final_reference_reached",final_reference.load()},
             {"pause_s",pause_s.load()},{"hold_count",hold_count.load()},
-            {"motion_limits",{{"source",cfg_fixed_limits.load()?"fixed_A":"motor_configuration"},{"velocity_min_deg_s",vmin},{"velocity_max_deg_s",vmax},{"acceleration_min_deg_s2",amin},{"acceleration_max_deg_s2",amax},{"jerk_max_deg_s3",jmax}}},
+            {"motion_limits",{{"source",cfg_capture_mode.load()?"test_endpoint_capture":cfg_fixed_limits.load()?"fixed_A":"motor_configuration"},{"velocity_min_deg_s",vmin},{"velocity_max_deg_s",vmax},{"acceleration_min_deg_s2",amin},{"acceleration_max_deg_s2",amax},{"jerk_max_deg_s3",jmax}}},
             {"input_source",input_mode.load()==0?"udp":input_mode.load()==1?"sample30":input_mode.load()==2?"constructed_long":"init"},
             {"stop_requested",stop.load()!=None},{"input_points",input_points.load()},{"input_scale",input_scale.load()},
             {"feedback_source",all_virtual.load()?"virtual":any_virtual.load()?"mixed":"real"},{"virtual_axes",flags},
             {"parameters",{{"omega",cfg_omega.load()},{"velocity_ff",cfg_vf.load()},{"acceleration_ff",cfg_af.load()},
-                {"velocity_bandwidth_hz",cfg_bandwidth.load()},{"terminal_ff_time_s",cfg_terminal.load()},
+                {"endpoint_capture_mode",cfg_capture_mode.load()},{"endpoint_tolerance_deg",cfg_endpoint_tolerance.load()},{"velocity_bandwidth_hz",cfg_bandwidth.load()},{"terminal_ff_time_s",cfg_terminal.load()},
                 {"startup_ff_time_s",cfg_startup.load()},{"delay_s",cfg_delay.load()},{"jerk_deg_s3",cfg_jerk.load()}}},
             {"active",active.load()},{"ready",ready.load()},{"accepting",accept.load()},
             {"stream_id",stream.load()},{"state",state.load()},{"reason",reason.load()},
@@ -213,6 +214,7 @@ protected:
         bool idle=false;if(!s.active.compare_exchange_strong(idle,true))throw std::runtime_error("timed tracking already active");
         run_=std::move(run);s.input_mode=0;s.input_points=0;s.input_scale=1;s.accept=false;s.ready=false;s.stop=0;s.state=Awaiting;s.reason=None;s.received=0;s.rejected=0;s.duplicates=0;s.consumed=0;s.constraint_cycles=0;
         s.cfg_omega=omega;s.cfg_vf=vf;s.cfg_af=af;s.cfg_bandwidth=bandwidth;s.cfg_terminal=terminal;s.cfg_startup=startup;s.cfg_delay=delay;s.cfg_jerk=jerk;
+        s.cfg_capture_mode=0;s.cfg_endpoint_tolerance=0;
         s.cfg_locked=locked;s.cfg_fixed_limits=fixed_limits;s.record_limits(run_->engine.limits);
         s.waiting_for_input=false;s.hold_transition=false;s.end_received=false;s.final_reference=false;s.pause_s=0;s.hold_count=0;
         s.clear_pending(); // inactive RT + locked producer; discard old targets
@@ -254,27 +256,36 @@ class TimedAjTest:public aris::core::CloneObject<TimedAjTest,TimedAj>{
 public:
     TimedAjTest(){
         setName("timed_aj_test");
+        command()=aris::core::Command{}; // Do not inherit production parameters.
         aris::core::fromXmlString(command(),fixed_a::test_command_xml);
     }
     void prepareNrt()override{
         requireReady();const auto preset=stringParam("preset");
         double omega=30,vf=0,band=0,terminal=0;
-        if(preset=="A"||preset=="A40"){omega=25;vf=.8;band=3;terminal=.04;}
+        const bool capture=preset=="capture_hold"||preset=="capture_direct"||preset=="capture_fast";
+        if(preset=="A"||preset=="A40"||capture){omega=25;vf=.8;band=3;terminal=.04;}
         else if(preset=="B"){omega=22;vf=.8;band=4;terminal=.04;}
         else if(preset=="C"){omega=20;vf=.9;band=4;terminal=.02;}
-        else if(preset!="baseline")throw std::runtime_error("preset must be baseline, A, A40, B or C");
+        else if(preset!="baseline")throw std::runtime_error("preset must be baseline, A, A40, B, C, capture_hold, capture_direct or capture_fast");
         std::vector<Vec> points(sample_positions.begin(),sample_positions.end());
         for(unsigned j=0;j<axes;++j){auto& m=controller()->motorPool()[j];
             if(std::abs(m.targetPos()-sample_initial[j])>.2*std::acos(-1)/180)throw std::runtime_error("return to package init pose first: timed_aj_init");
             for(const auto& point:points)if(point[j]<m.minPos()||point[j]>m.maxPos())throw std::runtime_error("replay exceeds joint position limit");}
-        configure(service().last_stream.load()+1,1./30,preset=="A"?0:.04,1,omega,5000,vf,0,band,terminal,0,true,preset=="A"||preset=="A40");
+        configure(service().last_stream.load()+1,1./30,(preset=="A"||capture)?0:.04,1,omega,5000,vf,0,band,terminal,0,true,preset=="A"||preset=="A40"||capture);
+        if(capture){
+            auto& e=run_->engine;e.capture_enabled=true;e.capture_always=preset!="capture_hold";
+            e.capture_tolerance=(preset=="capture_direct"?.3:.5)*fixed_a::rad;
+            for(unsigned j=0;j<axes;++j){e.limits.amin[j]=-450*fixed_a::rad;e.limits.amax[j]=450*fixed_a::rad;e.limits.jerk[j]=12000*fixed_a::rad;}
+            auto& s=service();s.cfg_capture_mode=e.capture_always?2:1;s.cfg_endpoint_tolerance=e.capture_tolerance/fixed_a::rad;s.cfg_jerk=12000;s.record_limits(e.limits);
+        }
         run_->internal=true;run_->feed.points=std::move(points);
         service().input_mode=1;service().input_points=run_->feed.points.size();
     }
     int executeRT()override{
         const auto begin=clock_ns();initializeRT(begin);auto& s=service();auto& engine=run_->engine;auto& feed=run_->feed;
         if(feed.may_emit(engine,begin*1e-9)){
-            const auto point=feed.point(s.stream.load());
+            auto point=feed.point(s.stream.load());
+            if(engine.capture_enabled)point.final=false; // Exercise ordinary unmarked block tail, including gap detection.
             if(engine.push(point)){++feed.next;++s.received;const auto i=s.event_count.fetch_add(1);if(i<event_capacity)s.events[i]={point.received_ns,begin,point.stream,point.index,1,point.p};}
         }
         if(feed.settled(engine))engine.brake(None);
@@ -286,6 +297,7 @@ class TimedAjInit final:public aris::core::CloneObject<TimedAjInit,TimedAjTest>{
 public:
     TimedAjInit(){
         setName("timed_aj_init");
+        command()=aris::core::Command{}; // Test base already has its own options.
         aris::core::fromXmlString(command(),R"(<Command name="timed_aj_init"><GroupParam name="options"><Param name="speed" default="5"/><Param name="acceleration" default="25"/><Param name="jerk" default="500"/></GroupParam></Command>)");
     }
     void prepareNrt()override{

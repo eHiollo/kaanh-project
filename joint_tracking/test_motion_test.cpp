@@ -13,7 +13,7 @@ void simulate(TestFeed& feed,Engine& engine,bool interrupt=false){
     feed.origin_s=0;Vec previous_a{};const unsigned maximum=std::ceil((feed.points.size()/30.+6)/.004);no_heap=true;
     for(unsigned c=0;c<maximum;++c){const double now=c*.004;
         if(interrupt&&c==50)engine.brake(ManualStop);
-        if(feed.may_emit(engine,now)){const auto point=feed.point(1);require(point.index==feed.next,"source index");require(engine.push(point),"source point rejected");++feed.next;}
+        if(feed.may_emit(engine,now)){auto point=feed.point(1);if(engine.capture_enabled)point.final=false;require(point.index==feed.next,"source index");require(engine.push(point),"source point rejected");++feed.next;}
         if(feed.settled(engine))engine.brake(None);engine.step(now);
         require(engine.state!=Fault,"position fault");
         require(engine.reason==(interrupt&&c>=50?ManualStop:None),"unexpected stream stop");
@@ -22,12 +22,16 @@ void simulate(TestFeed& feed,Engine& engine,bool interrupt=false){
     }
     no_heap=false;require(engine.state==Stopped,"test must finish autonomously");
     require(interrupt?feed.next<feed.points.size():feed.next==feed.points.size(),"emit exactly once, no emit after stop");
-    if(!interrupt)for(unsigned j=0;j<axes;++j)require(std::abs(engine.p[j]-feed.points.back()[j])<.02*std::acos(-1)/180,"endpoint convergence");
+    if(!interrupt)for(unsigned j=0;j<axes;++j)require(std::abs(engine.p[j]-feed.points.back()[j])<(engine.capture_enabled?engine.capture_tolerance+1e-10:.02*std::acos(-1)/180),"endpoint convergence");
 }
 int main(){
     for(unsigned preset=0;preset<5;++preset){TestFeed feed;feed.points={sample_positions.begin(),sample_positions.end()};Engine engine;const unsigned profile=preset==4?1:preset;
         engine.omega=profile==0?30:profile==1?25:profile==2?22:20;engine.velocity_ff=profile==0?0:profile==3?.9:.8;engine.velocity_bandwidth_hz=profile==0?0:profile==1?3:4;engine.terminal_ff_time_s=profile==0?0:profile==3?.02:.04;if(preset==4){engine.delay=0;engine.hold_on_gap=true;}engine.reset(sample_initial,limits(),0);
         simulate(feed,engine);require(feed.next==30,"must replay all 30 original points");
+    }
+    for(unsigned variant:{0,1,2}){const bool direct=variant>0;TestFeed feed;feed.points={sample_positions.begin(),sample_positions.end()};Engine e;
+        e.delay=0;e.hold_on_gap=true;e.omega=25;e.velocity_ff=.8;e.velocity_bandwidth_hz=3;e.capture_enabled=true;e.capture_always=direct;e.capture_tolerance=(variant==1?.3:.5)*std::acos(-1)/180;e.reset(sample_initial,limits(135,450,12000),0);simulate(feed,e);
+        require(feed.next==30,"capture preset must execute all original points");
     }
     Vec far=sample_initial;far[0]+=.3;far[6]-=.2;
     TestFeed init;init.points=init_points(far,limits(),5,25,500);Engine approach;approach.reset(far,limits(5,25,500),0);simulate(init,approach);

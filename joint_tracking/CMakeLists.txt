@@ -37,7 +37,7 @@ target_link_libraries(timed_registration_test PRIVATE
  /usr/kaanhcode/kaanhcode-2.0.0/lib/release/libkaanhcode_lib.so dl)
 target_link_options(timed_registration_test PRIVATE -Wl,--disable-new-dtags)
 set_target_properties(timed_registration_test PROPERTIES BUILD_RPATH "/opt/etherlab/lib;/usr/kaanhbot/kaanhbot-2.5.10.6/lib/release;/usr/kaanh/kaanh-2.5.10.6/lib/release;/usr/aris/aris-2.5.10.6/lib/release;/usr/kaanhcode/kaanhcode-2.0.0/lib/release")
-foreach(scenario real virtual period tampered network)
+foreach(scenario real virtual period tampered network missing)
  set(timed_test_bind "127.0.0.1")
  if(scenario STREQUAL "network")
   set(timed_test_bind "0.0.0.0")
@@ -56,3 +56,8 @@ add_executable(hold_resume_test hold_resume_test.cpp)
 add_test(NAME timed_hold_resume COMMAND hold_resume_test)
 # Standalone recorded-input replay: no SDK, socket, or hardware access.
 add_executable(tail_replay tail_replay.cpp)
+
+add_executable(endpoint_capture_test endpoint_capture_test.cpp)
+add_test(NAME timed_endpoint_capture COMMAND endpoint_capture_test)
+add_executable(capture_engine_test capture_engine_test.cpp)
+add_test(NAME timed_capture_engine COMMAND capture_engine_test)

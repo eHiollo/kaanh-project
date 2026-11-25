@@ -18,6 +18,7 @@ def prepare_trial():
     core=core.replace('omega*omega*omega*(reference[j]-p[j])+3*omega*omega*','effective_omega*effective_omega*effective_omega*(reference[j]-p[j])+3*effective_omega*effective_omega*').replace(')+3*omega*(acceleration_ff',')+3*effective_omega*(acceleration_ff')
     (p/'timed_core.hpp').write_text(core)
     (p/'fixed_a.hpp').write_text(Path('joint_tracking/fixed_a.hpp').read_text())
+    for name in ('timed_types.hpp','endpoint_capture.hpp'):shutil.copy2(Path('joint_tracking')/name,p/name)
     source=Path('joint_tracking/tail_replay.cpp').read_text().replace('if(argc!=4)return 2;', 'if(argc!=8)return 2;')
     source=source.replace('fixed_a::apply_motion_limits(l);', 'fixed_a::apply_motion_limits(l);for(unsigned j=0;j<axes;++j){l.amax[j]=std::stod(argv[4])*fixed_a::rad;l.amin[j]=-l.amax[j];l.jerk[j]=std::stod(argv[5])*fixed_a::rad;}')
     source=source.replace('e.delay=std::stod(argv[2]);','e.delay=std::stod(argv[2]);e.trial_tail_omega=std::stod(argv[6]);e.trial_tail_fade=std::stod(argv[7]);')

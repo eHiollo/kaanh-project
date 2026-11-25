@@ -1,28 +1,8 @@
 #pragma once
-#include <algorithm>
-#include <array>
-#include <cmath>
-#include <cstdint>
+#include "timed_types.hpp"
+#include "endpoint_capture.hpp"
 
 namespace timed_aj {
-constexpr unsigned axes=12, window=64;
-using Vec=std::array<double,axes>;
-struct Point { std::uint64_t stream=0,index=0; std::int64_t received_ns=0; Vec p{}; bool final=false; };
-struct Limits { Vec pmin{},pmax{},vmin{},vmax{},amin{},amax{},jerk{}; };
-enum State { Awaiting=0,Buffering=1,Tracking=2,Holding=3,Braking=4,Stopped=5,Fault=6 };
-enum Reason { None=0,ManualStop=1,Underrun=2,SequenceGap=3,QueueFull=4,PositionLimit=5,InitialMismatch=6,InvalidInput=7,WaitTimeout=8 };
-struct Sample { double p=0,v=0,a=0; };
-
-// Quintic Hermite interpolation, using normalized time for numerical stability.
-inline Sample quintic(double p0,double v0,double a0,double p1,double v1,double a1,double h,double u) noexcept {
-    const double c0=p0,c1=v0*h,c2=a0*h*h/2;
-    const double d=p1-c0-c1-c2, dv=v1*h-c1-2*c2, da=a1*h*h-2*c2;
-    const double c3=10*d-4*dv+da/2,c4=-15*d+7*dv-da,c5=6*d-3*dv+da/2;
-    return {c0+u*(c1+u*(c2+u*(c3+u*(c4+u*c5)))),
-            (c1+u*(2*c2+u*(3*c3+u*(4*c4+u*5*c5))))/h,
-            (2*c2+u*(6*c3+u*(12*c4+u*20*c5)))/(h*h)};
-}
-
 // All storage and work are bounded. No clocks, heap, locks, SDK calls or IO.
 class Engine {
 public:
@@ -43,6 +23,10 @@ public:
     unsigned lookahead=1;
     double started_s=0,anchor_s=0,model_s=-1;
     std::uint64_t next_index=0,final_index=0,consumed=0,constraint_cycles=0;
+    bool capture_enabled=false,capture_always=false,capture_active=false,capture_was_waiting=false;
+    double capture_tolerance=.3*std::acos(-1)/180,capture_elapsed=0;
+    std::array<EndpointCapture,axes> captures{};
+    unsigned capture_plans=0,capture_quintics=0;
     bool ended=false;
     bool hold_on_gap=false,waiting_for_input=false;
     double paused_s=0;
@@ -58,12 +42,14 @@ public:
         state=Awaiting;reason=None;started_s=now;anchor_s=0;model_s=-1;
         next_index=final_index=consumed=constraint_cycles=0;ended=false;
         estimated_velocity={};estimated_acceleration={};
+        capture_active=false;capture_was_waiting=false;capture_elapsed=0;capture_plans=capture_quintics=0;
         terminal_ff_started_s=-1;
         waiting_for_input=false;paused_s=0;hold_count=0;resume_node_valid_=false;
         hold_index_=0;hold_started_s_=0;hold_start_v_={};hold_start_a_={};hold_position_={};
         jerk_limited_cycles=acceleration_limited_cycles=velocity_limited_cycles=reference_limited_cycles=0;
     }
     void brake(Reason why) noexcept {
+        capture_active=false;
         if(state!=Stopped&&state!=Fault) {
             if(waiting_for_input){paused_s+=hold_elapsed_s_;waiting_for_input=false;}
             state=Braking;if(reason==None)reason=why;
@@ -82,6 +68,7 @@ public:
         points_[point.index%window]=point;
         if(next_index==0){anchor_s=point.received_ns*1e-9;state=Buffering;}
         if(point.final){ended=true;final_index=point.index;}
+        capture_active=false;
         ++next_index;++consumed;return true;
     }
     void step(double now) noexcept {
@@ -175,6 +162,21 @@ public:
             ff_scale_derivative=ff_scale_derivative*end_scale-ff_scale*30*u*u*(1-u)*(1-u)/terminal_ff_time_s;
             ff_scale*=end_scale;
         }
+        bool use_capture=capture_enabled&&state!=Braking&&(capture_always||waiting_for_input||ended);
+        if(use_capture){
+            if(!capture_active||(waiting_for_input&&!capture_was_waiting)){
+                const double tolerance=(waiting_for_input||ended)?capture_tolerance:0;
+                for(unsigned j=0;j<axes;++j){
+                    if(!captures[j].plan({p[j],v[j],a[j]},reference[j],tolerance,limits,j)){
+                        brake(CaptureInfeasible);use_capture=false;break;
+                    }
+                    ++capture_plans;capture_quintics+=captures[j].polynomial;
+                }
+                if(use_capture){capture_elapsed=0;capture_active=true;}
+            }
+            if(use_capture)capture_elapsed+=dt;
+        }
+        capture_was_waiting=waiting_for_input;
         bool quiet=true,jlimited=false,alimited=false,vlimited=false;
         for(unsigned j=0;j<axes;++j) {
             const double jerk=limits.jerk[j];
@@ -184,6 +186,11 @@ public:
                 estimated_velocity[j]=reference_v[j]+(error+auxiliary*dt)*decay;
                 estimated_acceleration[j]=(estimated_acceleration[j]-bandwidth*auxiliary*dt)*decay;
             } else {estimated_velocity[j]=reference_v[j];estimated_acceleration[j]=reference_a[j];}
+            if(use_capture){
+                const auto s=captures[j].at(capture_elapsed);p[j]=s.p;v[j]=s.v;a[j]=s.a;
+                if(!std::isfinite(p[j])||p[j]<limits.pmin[j]||p[j]>limits.pmax[j]){state=Fault;reason=PositionLimit;}
+                continue;
+            }
             // Third-order critically damped tracking, with jerk as the control
             // input. Acceleration slewing after a second-order PD controller
             // adds unmodelled lag and can create a saturated limit cycle.
