@@ -1,4 +1,4 @@
-"""Loopback client for the timed Plan; hardware-selected A defaults, each point once."""
+"""Local or remote timed Plan client; fixed A, automatic task IDs, each point once."""
 import json
 import math
 import socket
@@ -18,11 +18,12 @@ def encode_target(stream_id,index,position_rad,final=False):
 
 
 class TimedJointClient:
-    def __init__(self,command_client=None):
+    def __init__(self,command_client=None,host='127.0.0.1',udp_port=10000):
         # Reuse an existing command channel when the host already controls the
         # SDK: its WebSocket listener serves one command connection at a time.
         self.owns_commands=command_client is None
-        self.commands=Client() if self.owns_commands else command_client
+        self.host=host;self.udp_port=udp_port
+        self.commands=Client(host=host) if self.owns_commands else command_client
         self.socket=socket.socket(socket.AF_INET,socket.SOCK_DGRAM)
         self.stream_id=None;self.index=0;self.ended=False;self.last_position_deg=None
 
@@ -52,7 +53,7 @@ class TimedJointClient:
     def send(self,position_rad,final=False):
         if self.stream_id is None or self.ended:raise RuntimeError('start a new stream before sending')
         values=list(position_rad);body=encode_target(self.stream_id,self.index,values,final)
-        self.socket.sendto(body,('127.0.0.1',10000))
+        self.socket.sendto(body,(self.host,self.udp_port))
         index=self.index;self.index+=1;self.ended=bool(final)
         self.last_position_deg=[float(q)*180/math.pi for q in values]
         return index

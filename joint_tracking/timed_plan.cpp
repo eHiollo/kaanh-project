@@ -7,6 +7,7 @@
 #include "fixed_a.hpp"
 #include "test_motion.hpp"
 #include <atomic>
+#include <cerrno>
 #include <cstring>
 #include <cstdlib>
 #include <dlfcn.h>
@@ -54,6 +55,7 @@ struct Service {
     std::array<std::atomic<bool>,axes> virtual_axes{};
     std::atomic<bool> all_virtual{true},any_virtual{true};
     std::atomic<unsigned> udp_port{10000};
+    std::string udp_bind_address="0.0.0.0";
     std::array<Point,queue_capacity> queue{};
     std::array<Cycle,trace_capacity> cycles{};
     std::array<Receipt,event_capacity> events{};
@@ -103,15 +105,20 @@ struct Service {
     }
     void start() {
         if(running.load())return;
-        fd=socket(AF_INET,SOCK_DGRAM,0);if(fd<0)throw std::runtime_error("timed UDP socket failed");
         // Port 0 is useful for the offline registration test. Field default is 10000.
         if(const char* port=std::getenv("TIMED_AJ_UDP_PORT")) {
             char* end=nullptr;const auto value=std::strtoul(port,&end,10);
             if(!*port||*end||value>65535)throw std::runtime_error("invalid TIMED_AJ_UDP_PORT");
             udp_port=static_cast<unsigned>(value);
         }
-        sockaddr_in address{};address.sin_family=AF_INET;address.sin_port=htons(udp_port.load());address.sin_addr.s_addr=htonl(INADDR_LOOPBACK);
-        if(bind(fd,reinterpret_cast<sockaddr*>(&address),sizeof(address))<0){close(fd);fd=-1;throw std::runtime_error("timed UDP port occupied; existing process untouched");}
+        if(const char* host=std::getenv("TIMED_AJ_BIND_ADDRESS"))udp_bind_address=host;
+        sockaddr_in address{};address.sin_family=AF_INET;address.sin_port=htons(udp_port.load());
+        if(inet_pton(AF_INET,udp_bind_address.c_str(),&address.sin_addr)!=1)throw std::runtime_error("invalid TIMED_AJ_BIND_ADDRESS: expected IPv4 address");
+        fd=socket(AF_INET,SOCK_DGRAM,0);if(fd<0)throw std::runtime_error("timed UDP socket failed");
+        if(bind(fd,reinterpret_cast<sockaddr*>(&address),sizeof(address))<0){
+            const auto reason=std::string(std::strerror(errno));close(fd);fd=-1;
+            throw std::runtime_error("timed UDP bind failed at "+udp_bind_address+":"+std::to_string(udp_port.load())+": "+reason+"; existing process untouched");
+        }
         socklen_t length=sizeof(address);if(getsockname(fd,reinterpret_cast<sockaddr*>(&address),&length)==0)udp_port=ntohs(address.sin_port);
         for(auto& row:cycles)row.ns=0;
         running=true;worker=std::thread([this]{receive_loop();});
@@ -124,7 +131,7 @@ struct Service {
         Json flags=Json::array();for(const auto& flag:virtual_axes)flags.push_back(flag.load());
         Json vmin=Json::array(),vmax=Json::array(),amin=Json::array(),amax=Json::array(),jmax=Json::array();
         for(unsigned j=0;j<axes;++j){vmin.push_back(cfg_vmin[j].load()/fixed_a::rad);vmax.push_back(cfg_vmax[j].load()/fixed_a::rad);amin.push_back(cfg_amin[j].load()/fixed_a::rad);amax.push_back(cfg_amax[j].load()/fixed_a::rad);jmax.push_back(cfg_jmax[j].load()/fixed_a::rad);}
-        return Json{{"ret_code",0},{"implementation","joint_tracking.TimedAj"},{"udp_port",udp_port.load()},
+        return Json{{"ret_code",0},{"implementation","joint_tracking.TimedAj"},{"udp_port",udp_port.load()},{"udp_bind_address",udp_bind_address},
             {"parameter_policy",cfg_locked.load()?"fixed_A":"test_or_init"},
             {"gap_policy",cfg_locked.load()?"hold_and_resume":"brake"},
             {"waiting_for_input",waiting_for_input.load()},{"hold_transition",hold_transition.load()},

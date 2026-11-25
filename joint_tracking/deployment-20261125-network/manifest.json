@@ -1,0 +1,32 @@
+{
+  "created_utc": "2026-11-25T08:04:44.731649+00:00",
+  "parent_commit": "c0633e8746f909ff2d13dc191df197a287660d54",
+  "default_listener": "0.0.0.0:10000/UDP",
+  "optional_override": "TIMED_AJ_BIND_ADDRESS=IPv4",
+  "status_field": "udp_bind_address",
+  "verified_local_interface": "192.168.0.150",
+  "probe": "mocked SDK init; ephemeral port; invalid JSON protocol probe addressed to non-loopback interface IP incremented receiver rejection counter; no plan started",
+  "checks": {
+    "ctest": "9/9 passed",
+    "python": "15/15 passed with remote client endpoints mocked",
+    "dynamic_dependencies": "all resolved",
+    "binary_identical_to_build": true
+  },
+  "remote_host_end_to_end_verified": false,
+  "controller_restarted": false,
+  "robot_commands_sent": false,
+  "user_xml_unchanged": true,
+  "files_sha256": {
+    "joint_tracking/timed_plan.cpp": "adbce5bc1dce11c2738d5af407c46ef58e8da962ef36219e0ef635d693d2ec48",
+    "joint_tracking/client.py": "695707ff050229d38e1ee11d368d56c9adac50b514c96458f9aa03c38d1ff4e9",
+    "joint_tracking/timed_client.py": "09827fa76c33d58a575ccf308c2ffa9129d7e3cdb6297be308a8c44acc7c2706",
+    "joint_tracking/timed_registration_test.cpp": "43ca7789ada07e5bad0934675e0543c11c3e95a1a987299479689e0d7301d125",
+    "joint_tracking/test_tracking.py": "2c2fc9c52b4e1938b721f7feeffe90a9b1f62beaec8c033c677c8189a9f2a865",
+    "joint_tracking/CMakeLists.txt": "969beacc485041e566d4673f60f365586fa95823617d1b42c08030887f276068",
+    "joint_tracking/libtimed_aj_plan.so": "a131ac2a0ddb4e16f5e2c711d5ae7013f2fdf4736aaa24213252f5b3b521438a",
+    "joint_tracking/timed_aj_upstream_protocol.zip": "fb0e659cacb7e6cef4d64535862eb3d4675c8951a4d366fd0a08c00770233819",
+    "joint_tracking/FluxVLA新版接入协议.txt": "6141e00762111693840e9b0dd7527f6b349dafb4413d5deb65b893071e6808e3",
+    "joint_tracking/deployment-20261125-network/ctest.log": "9390e15a5c2b66107edd7c8acbfc6b2fa187b90c4949a2f183c29cd0e0596caa",
+    "joint_tracking/deployment-20261125-network/ctest-details.log": "8598ef847c8d5e41ad568443c9d42d8036f067f751ea5ead871b5487a17a4075"
+  }
+}

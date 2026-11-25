@@ -1,4 +1,4 @@
-"""Loopback-only ARIS interfaces. Long plans use a separate reply socket."""
+"""ARIS interfaces with a configurable host and a separate long-Plan reply socket."""
 import json
 import queue
 import socket
@@ -21,8 +21,9 @@ def decode(raw):
 
 
 class Client:
-    def __init__(self,port=5867):
-        self.ws=websocket.create_connection(f'ws://127.0.0.1:{port}',timeout=5,http_proxy_host=None)
+    def __init__(self,port=5867,host='127.0.0.1',plan_port=5888):
+        self.host=host;self.plan_port=plan_port
+        self.ws=websocket.create_connection(f'ws://{host}:{port}',timeout=5,http_proxy_host=None)
         self.seq=0
         self.commands=[]
         self.plan_ws=None
@@ -42,7 +43,7 @@ class Client:
         # Follower command responds only on completion. Keeping its replies on
         # 5888 prevents its late result from being mistaken for a GET/stop ACK.
         if self.plan_ws is None:
-            self.plan_ws=websocket.create_connection('ws://127.0.0.1:5888',timeout=5,http_proxy_host=None)
+            self.plan_ws=websocket.create_connection(f'ws://{self.host}:{self.plan_port}',timeout=5,http_proxy_host=None)
             self.plan_ws.settimeout(None)
             self.plan_thread=threading.Thread(target=self._read_plans,daemon=True)
             self.plan_thread.start()

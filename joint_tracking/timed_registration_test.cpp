@@ -8,6 +8,13 @@
 #include <fstream>
 #include <iostream>
 #include <stdexcept>
+#include <arpa/inet.h>
+#include <ifaddrs.h>
+#include <net/if.h>
+#include <sys/socket.h>
+#include <unistd.h>
+#include <thread>
+#include <chrono>
 using Json=nlohmann::json;
 void require(bool condition,const char* message){if(!condition)throw std::runtime_error(message);}
 int main(int argc,char** argv){try{
@@ -66,6 +73,31 @@ int main(int argc,char** argv){try{
     auto* shell=dynamic_cast<kaanh::middleware::Shell*>(&cs.middleWare());require(shell,"SDK shell missing");
     auto command=[&](const char* text){Json result;static_cast<aris::server::MiddleWare*>(shell)->executeCmd(text,[&](std::string reply){result=Json::parse(reply);},nullptr);return result;};
     auto status=command("taj_status");require(status["implementation"]=="joint_tracking.TimedAj","middleware status not intercepted");
+    require(status["udp_bind_address"]==(scenario=="network"?"0.0.0.0":"127.0.0.1"),"UDP listener address differs from configuration");
+    if(scenario=="network"){
+        // Probe only this mocked-init instance's ephemeral socket, never UDP10000.
+        ifaddrs* addresses=nullptr;require(getifaddrs(&addresses)==0,"cannot enumerate local IPv4 addresses");
+        sockaddr_in destination{};bool found=false;
+        for(auto* a=addresses;a;a=a->ifa_next)if(a->ifa_addr&&a->ifa_addr->sa_family==AF_INET&&(a->ifa_flags&IFF_UP)&&!(a->ifa_flags&IFF_LOOPBACK)){
+            destination=*reinterpret_cast<sockaddr_in*>(a->ifa_addr);found=true;break;}
+        freeifaddrs(addresses);
+        if(found){
+            destination.sin_port=htons(status["udp_port"].get<unsigned>());
+            require(destination.sin_port!=htons(10000),"network probe must use isolated ephemeral port");
+            const auto before=status["rejected"].get<unsigned>();
+            const int probe=socket(AF_INET,SOCK_DGRAM,0);require(probe>=0,"probe socket failed");
+            const char body[]="{\"network_probe\":true}";
+            const auto sent=sendto(probe,body,sizeof(body)-1,0,reinterpret_cast<sockaddr*>(&destination),sizeof(destination));close(probe);
+            require(sent==sizeof(body)-1,"non-loopback UDP send failed");
+            bool received=false;for(unsigned n=0;n<100;++n){
+                if(command("taj_status")["rejected"].get<unsigned>()>before){received=true;break;}
+                std::this_thread::sleep_for(std::chrono::milliseconds(2));
+            }
+            require(received,"wildcard listener did not receive packet addressed to local network interface");
+            char host[INET_ADDRSTRLEN]{};inet_ntop(AF_INET,&destination.sin_addr,host,sizeof(host));
+            std::cout<<"PASS UDP received through network address "<<host<<" at isolated port; inactive probe rejected, no motion\n";
+        }else std::cout<<"SKIP non-loopback probe: no active IPv4 network interface\n";
+    }
     require(status["parameter_policy"]=="fixed_A"&&status["motion_limits"]["source"]=="fixed_A","fixed limits not visible");
     require(status["gap_policy"]=="hold_and_resume"&&!status["waiting_for_input"].get<bool>()&&!status["final_reference_reached"].get<bool>(),"hold/resume capability/state missing");
     for(unsigned j=0;j<12;++j){

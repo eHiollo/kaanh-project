@@ -81,6 +81,18 @@ queue_depth=0正常，不能据此判断任务结束。
       # 普通点 robot.send(q12)，整段最后一点 robot.send(q12, final=True)。
       # with正常退出先等最终命令收敛再停止；异常退出请求停止。
 客户端与SDK命令连接需要适配现有共享连接管理，长Plan异步回复不能混进GET回复。
-现有参考客户端、控制器接收入口仍为127.0.0.1，外部网卡入口本次未改。
-跨电脑实机联调仍需开放网卡监听或实际转发；不能宣称192.168.0.150:10000已可达。
+对外网络入口已实现：控制器默认监听0.0.0.0:10000，含192.168.0.150网卡与本机回环。
+部署后必须重启kaanhbin才加载新库；本次未自动重启现场进程。
+用taj_status核对udp_bind_address="0.0.0.0"、udp_port=10000；绑定特定网卡时也可报告其IPv4。
+可选启动环境变量TIMED_AJ_BIND_ADDRESS指定IPv4，例如192.168.0.150；默认无需设置。
+参考TimedJointClient现支持host与udp_port，命令Client支持host/port/plan_port：
+  TimedJointClient(command_client=existing_client, host="192.168.0.150", udp_port=10000)
+existing_client须复用已有共享命令连接，且满足command/state/start_plan方法约定；不要抢占在用连接。
+若使用独立参考Client，可设Client(host="192.168.0.150",port=5999,plan_port=5888)。
+上游已有udp_host/udp_port配置时，填192.168.0.150与10000；确认新进程监听与实际网络收包后，
+再将上游自身的network_ready置True。该标记不是控制器开关。
+UDP目标没有逐包回执；空闲时可发不含目标的{"network_probe":true}，
+查询taj_status.rejected是否增加以验证收包，不需要使能或启动运动。
+本机测试已使用假SDK初始化，在独立临时端口向真实网卡IP发无效探测包并验证接收，
+不等同于已验证另一台FluxVLA电脑的路由/防火墙或已完成实机运动。
 无限首点等待不占用动作记录缓冲；实际播放及块间保持仍使用有界日志缓冲。

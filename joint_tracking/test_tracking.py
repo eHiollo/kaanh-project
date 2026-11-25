@@ -8,7 +8,7 @@ from unittest.mock import patch
 import xml.etree.ElementTree as ET
 import numpy as np
 from analyze import errors, first_sustained, analytic_limits
-from client import packet
+from client import packet, Client
 from prepare import ROOT,prepare,validate,check_ports
 from trajectory import load,build
 from timed_client import encode_target, TimedJointClient
@@ -16,6 +16,24 @@ from unittest.mock import Mock
 
 
 class TrackingTests(unittest.TestCase):
+    def test_remote_target_host_without_robot_connection(self):
+        commands=Mock()
+        with patch('timed_client.socket.socket') as create:
+            robot=TimedJointClient(command_client=commands,host='192.168.0.150',udp_port=10000)
+            robot.stream_id=9;robot.send([.1]*12)
+            body,destination=create.return_value.sendto.call_args.args
+            self.assertEqual(destination,('192.168.0.150',10000))
+            self.assertEqual(json.loads(body)['position_rad'],[.1]*12)
+            self.assertEqual(commands.mock_calls,[])
+
+    def test_remote_command_and_plan_hosts_without_network(self):
+        with patch('client.websocket.create_connection') as connect,patch('client.threading.Thread'):
+            c=Client(port=5999,host='192.168.0.150',plan_port=5888)
+            c.start_plan('timed_aj')
+            self.assertEqual([call.args[0] for call in connect.call_args_list],
+                             ['ws://192.168.0.150:5999','ws://192.168.0.150:5888'])
+            c.close()
+
     def test_upstream_start_uses_hardware_selected_A(self):
         commands=Mock()
         commands.command.side_effect=[dict(active=False,stream_id=8),dict(active=True,ready=True,stream_id=9)]

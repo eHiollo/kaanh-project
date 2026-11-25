@@ -37,10 +37,14 @@ target_link_libraries(timed_registration_test PRIVATE
  /usr/kaanhcode/kaanhcode-2.0.0/lib/release/libkaanhcode_lib.so dl)
 target_link_options(timed_registration_test PRIVATE -Wl,--disable-new-dtags)
 set_target_properties(timed_registration_test PROPERTIES BUILD_RPATH "/opt/etherlab/lib;/usr/kaanhbot/kaanhbot-2.5.10.6/lib/release;/usr/kaanh/kaanh-2.5.10.6/lib/release;/usr/aris/aris-2.5.10.6/lib/release;/usr/kaanhcode/kaanhcode-2.0.0/lib/release")
-foreach(scenario real virtual period tampered)
+foreach(scenario real virtual period tampered network)
+ set(timed_test_bind "127.0.0.1")
+ if(scenario STREQUAL "network")
+  set(timed_test_bind "0.0.0.0")
+ endif()
  add_test(NAME timed_registration_${scenario} COMMAND ${CMAKE_COMMAND} -E env
   "LD_PRELOAD=$<TARGET_FILE:timed_aj_plan>:${CMAKE_CURRENT_SOURCE_DIR}/../startup_login/libkaanh_startup_login.so:$<TARGET_FILE:timed_offline_init>"
-  "KAANH_STARTUP_AUTO_LOGIN=0" "TIMED_AJ_UDP_PORT=0" "TIMED_AJ_RECORD_DIR=${CMAKE_CURRENT_BINARY_DIR}"
+  "KAANH_STARTUP_AUTO_LOGIN=0" "TIMED_AJ_UDP_PORT=0" "TIMED_AJ_BIND_ADDRESS=${timed_test_bind}" "TIMED_AJ_RECORD_DIR=${CMAKE_CURRENT_BINARY_DIR}"
   $<TARGET_FILE:timed_registration_test> ${CMAKE_CURRENT_SOURCE_DIR}/../kaanh.xml ${scenario})
  set_tests_properties(timed_registration_${scenario} PROPERTIES TIMEOUT 20)
 endforeach()

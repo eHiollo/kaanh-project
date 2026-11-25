@@ -69,7 +69,8 @@ kaanh.xml的PlanPoolObject明确注册joint_tracking.TimedAj、TimedAjTest、Tim
 kaanhbin加载 joint_tracking/libtimed_aj_plan.so 后再加载现有登录/生产记录库。
 14个EtherCAT从站现场配置本来就全部为false，未修改标定或轴映射；
 Modbus夹爪仍为虚拟，本轮关节测试不使用夹爪IO。
-库现在接受真实轴；默认只绑定127.0.0.1:10000，不因启动或收包而自动使能。
+库接受真实轴，默认绑定0.0.0.0:10000，可通过控制器网卡IP接入；不自动使能。
+可用TIMED_AJ_BIND_ADDRESS指定IPv4，taj_status中的udp_bind_address显示实际配置。
 注册测试只解析真实XML并用离线替身接管SDK init，未初始化总线或运行现场控制器。
 
 记录
