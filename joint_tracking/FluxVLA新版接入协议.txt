@@ -1,0 +1,129 @@
+发给 FluxVLA 适配 AI：timed_aj 当前接入协议
+=========================================
+
+这是已实现接口的接入约定，不是下游优化需求。仅适配上游，不重做跟踪器。
+已通过的30Hz单发、选轴及执行测试保留；新增下面的协议与状态适配即可。
+本次没有改控制代码。先离线适配，不需要SSH登录机器人才能开展工作。
+
+1. 网络条件与参考客户端
+---------------------
+当前下游Service.start()只绑定127.0.0.1:10000/UDP，尚未开放网卡监听。
+外部主机发送到192.168.0.150:10000目前不能直达；需要下游支持网卡监听
+或本机转发后再做实机联调。这是网络入口待办，不是协议未定义。
+没有现成TIMED_AJ_HOST/BIND环境变量，不要假设加环境变量就能开放监听。
+
+参考客户端：joint_tracking/timed_client.py，依赖同目录client.py。
+当前客户端地址同样写死127.0.0.1，不能当作已支持host参数的远程客户端直接调用。
+它可作为start/send/wait/stop的行为参考；上游可复用自己的现有命令连接管理。
+UDP10000使用普通JSON；WebSocket命令仍使用现有ARIS二进制封装。
+参考客户端默认5867即时命令、5888长期Plan；FluxVLA应协调现有5999等端口
+和共享连接所有权，不可抢占已在用的连接，也不可把Plan回复与GET回复混在一起。
+
+2. 启动命令（默认实机选定A）
+---------------------------
+先确认SDK GET中的机器人为Manual/Enabled/Normal/Stopped，完成任务自身初始衔接。
+manual_en用于手动使能；测试包timed_aj_init不是任意任务通用初始姿态命令。
+查询taj_status，N=当前stream_id+1。不得重用旧流号。
+
+最简命令：
+  timed_aj --stream_id=N
+
+等价的完整A参数：
+  timed_aj --stream_id=N --input_dt=0.033333333333333333 --delay=0.040 --lookahead=1 --omega=25 --jerk=5000 --velocity_ff=0.8 --acceleration_ff=0 --velocity_bandwidth=3 --terminal_ff_time=0.040 --startup_ff_time=0
+
+N替换成实际正整数。此命令必须异步启动，不等其结束回复再发送目标。
+查询taj_status，直到stream_id=N且active/ready/accepting均true，再开始发点。
+启动后2秒内需要首点。首点每轴距离当前命令位置不超过0.035rad，超过会制动。
+timed_aj没有preset参数；timed_aj_test是内部回放，不能用于上游接入。
+
+3. UDP目标
+----------
+每个目标为一个UTF-8 JSON数据报，无ARIS头、无尾部NUL要求：
+  {"stream_id":N,"index":i,"position_rad":[十二个实际数值],"final":false}
+
+stream_id/index为JSON非负整数，stream_id须>0；index从0连续递增。
+position_rad长度严格12：物理右臂ee0六轴，然后物理左臂ee1六轴。
+位置为绝对弧度rad，不是角度deg，不是增量；不含夹爪。
+FluxVLA原14维row映射：
+  q12 = [float(row[j]) for j in [7,8,9,10,11,12,0,1,2,3,4,5]]
+若上游已完成此映射，直接发送结果，避免再次重排。
+
+固定30Hz，每点仅一次。不转换为角度，不调用原send_joints()的旧ARIS封装。
+接收时不做TG重规划；下游4ms插补和受限跟踪，模型时间=index/30，不逐包重建时钟。
+40ms缓冲包含单点前瞻，约余6.7ms调度裕量，不代表容忍40ms断流。
+
+final表示整个流最后一点，不是普通动作块的结束标志。
+连续块共用N和递增index，例如0..19、20..39；普通块尾仍false。
+不在普通块尾等待到位或stop/start；只有真正结束的最后一点才true。
+只发送已选择执行点，不把未选预测尾部作为运动指令发送。
+若业务要求每块到位后才进行下次观测/推理，则每块是独立流，允许等待和新流重启，
+但这种业务过程有块间停顿，不应伪称连续块。
+
+4. 状态查询：GET与taj_status分开
+------------------------------
+没有在SDK GET中新增finished、playback_done、buffer_empty或settled字段。
+GET仍用于机器人健康、使能、motor_pos/actual_pos及robot_msg.motion等原字段。
+跟踪专用状态通过独立命令taj_status获取，响应JSON顶层直接是这些字段，
+不是放进ret_context里；不要用原生follower_active/Axis判定自定义Plan是否运行。
+
+主要顶层字段：
+  ret_code=0，implementation="joint_tracking.TimedAj"，input_source="udp"
+  stream_id、active、ready、accepting、state、reason、stop_requested
+  received、consumed、queue_depth、model_s、parameters
+
+状态state：0等首点，1缓冲，2跟踪，3末点保持，4制动，5停止，6故障。
+原因reason：0正常，1主动停止，2断流/前瞻不足，3丢号，4队列/窗口满，
+5位置越限，6初始不匹配，7输入无效，8等待超时。
+
+判据：
+  a. 可开始发送：本流active=true、ready=true、accepting=true、reason=0。
+  b. 参考播放进入末点：本流state=3、reason=0，consumed=本流发送总点数。
+     这只是进入最终参考保持，仍可能在收敛，不能直接宣布实际到位。
+  c. 缓冲不足导致中止：reason=2，随后state=4/5；reason=3为丢号中止。
+     queue_depth=0只是接收队列被RT取空，正常跟踪时经常如此，不代表轨迹耗尽。
+     received/consumed只表示接收/进入参考窗口，不表示轴已执行到对应点。
+  d. final已接收：accepting=false属于预期，不等同于断流或停稳。
+  e. 命令目标已收敛：参考客户端在(b)基础上，检查GET的motor_pos与末点
+     每轴误差≤0.3°、相邻样本位置差估计速度≤0.5°/s，持续40ms，约20ms轮询。
+     GET位置单位与映射沿用现场配置，须展平/对应到同一十二轴；客户端比较时用deg。
+     这是命令收敛判据，不是实际编码器到位证明。业务实机到位要求用已有有效反馈判据。
+  f. 释放本流：满足收敛/业务完成判据后发taj_stop，等待本流active=false
+     且GET.robot_msg.motion="Stopped"。taj_stop ACK只代表停止请求已提交。
+     主动停止后reason=1是预期值；不要要求正常主动停流后reason仍为0。
+
+外部timed_aj收到final后保持末点，不会像timed_aj_test一样自动结束Plan。
+末点刚发完就stop/close会提前制动，可能截断尚在缓冲内的轨迹。
+显式客户端顺序为send(final=True) -> wait_finished() -> stop()；
+with语法正常退出已做等待再停止。超时/故障必须报错，不按成功处理。
+中止后迟到包不恢复；等Stopped、完成首点衔接、新流号、index=0后才能重启。
+
+5. 参数归属：停止上游自动覆写
+----------------------------
+下游管理：A参数、40ms缓冲、4ms插补、jerk上限、按电机有效V/A上限取90%的跟踪限制。
+现场控制器配置管理：电机位置/速度/加速度上限及操作模式，不由推理程序每次启动重写。
+上游管理：选执行点、30Hz时轴、每点一次、轴映射、流号/点号/final、状态和异常处理。
+
+上游应停止新链路中的旧follower vel_percent=12%及其他自动写12%倍率逻辑，
+也不要自行改成100%来尝试补偿延迟。timed_aj没有vel_percent参数，
+自有Engine按固定index/30时间轴运行，不读取旧follower的vel_percent。
+SDK全局手动倍率的独立保护作用未由这段代码重新定义；保留现场操作者的控制权限。
+
+上游也应停止每次启动/回初始时自动ensure_motor_acceleration等改写，
+包括250/375/1000°/s²；本次已测现场电机基准为250°/s²，
+下游取90%得到225°/s²。250是电机配置，不是需要额外再乘或重写的上游动作参数。
+如果现场已经是250，就保留250；不是要求把电机参数改成225。
+如果发现不是250或其他上限与预期不同，报告配置不一致，勿静默改写。
+不要通过旧start_follower初始化路径覆盖参数，亦不要删除健康/新鲜度/所有权检查。
+
+6. 文件位置与交付范围
+-------------------
+控制器项目根：/home/kaanh/Desktop/kaanh-project
+  joint_tracking/FluxVLA新版接入协议.txt（本文件）
+  joint_tracking/timed_client.py（本机参考客户端，不是已开通外部地址的客户端）
+  joint_tracking/client.py（参考命令封装）
+  joint_tracking/timed_plan.cpp（实际协议与taj_status实现）
+
+FluxVLA已克隆到build/reference-FluxVLA，inference_1118分支。
+优先适配LiveDevices.start/check/send/stop、A10DualOperator的重复发送与块尾等待路径，
+及共享连接层的自定义Plan状态识别；保留已有121项测试，再补协议/状态测试。
+只适配上游，不重做下游；网络入口和实机联调状态必须明确记录，不能虚报可直连。

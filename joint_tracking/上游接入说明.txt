@@ -148,7 +148,7 @@ received是接收点数；consumed是进入实时参考窗口的点数，不等�
 queue_depth是接收队列深度，常为0；4ms实时环及时取走数据时不代表没有40ms缓冲。
 state：0等首点、1缓冲、2跟踪、3末点保持、4制动、5停止、6故障。
 reason：0无异常、1主动停止、2下溢断流、3丢号、4队列/窗口满、5位置越限、
-6初始姿态不匹配、7输入无效、8等待超时。首点超2°当前实际返回7(InvalidInput)。
+6初始姿态不匹配、7输入无效、8等待超时。首点超0.035rad当前返回6(InitialMismatch)。
 parameters可核对是否是A；raw actualPos专用记录不改变生产记录器PDO有效性定义。
 日志仍在log/joint_tracking/<启动时间-PID>/，每流一套events/cycles/status文件。
 
