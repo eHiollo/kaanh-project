@@ -1,4 +1,4 @@
-"""Loopback client for the virtual-only timed Plan. Each send call emits once."""
+"""Loopback client for the timed Plan; hardware-selected A defaults, each point once."""
 import json
 import math
 import socket
@@ -29,7 +29,7 @@ class TimedJointClient:
     def status(self):
         return self.commands.command('taj_status')
 
-    def start(self,delay=.04,omega=30,jerk_deg_s3=5000,lookahead=1,velocity_ff=0,acceleration_ff=0,velocity_bandwidth_hz=0,terminal_ff_time_s=0,startup_ff_time_s=0):
+    def start(self,delay=.04,omega=25,jerk_deg_s3=5000,lookahead=1,velocity_ff=.8,acceleration_ff=0,velocity_bandwidth_hz=3,terminal_ff_time_s=.04,startup_ff_time_s=0):
         status=self.status()
         if status['active']:raise RuntimeError('another timed stream is active')
         robot=self.commands.state()['robot_msg']

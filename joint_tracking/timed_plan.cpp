@@ -43,7 +43,7 @@ struct Service {
     std::atomic<double> model_s{-1};
     std::atomic<unsigned> input_mode{0},input_points{0};
     std::atomic<double> input_scale{1};
-    std::atomic<double> cfg_omega{30},cfg_vf{0},cfg_af{0},cfg_bandwidth{0},cfg_terminal{0},cfg_startup{0},cfg_delay{.04},cfg_jerk{5000};
+    std::atomic<double> cfg_omega{25},cfg_vf{.8},cfg_af{0},cfg_bandwidth{3},cfg_terminal{.04},cfg_startup{0},cfg_delay{.04},cfg_jerk{5000};
     std::array<std::atomic<bool>,axes> virtual_axes{};
     std::atomic<bool> all_virtual{true},any_virtual{true};
     std::atomic<unsigned> udp_port{10000};
@@ -145,7 +145,7 @@ protected:
 public:
     TimedAj() {
         setName("timed_aj");
-        aris::core::fromXmlString(command(),R"(<Command name="timed_aj"><GroupParam name="options"><Param name="stream_id" default="1"/><Param name="input_dt" default="0.033333333333333333"/><Param name="delay" default="0.040"/><Param name="lookahead" default="1"/><Param name="omega" default="30"/><Param name="jerk" default="5000"/><Param name="velocity_ff" default="0"/><Param name="acceleration_ff" default="0"/><Param name="velocity_bandwidth" default="0"/><Param name="terminal_ff_time" default="0"/><Param name="startup_ff_time" default="0"/></GroupParam></Command>)");
+        aris::core::fromXmlString(command(),R"(<Command name="timed_aj"><GroupParam name="options"><Param name="stream_id" default="1"/><Param name="input_dt" default="0.033333333333333333"/><Param name="delay" default="0.040"/><Param name="lookahead" default="1"/><Param name="omega" default="25"/><Param name="jerk" default="5000"/><Param name="velocity_ff" default="0.8"/><Param name="acceleration_ff" default="0"/><Param name="velocity_bandwidth" default="3"/><Param name="terminal_ff_time" default="0.040"/><Param name="startup_ff_time" default="0"/></GroupParam></Command>)");
     }
     void prepareNrt() override {
         const auto id=uint64Param("stream_id"),lookahead=uint64Param("lookahead");
@@ -205,7 +205,7 @@ class TimedAjTest:public aris::core::CloneObject<TimedAjTest,TimedAj>{
 public:
     TimedAjTest(){
         setName("timed_aj_test");
-        aris::core::fromXmlString(command(),R"(<Command name="timed_aj_test"><GroupParam name="options"><Param name="preset" default="B"/></GroupParam></Command>)");
+        aris::core::fromXmlString(command(),R"(<Command name="timed_aj_test"><GroupParam name="options"><Param name="preset" default="A"/></GroupParam></Command>)");
     }
     void prepareNrt()override{
         requireReady();const auto preset=stringParam("preset");

@@ -1,0 +1,59 @@
+{
+  "created_utc": "2026-11-25T06:41:20.288696+00:00",
+  "parent_commit": "477083995720ffb4851c6305e2973e1eaf9a1ad0",
+  "selected_profile": "A",
+  "defaults": {
+    "input_dt_s": 0.03333333333333333,
+    "delay_s": 0.04,
+    "lookahead": 1,
+    "omega": 25,
+    "velocity_ff": 0.8,
+    "acceleration_ff": 0,
+    "velocity_bandwidth_hz": 3,
+    "terminal_ff_time_s": 0.04,
+    "startup_ff_time_s": 0,
+    "jerk_deg_s3": 5000
+  },
+  "changed_entry_points": [
+    "timed_aj XML and constructor defaults",
+    "timed_aj_test XML and constructor default",
+    "TimedJointClient.start()"
+  ],
+  "unchanged": [
+    "Engine baseline defaults",
+    "historical replay defaults and results",
+    "init trajectory parameters",
+    "30Hz model clock",
+    "40ms buffer",
+    "single-send input",
+    "axis mapping",
+    "motor velocity/acceleration/jerk limits"
+  ],
+  "checks": {
+    "build": "passed",
+    "ctest": "5/5 passed, SDK initialization mocked, no bus initialization",
+    "python_unittest": "12/12 passed, no controller command connection",
+    "launcher": "7/7 passed with fake controller",
+    "dynamic_dependencies": "all resolved",
+    "deployment_byte_identical_to_build": true,
+    "user_xml_changes_preserved": true
+  },
+  "controller_restarted": false,
+  "robot_commands_sent": false,
+  "xml_worktree_sha256": "4f546f0c9d35adebae26fc5e377d73aeedf007c125a77238fd514fac02086735",
+  "xml_staged_defaults_only_sha256": "75c6ab0023b42c0a428b06d9d9400ea35f70403fd76d357d9ed7a16dc00197ea",
+  "files_sha256": {
+    "joint_tracking/timed_plan.cpp": "f99c8089fa66bd74585140efdd1594e32e6703a4c35de78e3d149248b401591f",
+    "joint_tracking/timed_client.py": "a78d8c58ec714aa2996e8d85b58431a63c617c8d4fcb7f9d2c5286b9c3c03db2",
+    "joint_tracking/timed_core.hpp": "9ab16718e6041a41082121b44fda0499e586856a36434b6eeefc9743bb4c5ec6",
+    "joint_tracking/timed_registration_test.cpp": "2bc8661848c288b448d84468a4fef44d3ee340e3f843d4a71707b3f06cad252a",
+    "joint_tracking/test_tracking.py": "8d100e02d58d89f178bdd3e96ad581a04137201eddd48c836c89381a976f159b",
+    "joint_tracking/compare_live.py": "d5dc9e2c73c3e443e09384b5445e93ec259a2aa2cc84d990f37fb8f8df8d5261",
+    "joint_tracking/libtimed_aj_plan.so": "60c3826fce126f8bdd589ba07c686601d750c906d5cba217fbacc13d1896c363",
+    "joint_tracking/deployment-20261125-default-A/ctest.log": "cb7d231b7497309090d2baa7cd493dd895c8ba0e6b46976fcbd7722fa8848e00",
+    "joint_tracking/deployment-20261125-default-A/metrics.json": "3cc0e81e11c079e825e3ebf6e9b644e90f6eb206fe7a40af25240ed9cb1a06c4",
+    "joint_tracking/deployment-20261125-default-A/tested-inputs.json": "2eb7b73adba5b2aa5bb05aa0c60f9fef67bece60f0dedecc57cfafae2d49752a",
+    "joint_tracking/deployment-20261125-default-A/tested-records.tar.gz": "1730c816debc856ab6d1ec05e602064572e475f6ae24d66039652dad370e445b",
+    "joint_tracking/deployment-20261125-default-A/选择说明.txt": "23abc6a13a31efea72b883287da039a0a64d092b6f09a7286bc3e229c6e4f081"
+  }
+}

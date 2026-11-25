@@ -1,0 +1,85 @@
+Start testing: Nov 25 14:40 CST
+----------------------------------------------------------
+1/5 Testing: timed_core
+1/5 Test: timed_core
+Command: "/home/kaanh/Desktop/kaanh-project/build/joint-tracking/timed_core_test"
+Directory: /home/kaanh/Desktop/kaanh-project/build/joint-tracking
+"timed_core" start time: Nov 25 14:40 CST
+Output:
+----------------------------------------------------------
+timed core: boundaries, 200 single-send points, no RT allocations, limits, gap/underrun/stop passed
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"timed_core" end time: Nov 25 14:40 CST
+"timed_core" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/5 Testing: timed_registration_real
+2/5 Test: timed_registration_real
+Command: "/usr/bin/cmake" "-E" "env" "LD_PRELOAD=/home/kaanh/Desktop/kaanh-project/build/joint-tracking/libtimed_aj_plan.so:/home/kaanh/Desktop/kaanh-project/joint_tracking/../startup_login/libkaanh_startup_login.so:/home/kaanh/Desktop/kaanh-project/build/joint-tracking/libtimed_offline_init.so" "KAANH_STARTUP_AUTO_LOGIN=0" "TIMED_AJ_UDP_PORT=0" "TIMED_AJ_RECORD_DIR=/home/kaanh/Desktop/kaanh-project/build/joint-tracking" "/home/kaanh/Desktop/kaanh-project/build/joint-tracking/timed_registration_test" "/home/kaanh/Desktop/kaanh-project/joint_tracking/../kaanh.xml" "real"
+Directory: /home/kaanh/Desktop/kaanh-project/build/joint-tracking
+"timed_registration_real" start time: Nov 25 14:40 CST
+Output:
+----------------------------------------------------------
+[runtime_recorder] 5999 ready; send record_start to record, heartbeat every 1 second; recording is off.
+PASS real: SDK Plan command, new parameters, middleware status/stop, repeated init, no active motion
+<end of output>
+Test time =   0.37 sec
+----------------------------------------------------------
+Test Passed.
+"timed_registration_real" end time: Nov 25 14:40 CST
+"timed_registration_real" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/5 Testing: timed_registration_virtual
+3/5 Test: timed_registration_virtual
+Command: "/usr/bin/cmake" "-E" "env" "LD_PRELOAD=/home/kaanh/Desktop/kaanh-project/build/joint-tracking/libtimed_aj_plan.so:/home/kaanh/Desktop/kaanh-project/joint_tracking/../startup_login/libkaanh_startup_login.so:/home/kaanh/Desktop/kaanh-project/build/joint-tracking/libtimed_offline_init.so" "KAANH_STARTUP_AUTO_LOGIN=0" "TIMED_AJ_UDP_PORT=0" "TIMED_AJ_RECORD_DIR=/home/kaanh/Desktop/kaanh-project/build/joint-tracking" "/home/kaanh/Desktop/kaanh-project/build/joint-tracking/timed_registration_test" "/home/kaanh/Desktop/kaanh-project/joint_tracking/../kaanh.xml" "virtual"
+Directory: /home/kaanh/Desktop/kaanh-project/build/joint-tracking
+"timed_registration_virtual" start time: Nov 25 14:40 CST
+Output:
+----------------------------------------------------------
+[runtime_recorder] 5999 ready; send record_start to record, heartbeat every 1 second; recording is off.
+PASS virtual: SDK Plan command, new parameters, middleware status/stop, repeated init, no active motion
+<end of output>
+Test time =   0.28 sec
+----------------------------------------------------------
+Test Passed.
+"timed_registration_virtual" end time: Nov 25 14:40 CST
+"timed_registration_virtual" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/5 Testing: timed_registration_period
+4/5 Test: timed_registration_period
+Command: "/usr/bin/cmake" "-E" "env" "LD_PRELOAD=/home/kaanh/Desktop/kaanh-project/build/joint-tracking/libtimed_aj_plan.so:/home/kaanh/Desktop/kaanh-project/joint_tracking/../startup_login/libkaanh_startup_login.so:/home/kaanh/Desktop/kaanh-project/build/joint-tracking/libtimed_offline_init.so" "KAANH_STARTUP_AUTO_LOGIN=0" "TIMED_AJ_UDP_PORT=0" "TIMED_AJ_RECORD_DIR=/home/kaanh/Desktop/kaanh-project/build/joint-tracking" "/home/kaanh/Desktop/kaanh-project/build/joint-tracking/timed_registration_test" "/home/kaanh/Desktop/kaanh-project/joint_tracking/../kaanh.xml" "period"
+Directory: /home/kaanh/Desktop/kaanh-project/build/joint-tracking
+"timed_registration_period" start time: Nov 25 14:40 CST
+Output:
+----------------------------------------------------------
+PASS wrong period rejected before SDK initialization
+<end of output>
+Test time =   0.21 sec
+----------------------------------------------------------
+Test Passed.
+"timed_registration_period" end time: Nov 25 14:40 CST
+"timed_registration_period" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/5 Testing: timed_internal_motion
+5/5 Test: timed_internal_motion
+Command: "/home/kaanh/Desktop/kaanh-project/build/joint-tracking/test_motion_test"
+Directory: /home/kaanh/Desktop/kaanh-project/build/joint-tracking
+"timed_internal_motion" start time: Nov 25 14:40 CST
+Output:
+----------------------------------------------------------
+PASS full30 presets, one-send RT source/no allocations, auto completion, bounded init and active stop
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"timed_internal_motion" end time: Nov 25 14:40 CST
+"timed_internal_motion" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 25 14:40 CST

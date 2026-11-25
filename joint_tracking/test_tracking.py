@@ -11,10 +11,24 @@ from analyze import errors, first_sustained, analytic_limits
 from client import packet
 from prepare import ROOT,prepare,validate,check_ports
 from trajectory import load,build
-from timed_client import encode_target
+from timed_client import encode_target, TimedJointClient
+from unittest.mock import Mock
 
 
 class TrackingTests(unittest.TestCase):
+    def test_upstream_start_uses_hardware_selected_A(self):
+        commands=Mock()
+        commands.command.side_effect=[dict(active=False,stream_id=8),dict(active=True,ready=True,stream_id=9)]
+        commands.state.return_value={'robot_msg':dict(op_mode='Manual',activate='Enabled',status='Normal',motion='Stopped')}
+        client=TimedJointClient(command_client=commands)
+        try:
+            self.assertEqual(client.start()['stream_id'],9)
+            options=dict(part.removeprefix('--').split('=') for part in commands.start_plan.call_args.args[0].split()[1:])
+            for key,value in dict(omega=25,velocity_ff=.8,velocity_bandwidth=3,terminal_ff_time=.04,
+                                  delay=.04,jerk=5000,acceleration_ff=0,lookahead=1).items():
+                self.assertEqual(float(options[key]),value)
+        finally:client.socket.close()
+
     def test_timed_protocol_keeps_radians_and_rejects_bad_targets(self):
         body=json.loads(encode_target(3,9,[.1]*12,True))
         self.assertEqual(body,dict(stream_id=3,index=9,position_rad=[.1]*12,final=True))

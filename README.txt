@@ -54,6 +54,7 @@ FollowerAj 直通方案尚未接入本项目。
 定时跟踪现场命令
 ----------------
 manual_en 后先 timed_aj_init --speed=5 --acceleration=25 --jerk=500，
-结束后 timed_aj_test --preset=B，内部回放原包完整30点，无需上游发包。
+结束后 timed_aj_test，默认A，内部回放原包完整30点，无需上游发包。
+timed_aj及TimedJointClient.start()默认参数同步为A；baseline/B/C仍可显式切换。
 原日志仅执行过前20点，后10点来自同一块预测，现按用户要求一并执行。
 中止用 taj_stop，查看用 taj_status；每次换组前回init。

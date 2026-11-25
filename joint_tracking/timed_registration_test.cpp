@@ -33,8 +33,17 @@ int main(int argc,char** argv){try{
     cs.planRoot().init(); // Real SDK normally initializes the parser inside init.
     unsigned test_count=0,init_count=0;
     for(auto& plan:cs.planRoot().planPool()){
+        if(plan.command().name()=="timed_aj"){
+            plan.parse("timed_aj");
+            require(plan.doubleParam("omega")==25&&plan.doubleParam("velocity_ff")==.8&&plan.doubleParam("velocity_bandwidth")==3&&plan.doubleParam("terminal_ff_time")==.04,"upstream default must match hardware-selected A");
+            require(plan.doubleParam("delay")==.04&&plan.doubleParam("jerk")==5000&&plan.doubleParam("acceleration_ff")==0,"tracking limits/buffer changed");
+        }
         if(plan.command().name()=="timed_aj_test"){
-            ++test_count;plan.parse("timed_aj_test --preset=B");
+            ++test_count;plan.parse("timed_aj_test");
+            require(plan.stringParam("preset")=="A","onboard default must match hardware-selected A");
+            plan.parse("timed_aj_test --preset=baseline");
+            require(plan.stringParam("preset")=="baseline","baseline must remain selectable");
+            plan.parse("timed_aj_test --preset=B");
             require(plan.stringParam("preset")=="B","test command parameters not parsed");
         }
         if(plan.command().name()=="timed_aj_init"){
