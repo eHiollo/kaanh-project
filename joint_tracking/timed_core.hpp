@@ -32,6 +32,14 @@ public:
     Reason reason=None;
     double input_dt=1.0/30,delay=.040,omega=30,dt=.004;
     double velocity_ff=0,acceleration_ff=0;
+    // Zero retains the previous direct-reference feedforward behavior.
+    double velocity_bandwidth_hz=0;
+    // Optional C2 fade of dynamic feedforward, starting only when the selected
+    // final point actually arrives. Reference/model time is never changed.
+    double terminal_ff_time_s=0,terminal_ff_started_s=-1;
+    double startup_ff_time_s=0;
+    Vec estimated_velocity{},estimated_acceleration{};
+    std::uint64_t jerk_limited_cycles=0,acceleration_limited_cycles=0,velocity_limited_cycles=0,reference_limited_cycles=0;
     unsigned lookahead=1;
     double started_s=0,anchor_s=0,model_s=-1;
     std::uint64_t next_index=0,final_index=0,consumed=0,constraint_cycles=0;
@@ -41,6 +49,9 @@ public:
         p=initial;v={};a={};reference=initial;reference_v={};reference_a={};limits=l;
         state=Awaiting;reason=None;started_s=now;anchor_s=0;model_s=-1;
         next_index=final_index=consumed=constraint_cycles=0;ended=false;
+        estimated_velocity={};estimated_acceleration={};
+        terminal_ff_started_s=-1;
+        jerk_limited_cycles=acceleration_limited_cycles=velocity_limited_cycles=reference_limited_cycles=0;
     }
     void brake(Reason why) noexcept {
         if(state!=Stopped&&state!=Fault) {state=Braking;if(reason==None)reason=why;}
@@ -89,16 +100,45 @@ public:
                 }
             }
         }
-        bool quiet=true;
+        if(constrained)++reference_limited_cycles;
+        // Exact ZOH update of a critically damped two-pole velocity estimator.
+        // State persists across every packet and block boundary. No noisy
+        // packet-to-packet difference is applied directly to the tracker.
+        // Parameter is the -3dB bandwidth of the complete two-pole filter.
+        const double bandwidth=2*std::acos(-1)*velocity_bandwidth_hz/std::sqrt(std::sqrt(2.0)-1);
+        const double decay=velocity_bandwidth_hz>0?std::exp(-bandwidth*dt):0;
+        double ff_scale=1,ff_scale_derivative=0;
+        if(startup_ff_time_s>0) {
+            const double u=std::clamp(model_s/startup_ff_time_s,0.0,1.0);
+            ff_scale=u*u*u*(10+u*(-15+6*u));
+            ff_scale_derivative=30*u*u*(1-u)*(1-u)/startup_ff_time_s;
+        }
+        if(terminal_ff_time_s>0&&ended) {
+            if(terminal_ff_started_s<0)terminal_ff_started_s=now;
+            const double u=std::clamp((now-terminal_ff_started_s)/terminal_ff_time_s,0.0,1.0);
+            const double end_scale=1-u*u*u*(10+u*(-15+6*u));
+            ff_scale_derivative=ff_scale_derivative*end_scale-ff_scale*30*u*u*(1-u)*(1-u)/terminal_ff_time_s;
+            ff_scale*=end_scale;
+        }
+        bool quiet=true,jlimited=false,alimited=false,vlimited=false;
         for(unsigned j=0;j<axes;++j) {
             const double jerk=limits.jerk[j];
+            if(velocity_bandwidth_hz>0) {
+                const double error=estimated_velocity[j]-reference_v[j];
+                const double auxiliary=estimated_acceleration[j]+bandwidth*error;
+                estimated_velocity[j]=reference_v[j]+(error+auxiliary*dt)*decay;
+                estimated_acceleration[j]=(estimated_acceleration[j]-bandwidth*auxiliary*dt)*decay;
+            } else {estimated_velocity[j]=reference_v[j];estimated_acceleration[j]=reference_a[j];}
             // Third-order critically damped tracking, with jerk as the control
             // input. Acceleration slewing after a second-order PD controller
             // adds unmodelled lag and can create a saturated limit cycle.
             const double desired_jerk=state==Braking?-400*v[j]-40*a[j]:
-                omega*omega*omega*(reference[j]-p[j])+3*omega*omega*(velocity_ff*reference_v[j]-v[j])+3*omega*(acceleration_ff*reference_a[j]-a[j]);
+                omega*omega*omega*(reference[j]-p[j])+3*omega*omega*(velocity_ff*ff_scale*estimated_velocity[j]-v[j])+3*omega*(acceleration_ff*(ff_scale*estimated_acceleration[j]+ff_scale_derivative*estimated_velocity[j])-a[j]);
             double lo=std::max(-jerk,(limits.amin[j]-a[j])/dt);
             double hi=std::min(jerk,(limits.amax[j]-a[j])/dt);
+            const double jerk_only=std::clamp(desired_jerk,-jerk,jerk);
+            jlimited|=std::abs(desired_jerk-jerk_only)>1e-10;
+            alimited|=jerk_only<lo-1e-10||jerk_only>hi+1e-10;
             // Preserve velocity viability: leave enough velocity margin to
             // unwind acceleration at the allowed jerk in subsequent cycles.
             // Also bound an interior velocity extremum when a crosses zero.
@@ -115,11 +155,13 @@ public:
                 return value;
             };
             if(upper(hi)>limits.vmax[j]) {
+                vlimited=true;
                 double left=lo,right=hi;
                 for(unsigned n=0;n<24;++n){const double mid=(left+right)/2;if(upper(mid)<=limits.vmax[j])left=mid;else right=mid;}
                 hi=left;
             }
             if(lower(lo)<limits.vmin[j]) {
+                vlimited=true;
                 double left=lo,right=hi;
                 for(unsigned n=0;n<24;++n){const double mid=(left+right)/2;if(lower(mid)>=limits.vmin[j])right=mid;else left=mid;}
                 lo=right;
@@ -132,6 +174,9 @@ public:
             quiet&=std::abs(v[j])<1e-5&&std::abs(a[j])<1e-4;
         }
         if(constrained)++constraint_cycles;
+        if(jlimited)++jerk_limited_cycles;
+        if(alimited)++acceleration_limited_cycles;
+        if(vlimited)++velocity_limited_cycles;
         if(state==Braking&&quiet){v={};a={};state=Stopped;}
     }
 private:

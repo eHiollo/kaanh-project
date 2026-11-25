@@ -29,14 +29,14 @@ class TimedJointClient:
     def status(self):
         return self.commands.command('taj_status')
 
-    def start(self,delay=.04,omega=30,jerk_deg_s3=5000,lookahead=1,velocity_ff=0,acceleration_ff=0):
+    def start(self,delay=.04,omega=30,jerk_deg_s3=5000,lookahead=1,velocity_ff=0,acceleration_ff=0,velocity_bandwidth_hz=0,terminal_ff_time_s=0,startup_ff_time_s=0):
         status=self.status()
         if status['active']:raise RuntimeError('another timed stream is active')
         robot=self.commands.state()['robot_msg']
         if (robot['op_mode'],robot['activate'],robot['status'],robot['motion'])!=('Manual','Enabled','Normal','Stopped'):
             raise RuntimeError('start requires Manual / manual_en / Normal / Stopped')
         sid=status['stream_id']+1
-        self.commands.start_plan(f'timed_aj --stream_id={sid} --delay={delay} --omega={omega} --jerk={jerk_deg_s3} --lookahead={lookahead} --velocity_ff={velocity_ff} --acceleration_ff={acceleration_ff}')
+        self.commands.start_plan(f'timed_aj --stream_id={sid} --delay={delay} --omega={omega} --jerk={jerk_deg_s3} --lookahead={lookahead} --velocity_ff={velocity_ff} --acceleration_ff={acceleration_ff} --velocity_bandwidth={velocity_bandwidth_hz} --terminal_ff_time={terminal_ff_time_s} --startup_ff_time={startup_ff_time_s}')
         for _ in range(250):
             status=self.status()
             if status['active'] and status['ready'] and status['stream_id']==sid:

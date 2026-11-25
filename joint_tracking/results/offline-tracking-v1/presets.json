@@ -1,0 +1,53 @@
+{
+  "baseline": {
+    "omega": 30,
+    "velocity_ff": 0,
+    "acceleration_ff": 0,
+    "bandwidth_hz": 0
+  },
+  "legacy_rough": {
+    "omega": 35,
+    "velocity_ff": 1,
+    "acceleration_ff": 1,
+    "bandwidth_hz": 0
+  },
+  "omega35_only": {
+    "omega": 35,
+    "velocity_ff": 0,
+    "acceleration_ff": 0,
+    "bandwidth_hz": 0
+  },
+  "direct_partial": {
+    "omega": 30,
+    "velocity_ff": 0.6,
+    "acceleration_ff": 0,
+    "bandwidth_hz": 0
+  },
+  "band_only": {
+    "omega": 22,
+    "velocity_ff": 0.8,
+    "acceleration_ff": 0,
+    "bandwidth_hz": 4
+  },
+  "balanced": {
+    "omega": 22,
+    "velocity_ff": 0.8,
+    "acceleration_ff": 0,
+    "bandwidth_hz": 4,
+    "terminal_ff_s": 0.04
+  },
+  "fast": {
+    "omega": 20,
+    "velocity_ff": 0.9,
+    "acceleration_ff": 0,
+    "bandwidth_hz": 4,
+    "terminal_ff_s": 0.02
+  },
+  "endpoint": {
+    "omega": 25,
+    "velocity_ff": 0.8,
+    "acceleration_ff": 0,
+    "bandwidth_hz": 3,
+    "terminal_ff_s": 0.04
+  }
+}

@@ -1,0 +1,560 @@
+{
+  "checks": [
+    {
+      "profile": "baseline",
+      "case": "constant_velocity",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "baseline",
+      "case": "gap",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "baseline",
+      "case": "noisy_points",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "baseline",
+      "case": "reversal",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "baseline",
+      "case": "stall20ms",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "baseline",
+      "case": "stop_restart",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "baseline",
+      "case": "timed_blocks3",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": {
+        "p": 0.0,
+        "v": 0.0,
+        "a": 0.0,
+        "reference": 0.0
+      }
+    },
+    {
+      "profile": "baseline",
+      "case": "timed_bounded10",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": {
+        "p": 0.0,
+        "v": 0.0,
+        "a": 0.0,
+        "reference": 0.0
+      }
+    },
+    {
+      "profile": "baseline",
+      "case": "timed_bounded50",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": {
+        "p": 0.0,
+        "v": 0.0,
+        "a": 0.0,
+        "reference": 0.0
+      }
+    },
+    {
+      "profile": "baseline",
+      "case": "timed_jitter",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": {
+        "p": 0.0,
+        "v": 0.0,
+        "a": 0.0,
+        "reference": 0.0
+      }
+    },
+    {
+      "profile": "baseline",
+      "case": "timed_raw30",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": {
+        "p": 0.0,
+        "v": 0.0,
+        "a": 0.0,
+        "reference": 0.0
+      }
+    },
+    {
+      "profile": "legacy_rough",
+      "case": "constant_velocity",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "legacy_rough",
+      "case": "gap",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "legacy_rough",
+      "case": "noisy_points",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "legacy_rough",
+      "case": "reversal",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "legacy_rough",
+      "case": "stall20ms",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "legacy_rough",
+      "case": "stop_restart",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "legacy_rough",
+      "case": "timed_blocks3",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "legacy_rough",
+      "case": "timed_bounded10",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "legacy_rough",
+      "case": "timed_bounded50",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "legacy_rough",
+      "case": "timed_jitter",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "legacy_rough",
+      "case": "timed_raw30",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "omega35_only",
+      "case": "constant_velocity",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "omega35_only",
+      "case": "gap",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "omega35_only",
+      "case": "noisy_points",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "omega35_only",
+      "case": "reversal",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "omega35_only",
+      "case": "stall20ms",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "omega35_only",
+      "case": "stop_restart",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "omega35_only",
+      "case": "timed_blocks3",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "omega35_only",
+      "case": "timed_bounded10",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "omega35_only",
+      "case": "timed_bounded50",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "omega35_only",
+      "case": "timed_jitter",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "omega35_only",
+      "case": "timed_raw30",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "direct_partial",
+      "case": "constant_velocity",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "direct_partial",
+      "case": "gap",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "direct_partial",
+      "case": "noisy_points",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "direct_partial",
+      "case": "reversal",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "direct_partial",
+      "case": "stall20ms",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "direct_partial",
+      "case": "stop_restart",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "direct_partial",
+      "case": "timed_blocks3",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "direct_partial",
+      "case": "timed_bounded10",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "direct_partial",
+      "case": "timed_bounded50",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "direct_partial",
+      "case": "timed_jitter",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "direct_partial",
+      "case": "timed_raw30",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "band_only",
+      "case": "constant_velocity",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "band_only",
+      "case": "gap",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "band_only",
+      "case": "noisy_points",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "band_only",
+      "case": "reversal",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "band_only",
+      "case": "stall20ms",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "band_only",
+      "case": "stop_restart",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "band_only",
+      "case": "timed_blocks3",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "band_only",
+      "case": "timed_bounded10",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "band_only",
+      "case": "timed_bounded50",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "band_only",
+      "case": "timed_jitter",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "band_only",
+      "case": "timed_raw30",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "balanced",
+      "case": "constant_velocity",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "balanced",
+      "case": "gap",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "balanced",
+      "case": "noisy_points",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "balanced",
+      "case": "reversal",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "balanced",
+      "case": "stall20ms",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "balanced",
+      "case": "stop_restart",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "balanced",
+      "case": "timed_blocks3",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "balanced",
+      "case": "timed_bounded10",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "balanced",
+      "case": "timed_bounded50",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "balanced",
+      "case": "timed_jitter",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "balanced",
+      "case": "timed_raw30",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "fast",
+      "case": "constant_velocity",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "fast",
+      "case": "gap",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "fast",
+      "case": "noisy_points",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "fast",
+      "case": "reversal",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "fast",
+      "case": "stall20ms",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "fast",
+      "case": "stop_restart",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "fast",
+      "case": "timed_blocks3",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "fast",
+      "case": "timed_bounded10",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "fast",
+      "case": "timed_bounded50",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "fast",
+      "case": "timed_jitter",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "fast",
+      "case": "timed_raw30",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "endpoint",
+      "case": "constant_velocity",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "endpoint",
+      "case": "gap",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "endpoint",
+      "case": "noisy_points",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "endpoint",
+      "case": "reversal",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "endpoint",
+      "case": "stall20ms",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "endpoint",
+      "case": "stop_restart",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "endpoint",
+      "case": "timed_blocks3",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "endpoint",
+      "case": "timed_bounded10",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "endpoint",
+      "case": "timed_bounded50",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "endpoint",
+      "case": "timed_jitter",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    },
+    {
+      "profile": "endpoint",
+      "case": "timed_raw30",
+      "passed": true,
+      "sdk_baseline_max_abs_rad": null
+    }
+  ],
+  "all_passed": true,
+  "controller_started": false,
+  "scope": "offline core + deterministic receiver model, not SDK transport or motor feedback"
+}

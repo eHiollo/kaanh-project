@@ -1,0 +1,92 @@
+{
+  "baseline_timed_raw30": {
+    "fixed_buffer_ms": 40,
+    "reference_residual_ms": 1,
+    "tracker_diagnostic_ms": 92,
+    "limiter_diagnostic_delta_ms": 0,
+    "bounded_lag_ms": 133,
+    "unlimited_lag_ms": 133,
+    "bounded_unlimited_peak_difference_deg": 0.0,
+    "counters": {
+      "reference": 26,
+      "jerk": 0,
+      "acceleration": 0,
+      "velocity": 0
+    }
+  },
+  "baseline_constant_velocity": {
+    "fixed_buffer_ms": 40,
+    "reference_residual_ms": 0,
+    "tracker_diagnostic_ms": 96,
+    "limiter_diagnostic_delta_ms": 0,
+    "bounded_lag_ms": 136,
+    "unlimited_lag_ms": 136,
+    "bounded_unlimited_peak_difference_deg": 0.0,
+    "counters": {
+      "reference": 9,
+      "jerk": 0,
+      "acceleration": 0,
+      "velocity": 0
+    }
+  },
+  "baseline_timed_bounded50": {
+    "fixed_buffer_ms": 40,
+    "reference_residual_ms": 0,
+    "tracker_diagnostic_ms": 96,
+    "limiter_diagnostic_delta_ms": 0,
+    "bounded_lag_ms": 136,
+    "unlimited_lag_ms": 136,
+    "bounded_unlimited_peak_difference_deg": 0.027937426067622707,
+    "counters": {
+      "reference": 16,
+      "jerk": 18,
+      "acceleration": 0,
+      "velocity": 0
+    }
+  },
+  "balanced_timed_raw30": {
+    "fixed_buffer_ms": 40,
+    "reference_residual_ms": 1,
+    "tracker_diagnostic_ms": 39,
+    "limiter_diagnostic_delta_ms": 0,
+    "bounded_lag_ms": 80,
+    "unlimited_lag_ms": 80,
+    "bounded_unlimited_peak_difference_deg": 0.0005578017411598207,
+    "counters": {
+      "reference": 26,
+      "jerk": 2,
+      "acceleration": 0,
+      "velocity": 0
+    }
+  },
+  "balanced_constant_velocity": {
+    "fixed_buffer_ms": 40,
+    "reference_residual_ms": 0,
+    "tracker_diagnostic_ms": 25,
+    "limiter_diagnostic_delta_ms": 0,
+    "bounded_lag_ms": 65,
+    "unlimited_lag_ms": 65,
+    "bounded_unlimited_peak_difference_deg": 0.0,
+    "counters": {
+      "reference": 9,
+      "jerk": 0,
+      "acceleration": 0,
+      "velocity": 0
+    }
+  },
+  "balanced_timed_bounded50": {
+    "fixed_buffer_ms": 40,
+    "reference_residual_ms": 0,
+    "tracker_diagnostic_ms": 43,
+    "limiter_diagnostic_delta_ms": 0,
+    "bounded_lag_ms": 83,
+    "unlimited_lag_ms": 83,
+    "bounded_unlimited_peak_difference_deg": 0.4205939291878578,
+    "counters": {
+      "reference": 16,
+      "jerk": 38,
+      "acceleration": 27,
+      "velocity": 0
+    }
+  }
+}

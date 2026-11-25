@@ -1,0 +1,98 @@
+40 ms缓冲＋三阶受限跟踪：离线优化结论
+======================================
+
+最终以实机的平顺、跟手、换向、末点及停止表现决定配置。
+jerk改善百分比不是硬性门槛。这里只完成离线；没有启动SDK实例、访问总线或部署新参数。
+完整曲线和表：results/offline-tracking-v1/index.html。
+当前默认仍是fc1101f的ω30、速度/加速度前馈均0，40ms缓冲。
+
+实际方程
+--------
+j_des=ω³(r-p)+3ω²(β*g*v_hat-v)+3ω(α*(g*a_hat+g_dot*v_hat)-a)。
+4ms精确积分常jerk；j_cmd按原J/A/V可行范围约束。物理映射、30Hz模型时间轴、
+每点发送一次、40ms缓冲、原有速度倍率和225°/s²、5000°/s³上限不变。
+参考仍为共享节点p/v/a的五次Hermite；新目标、块边界不重置参考和估计器。
+接收端继续走自定义Plan的直接入队路径，不经过无关TG同步重规划。
+
+β=α=0近似是ω³/(s+ω)^3，ω30低频群延迟100ms。单块133ms的顺序诊断分解：
+固定缓冲40 + 参考拟合残差1 + 无约束跟踪拟合差92 + 限幅拟合差0 ms。
+原基线单块输出J/A/V实际限制次数均为0；无限幅诊断与有界输出位置逐行完全相同。
+因此单块的主要问题是三阶零前馈的低通延后，而不是限制或不断增长的队列。
+92与连续低频近似100的差含有限频率、非匀速轨迹和4ms离散更新影响，不能把
+这种拟合分解当作唯一物理时延预算。1000点有限幅但相位拟合变化不足1ms。
+无限幅只作解释，不是候选方案，也没有用于任何可用配置。
+
+新代码
+------
+二阶临界阻尼带限速度估计，精确ZOH更新；带宽是整体滤波器-3dB频率。
+采用部分速度前馈，候选加速度前馈保持0；不用有噪声的点间差分直接驱动输出。
+整个流最终点消费后，五次smoothstep淡出动态前馈，改善末点冲过。
+不预测未选择发送的后10点，不在每个20点块末尾淡出，不更改时钟。
+可选启动渐入另做15组×3输入对照，增加单块延后、长时jerk帮助有限，候选关闭。
+
+单块真实模型结果（合并12轴；沿原时轴，不平移）
+------------------------------------------------
+配置              ω   β   带宽  末点淡出 延后  RMS°   jerk RMS   高频速度RMS  过冲°   停稳s
+原基线           30  0    0Hz     0ms   133ms .5628    336.3      .03052    ~0     .8810
+A 收尾折中       25  .8   3Hz    40ms    77ms .3095    549.9      .03406    .0586  .7691
+B 较低jerk       22  .8   4Hz    40ms    80ms .3210    497.1      .03460    .0758  .7770
+C 较小单块延后   20  .9   4Hz    20ms    75ms .2996    510.4      .03059    .1115  .9011
+
+ω35零前馈仍120ms。直接β.6不带限虽77ms，但jerk1136.5、高频速度.1446，明显更粗。
+B无末点淡出同样80ms，但过冲.4502°、停稳1.041s，不能只优化运动中的拟合延后。
+旧ω35全前馈在相同输入/消费时刻下jerk2581.8、高频.3271；A/B/C相比旧版约
+79/81/80%的jerk改善、约89/89/91%的高频改善。相比当前原基线，jerk则增加约
+64/48/52%，不能宣称同时比当前基线更平滑、更快。需要让实机评判这一取舍。
+
+需要特别注意的代价
+------------------
+单块A/B/C末段jerk都达到已有5000°/s³限制，原基线该块峰值约2693。
+A单块峰值加速度约146°/s²，原基线约85°/s²；收尾制动明显更强。
+1000点名义33.3333s，原基线33.5777s停稳；A/B/C分别33.6378/33.6537/33.6737s。
+运动相位改善不等于最终停稳更快；1000点末点过冲约.19–.22°。
+换向RMS降低，但峰值从原基线1.3638°增到A/B/C的1.7779/1.7586/1.8981°。
+不据离线曲线保证不会机械振动，不以RMS改善掩盖这些局部变差。
+
+独立对照
+--------
+8配置×11场景=88次：真实单块、真实点+原记录抖动、构造连续3块、200点、
+1000点、换向、点噪声、序号缺口、20ms到达迟到、主动停止/重启运动、匀速诊断。
+同一场景各配置复用相同输入和消费时刻；重启场景在各自停止姿态上平移同一形状，
+不纳入原始单块跟踪误差排名。构造数据均单独标记，不冒充真实连续模型输出。
+
+1000点A/B/C总延后约80/83/80ms；换向约86/88/86ms，没有在全部场景达到60–80ms。
+1000点2s窗口相位在启动后稳定，可用未来点数1–2；模型时间不漂移，不存在增长积压。
+硬上限全部满足。缺点制动；20ms迟到可能耗尽40ms缓冲的余量并断流制动，
+不等待迟到点、不放慢模型时间。重启使用新stream_id，旧流包拒绝，新流能运动、保持、停止。
+
+这轮改善来自部分带限速度前馈减少三阶跟踪相位误差；滤波带宽、反馈增益与淡出时长
+仍是平滑/延后/过冲/收尾力度的取舍。A可优先进入下一轮SDK复核、与基线和B做实机比较；
+C保留为较跟手对照，不因单块延后最小就认定更适合实机。
+
+复现与证据
+----------
+SDK与离线核心基线在五组历史输入的p/v/a/reference逐行相同，最大绝对差0。
+这不等于新参数已经经过SDK或实机测试。核心/绑定编译与C++、Python测试通过。
+误差定义、逐轴表、FFT窗口、停稳判据、所有限制计数均见HTML与CSV/JSON。
+results/offline-tracking-v1/records.tar.gz保存原始输入、选定配置全周期轨迹、
+消融、SDK基线参考和源码快照（含fc1101f核心）。轨迹使用无损字节平面转置便于压缩，
+没有截断、降采样或降低浮点精度。manifest.json含归档SHA、源码SHA和原始trace字节SHA。
+新环境不必从老SDK实例重新采集输入，直接解包复跑：
+
+cmake -S joint_tracking -B build/joint-tracking
+cmake --build build/joint-tracking -j4
+ctest --test-dir build/joint-tracking --output-on-failure
+build/joint-tracking-venv/bin/python -m unittest discover -s joint_tracking -p 'test_*.py' -v
+build/joint-tracking-venv/bin/python joint_tracking/verify_offline.py joint_tracking/results/offline-tracking-v1
+mkdir -p build/offline-reproduced
+tar -xzf joint_tracking/results/offline-tracking-v1/records.tar.gz -C build/offline-reproduced
+build/joint-tracking-venv/bin/python joint_tracking/offline_optimize.py build/offline-reproduced/offline --validate --ablations
+cp joint_tracking/results/offline-tracking-v1/screening/*.json build/offline-reproduced/offline/
+build/joint-tracking-venv/bin/python joint_tracking/offline_report.py build/offline-reproduced/offline build/offline-report-reproduced
+
+原输入再次恢复（需要解包历史smooth40-v1记录）与筛选入口：
+--prepare 在新目录建立inputs；--screen coarse/terminal/fine/startup各自重跑筛选；
+--validate 独立复跑88场景，--ablations复跑6个无限幅诊断，均只用离线程序。
+完整参数在离线工具PRESETS和结果presets.json内。SDK用TimedJointClient.start的
+velocity_bandwidth_hz/terminal_ff_time_s等参数选择同一配置，send仍每点只调用一次。
+没有自动改生产默认配置，没有启动新SDK实例或实机。

@@ -2,7 +2,10 @@
 =====================================
 
 用户追加“自己写Plan试试”后，已进入定时Plan原型阶段。
-最新平滑性调整见“平滑性调整结论.txt”和results/smooth40-v1/report/index.html。
+最新离线跟踪优化见“离线跟踪优化结论.txt”和results/offline-tracking-v1/index.html。
+新增带限速度前馈与末点淡出，A/B/C仅供后续SDK/实机对照；默认仍保留ω30零前馈。
+最终以实机平顺、跟手、换向与停止表现选择，jerk改善比例为参考，不设硬门槛。
+此前平滑性调整见“平滑性调整结论.txt”和results/smooth40-v1/report/index.html。
 当前默认40 ms、omega=30、速度/加速度前馈权重为0；此前结果按各自参数保留。
 新实现、协议和结果入口见“定时Plan原型说明.txt”及results/timed40-v1/report/index.html。
 当前40 ms实测结论见“定时Plan验证结论.txt”；接收积压已避开，末点过冲仍需改进。

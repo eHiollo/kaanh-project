@@ -42,6 +42,25 @@ int main(){
         smooth_peak=std::max(smooth_peak,smooth.p[0]);
     }
     require(smooth_peak<=.038+1e-6&&std::abs(smooth.p[0]-.038)<1e-6,"smooth monotone endpoint must settle without overshoot");
+    Engine band;band.omega=22;band.velocity_ff=.8;band.velocity_bandwidth_hz=4;band.terminal_ff_time_s=.04;band.startup_ff_time_s=.1;band.reset({},limits(),0);
+    unsigned band_sent=0;Vec band_acc{};
+    for(unsigned c=0;c<2200;++c){const double now=c*.004;
+        while(band_sent<200&&now+1e-9>=band_sent/30.+(band_sent%4)*.001){
+            Point point;point.index=band_sent++;point.received_ns=std::llround((point.index/30.+(point.index%4)*.001)*1e9);point.p.fill(.07*std::sin(point.index*std::acos(-1)/20));point.final=point.index==199;
+            const auto saved_velocity=band.estimated_velocity,saved_acceleration=band.estimated_acceleration;
+            Engine before=band;before.step(now);require(band.push(point),"band-limited input rejected");
+            require(band.estimated_velocity==saved_velocity&&band.estimated_acceleration==saved_acceleration,"packet must not reset estimator state");
+            Engine after=band;after.step(now);
+            if(before.state==Tracking&&after.state==Tracking)for(unsigned j=0;j<axes;++j)
+                require(std::abs(before.reference[j]-after.reference[j])<1e-10&&std::abs(before.reference_v[j]-after.reference_v[j])<1e-9&&std::abs(before.reference_a[j]-after.reference_a[j])<1e-7,"new future point must not change current p/v/a reference");
+        }
+        band.step(now);require(band.state!=Fault&&band.state!=Braking,"band-limited stream stopped");
+        for(unsigned j=0;j<axes;++j){require(std::isfinite(band.estimated_velocity[j])&&std::isfinite(band.estimated_acceleration[j]),"non-finite estimator state");require(std::abs(band.a[j]-band_acc[j])<=87*.004+1e-9,"band-limited jerk bound");require(std::abs(band.a[j])<=3.9+1e-9&&std::abs(band.v[j])<=2+1e-9,"band-limited motion bounds");band_acc[j]=band.a[j];}
+    }
+    require(band.consumed==200&&band.state==Holding,"band-limited stream completion");
+    band.brake(ManualStop);for(unsigned c=0;c<1000&&band.state!=Stopped;++c)band.step(9+c*.004);
+    require(band.state==Stopped,"band-limited stop");
+    band.reset(band.p,limits(),14);require(band.estimated_velocity==Vec{}&&band.estimated_acceleration==Vec{}&&band.terminal_ff_started_s==-1,"restart must clear filter and final-point fade state");
     Engine moving;moving.reset({},limits(),0);unsigned moving_sent=0;
     for(unsigned c=0;c<75;++c){const double now=c*.004;while(moving_sent<20&&now+1e-9>=moving_sent/30.0){Point p;p.index=moving_sent++;p.received_ns=std::llround(p.index/30.0*1e9);p.p.fill(p.index*.005);moving.push(p);}moving.step(now);}
     require(std::abs(moving.v[0])>.01,"moving stop test must start in motion");
