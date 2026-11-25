@@ -1,3 +1,9 @@
+2026-11-25 最新：生产timed_aj已切换capture_fast，直接接原上游模型。
+0ms、端点±0.5°、速度135/162°/s、加速度450°/s²、jerk12000°/s³。
+启动/UDP协议不变；状态tracking_profile=capture_fast。重启kaanhbin加载新库。
+最终到位等待采用状态endpoint_tolerance_deg；新版timed_client.py已适配。
+下面为历史版本记录，旧A只通过测试预设A/A40或生产delay=0.04复现。
+
 有限时长收尾新试验：timed_aj_test --preset=capture_hold/capture_direct/capture_fast。
 生产timed_aj默认仍为此前A；详细参数与离线/SDK结果见results/endpoint-capture-v1/结论.txt。
 

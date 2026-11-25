@@ -1,4 +1,4 @@
-"""Local or remote timed Plan client; fixed A, automatic task IDs, each point once."""
+"""Local or remote timed Plan client; capture_fast, automatic task IDs, each point once."""
 import json
 import math
 import socket
@@ -58,7 +58,7 @@ class TimedJointClient:
         self.last_position_deg=[float(q)*180/math.pi for q in values]
         return index
 
-    def wait_finished(self,timeout_s=3,position_tolerance_deg=.3,speed_tolerance_deg_s=.5,stable_s=.04):
+    def wait_finished(self,timeout_s=3,position_tolerance_deg=None,speed_tolerance_deg_s=.5,stable_s=.04):
         """Wait on motor commands; never resend a target or shift a timeline."""
         if not self.ended:raise RuntimeError('mark the final point before waiting for completion')
         def flatten(value):
@@ -71,7 +71,8 @@ class TimedJointClient:
                 raise RuntimeError('timed stream interrupted: '+str(status))
             values=flatten(self.commands.state()['motion_msg']['motor_pos']);now=time.monotonic()
             if len(values)!=12 or not all(math.isfinite(x) for x in values):raise ValueError('invalid motor positions')
-            near=max(abs(a-b) for a,b in zip(values,self.last_position_deg))<=position_tolerance_deg
+            tolerance=position_tolerance_deg if position_tolerance_deg is not None else max(.3,status.get('parameters',{}).get('endpoint_tolerance_deg',0))
+            near=max(abs(a-b) for a,b in zip(values,self.last_position_deg))<=tolerance+1e-9
             slow=previous is not None and max(abs(a-b)/(now-previous[0]) for a,b in zip(values,previous[1]))<=speed_tolerance_deg_s
             if status['final_reference_reached'] and status['consumed']==self.index and near and slow:
                 if quiet_since is None:quiet_since=now

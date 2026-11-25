@@ -1,7 +1,10 @@
-新版上游接入：0ms接收缓冲试验、自动编号、块间保持续接（2026-11-25）
+新版上游接入：生产默认capture_fast（2026-11-25）
 ================================================
 本版替代此前“连续全局时轴、缺点制动、首点两秒期限”的说明。
-A的跟踪增益、速度/加速度/jerk限值未变；默认接收缓冲由40ms改为0ms。
+默认timed_aj现在启用有限时间端点捕获capture_fast：0ms缓冲，±0.5°末点容差，A450°/s²、J12000°/s³。
+速度135/162°/s、30Hz单发、UDP字段、轴序、自动编号与块间保持续接保持不变。
+parameter_policy与motion_limits.source保留fixed_A作为固定代码参数策略兼容标识；
+必须同时记录tracking_profile=capture_fast及实际motion_limits，不可据fixed_A推断仍为225/5000。
 本次未启动/重启现场控制器、未发送实机目标。
 
 业务调用
@@ -11,7 +14,8 @@ A的跟踪增益、速度/加速度/jerk限值未变；默认接收缓冲由40ms
 客户端自动封装内部编号和点号，模型/操作者不用管理它们。
 首点可以无限等待；收到首点即在下一控制周期开始受限跟踪，没有初始等待窗口。
 默认timed_aj为0ms。对照旧版：timed_aj --delay=0.04；仅允许0与0.04两值。
-参考客户端start()默认0，start(delay=.04)复现旧版40ms。
+参考客户端start()默认0即capture_fast，start(delay=.04)复现旧版40ms A（225/5000）。
+旧omega/jerk等启动参数仅作兼容校验；不要下发调参，实际参数以taj_status为准。
 
 普通20点块：每点一次，块尾final=False；下一轮观测/推理期间，
 控制器平滑过渡到最后收到的目标并保持；下一块到达后自动续接。
@@ -25,12 +29,11 @@ A的跟踪增益、速度/加速度/jerk限值未变；默认接收缓冲由40ms
 允许块间推理空档：下一块以当前时间建立该块30Hz发送deadline，
 不再用最初t0+全局点号/30来把推理空档判成发送超时。
 点号仍由客户端连续维护。块内确实错过发送期限时，由上游报告/中止，不突发追赶。
-0ms模式为因果最新目标保持：收到目标就更新位置参考，不等待下一点或做未来段插值。
-位置参考为阶梯值；同一个受jerk/加速度/速度约束的跟踪器保持命令p/v/a连续。
-速度前馈仍使用后向节点导数及3Hz带限估计，不直接追逐裸差分，估计器不重置。
-最后一次收点后超过33.33+4ms仍无新点，标记waiting_for_input并将参考导数置零；
-这是供点状态判定，不是接收缓冲，也不会等到此时才执行已收到的点。
-继续向最新点收敛，下一块到达后续接，不清空缓存、不重置输出p/v/a或滤波状态。
+0ms模式收到目标即从当前命令p/v/a重新计算有界轨迹，收到下一点时连续续接。
+供点期间以新目标本身规划；最后一次收点后超过33.33+4ms仍无新点，标记waiting_for_input，
+允许在最新目标±0.5°内有限时间停止并保持，下一块从当前p/v/a续接，不回拉追求零误差。
+该判定不是首包/断流期限，不触发缺点故障；不需要上游块尾标志。
+速度、加速度与jerk仍受限；原带限估计器状态保留，输出参考策略变为有限时间端点捕获。
 0ms模式model_s=最新已消费点号/30，点间保持，不将墙钟空档计为新模型点；pause_s记录缺点等待。
 40ms对照模式仍使用原五次插值、40ms参考收尾和暂停续接逻辑。
 两种模式都不保证发完末点即停稳；不要把发送完成当作obs拍摄时机械臂已静止。
@@ -63,21 +66,24 @@ wire层标识没有删除，否则无法可靠区别网络中迟到的旧任务�
 taj_status为独立命令，JSON字段位于响应顶层，不新增SDK GET字段。
 parameter_policy=fixed_A，motion_limits.source=fixed_A，gap_policy=hold_and_resume。
 waiting_for_input=true：正在向当前末点收敛或保持，等待下一点，不是整个任务结束。
-reference_policy=causal_latest_target且parameters.delay_s=0表示0ms模式。
+tracking_profile=capture_fast、reference_policy=finite_endpoint_capture、parameters.delay_s=0、
+parameters.endpoint_capture_mode=2、endpoint_tolerance_deg=0.5表示新默认。
 hold_transition在0ms模式恒false；40ms模式true表示参考过渡中，不能据此判断实际停稳。
 end_received=true：已消费到明确final点；final_reference_reached=true才表示最终参考到末点。
 state=3同时可用于临时保持和最终保持，因此不能只用state=3判断播放完成。
 pause_s记录已发生及进行中的模型暂停时间；hold_count记录保持次数。
 queue_depth=0正常，不能据此判断任务结束。
-默认客户端仅在final_reference_reached且全部点消费后，检查命令误差≤0.3°、
+默认客户端仅在final_reference_reached且全部点消费后，检查命令误差≤0.5°（读取parameters.endpoint_tolerance_deg）、
 估计速度≤0.5°/s持续40ms，再taj_stop并等active=false与GET.robot_msg.motion=Stopped。
 实际机械臂到位继续用上游已有有效反馈检查。主动停止后reason=1正常。
 
 固定A
 -----
-ω25，速度前馈0.8，加速度前馈0，速度带宽3Hz，末点淡出40ms。
+历史跟踪器保留ω25、速度前馈0.8、加速度前馈0、速度带宽3Hz、末点淡出40ms。
+新默认由有限时间端点捕获生成命令，不能把上述历史增益视为新输出方程。
 初始缓冲默认0ms（可显式--delay=0.04恢复40ms对照），控制周期4ms。每臂J1–3速度135°/s、J4–6速度162°/s，
-全部轴加速度225°/s²，jerk5000°/s³，均为代码常量。
+新默认全部轴加速度450°/s²，jerk12000°/s³，端点容差±0.5°，均为代码常量。
+只有显式delay=0.04或timed_aj_test --preset=A/A40时才使用历史225/5000。
 上游不写旧倍率或电机加速度。XML不能覆盖默认轨迹参数；delay只允许显式选择0/0.04；位置/SDK保护仍生效。
 回init的独立低速命令与baseline/B/C测试对照保持原用途。
 
@@ -105,3 +111,12 @@ UDP目标没有逐包回执；空闲时可发不含目标的{"network_probe":tru
 本机测试已使用假SDK初始化，在独立临时端口向真实网卡IP发无效探测包并验证接收，
 不等同于已验证另一台FluxVLA电脑的路由/防火墙或已完成实机运动。
 无限首点等待不占用动作记录缓冲；实际播放及块间保持仍使用有界日志缓冲。
+
+上游本次最小适配
+----------------
+无需新增运动命令，仍异步启动timed_aj后按原协议30Hz发送。
+不调用timed_aj_test或timed_aj_init来运行模型；初始姿态沿用原有上游流程。
+整个流最终等待若硬编码0.3°，改为读取endpoint_tolerance_deg（新默认0.5°）；
+普通块仍不等待到位。reference_policy若有白名单，允许finite_endpoint_capture。
+已验证12项C++/SDK注册及Python离线检查；本次不启动真实控制器或发送运动。
+新默认复用此前已通过原厂虚拟SDK的capture_fast实现，实机效果由用户接模型判断。

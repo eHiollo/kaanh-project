@@ -16,6 +16,22 @@ from unittest.mock import Mock
 
 
 class TrackingTests(unittest.TestCase):
+    def test_completion_uses_reported_capture_band(self):
+        commands=Mock()
+        commands.command.return_value=dict(stream_id=9,active=True,reason=0,
+            final_reference_reached=True,consumed=1,parameters={'endpoint_tolerance_deg':.5})
+        commands.state.return_value={'motion_msg':{'motor_pos':[.45]*12}}
+        client=TimedJointClient(command_client=commands)
+        client.stream_id=9;client.index=1;client.ended=True;client.last_position_deg=[0]*12
+        try:
+            for tolerance,passes in [(None,True),(.3,False)]:
+                clock=iter(i*.02 for i in range(100))
+                with patch('timed_client.time.monotonic',side_effect=lambda:next(clock)),patch('timed_client.time.sleep'):
+                    if passes:self.assertEqual(client.wait_finished(timeout_s=.2,stable_s=0)['consumed'],1)
+                    else:
+                        with self.assertRaises(TimeoutError):client.wait_finished(timeout_s=.2,stable_s=0,position_tolerance_deg=tolerance)
+        finally:client.socket.close()
+
     def test_remote_target_host_without_robot_connection(self):
         commands=Mock()
         with patch('timed_client.socket.socket') as create:

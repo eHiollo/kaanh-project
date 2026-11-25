@@ -47,9 +47,9 @@ struct Service {
     std::atomic<double> model_s{-1};
     std::atomic<unsigned> input_mode{0},input_points{0};
     std::atomic<double> input_scale{1};
-    std::atomic<double> cfg_omega{25},cfg_vf{.8},cfg_af{0},cfg_bandwidth{3},cfg_terminal{.04},cfg_startup{0},cfg_delay{fixed_a::delay},cfg_jerk{5000};
+    std::atomic<double> cfg_omega{25},cfg_vf{.8},cfg_af{0},cfg_bandwidth{3},cfg_terminal{.04},cfg_startup{0},cfg_delay{fixed_a::delay},cfg_jerk{12000};
     std::atomic<bool> cfg_locked{true},cfg_fixed_limits{true};
-    std::atomic<unsigned> cfg_capture_mode{0};std::atomic<double> cfg_endpoint_tolerance{0};
+    std::atomic<unsigned> cfg_capture_mode{2};std::atomic<double> cfg_endpoint_tolerance{.5};
     std::atomic<bool> waiting_for_input{false},hold_transition{false},end_received{false},final_reference{false};
     std::atomic<double> pause_s{0};std::atomic<std::uint64_t> hold_count{0};
     std::array<std::atomic<double>,axes> cfg_vmin{},cfg_vmax{},cfg_amin{},cfg_amax{},cfg_jmax{};
@@ -64,7 +64,7 @@ struct Service {
     int fd=-1;
     std::mutex inbound; // NRT receiver/prepare/collect only; never used by RT.
     std::thread worker;
-    Service(){Limits l;fixed_a::apply_motion_limits(l);record_limits(l);}
+    Service(){Engine e;fixed_a::apply_motion_limits(e.limits);fixed_a::apply_capture_fast(e);record_limits(e.limits);}
     void record_limits(const Limits& l){
         for(unsigned j=0;j<axes;++j){cfg_vmin[j]=l.vmin[j];cfg_vmax[j]=l.vmax[j];cfg_amin[j]=l.amin[j];cfg_amax[j]=l.amax[j];cfg_jmax[j]=l.jerk[j];}
     }
@@ -133,13 +133,14 @@ struct Service {
         Json vmin=Json::array(),vmax=Json::array(),amin=Json::array(),amax=Json::array(),jmax=Json::array();
         for(unsigned j=0;j<axes;++j){vmin.push_back(cfg_vmin[j].load()/fixed_a::rad);vmax.push_back(cfg_vmax[j].load()/fixed_a::rad);amin.push_back(cfg_amin[j].load()/fixed_a::rad);amax.push_back(cfg_amax[j].load()/fixed_a::rad);jmax.push_back(cfg_jmax[j].load()/fixed_a::rad);}
         return Json{{"ret_code",0},{"implementation","joint_tracking.TimedAj"},{"udp_port",udp_port.load()},{"udp_bind_address",udp_bind_address},
-            {"parameter_policy",cfg_capture_mode.load()?"test_endpoint_capture":cfg_locked.load()?"fixed_A":"test_or_init"},
+            {"parameter_policy",(cfg_capture_mode.load()&&input_mode.load()!=0)?"test_endpoint_capture":cfg_locked.load()?"fixed_A":"test_or_init"},
+            {"tracking_profile",cfg_capture_mode.load()==2?"capture_fast":cfg_capture_mode.load()==1?"capture_hold":"legacy_tracker"},
             {"gap_policy",cfg_locked.load()?"hold_and_resume":"brake"},
             {"reference_policy",cfg_capture_mode.load()==2?"finite_endpoint_capture":cfg_delay.load()==0?"causal_latest_target":"buffered_quintic"},
             {"waiting_for_input",waiting_for_input.load()},{"hold_transition",hold_transition.load()},
             {"end_received",end_received.load()},{"final_reference_reached",final_reference.load()},
             {"pause_s",pause_s.load()},{"hold_count",hold_count.load()},
-            {"motion_limits",{{"source",cfg_capture_mode.load()?"test_endpoint_capture":cfg_fixed_limits.load()?"fixed_A":"motor_configuration"},{"velocity_min_deg_s",vmin},{"velocity_max_deg_s",vmax},{"acceleration_min_deg_s2",amin},{"acceleration_max_deg_s2",amax},{"jerk_max_deg_s3",jmax}}},
+            {"motion_limits",{{"source",(cfg_capture_mode.load()&&input_mode.load()!=0)?"test_endpoint_capture":cfg_fixed_limits.load()?"fixed_A":"motor_configuration"},{"velocity_min_deg_s",vmin},{"velocity_max_deg_s",vmax},{"acceleration_min_deg_s2",amin},{"acceleration_max_deg_s2",amax},{"jerk_max_deg_s3",jmax}}},
             {"input_source",input_mode.load()==0?"udp":input_mode.load()==1?"sample30":input_mode.load()==2?"constructed_long":"init"},
             {"stop_requested",stop.load()!=None},{"input_points",input_points.load()},{"input_scale",input_scale.load()},
             {"feedback_source",all_virtual.load()?"virtual":any_virtual.load()?"mixed":"real"},{"virtual_axes",flags},
@@ -191,6 +192,10 @@ public:
             throw std::runtime_error("timed_aj is fixed to tested A; only stream_id and delay=0/0.04 may vary");
         configure(id,fixed_a::input_dt,delay,fixed_a::lookahead,fixed_a::omega,fixed_a::jerk,
                   fixed_a::velocity_ff,fixed_a::acceleration_ff,fixed_a::bandwidth,fixed_a::terminal,fixed_a::startup,true,true);
+        if(delay==0){
+            fixed_a::apply_capture_fast(run_->engine);
+            auto& s=service();s.cfg_capture_mode=2;s.cfg_endpoint_tolerance=.5;s.cfg_jerk=12000;s.record_limits(run_->engine.limits);
+        }
     }
 protected:
     void requireReady(){
@@ -273,9 +278,8 @@ public:
             for(const auto& point:points)if(point[j]<m.minPos()||point[j]>m.maxPos())throw std::runtime_error("replay exceeds joint position limit");}
         configure(service().last_stream.load()+1,1./30,(preset=="A"||capture)?0:.04,1,omega,5000,vf,0,band,terminal,0,true,preset=="A"||preset=="A40"||capture);
         if(capture){
-            auto& e=run_->engine;e.capture_enabled=true;e.capture_always=preset!="capture_hold";
+            auto& e=run_->engine;fixed_a::apply_capture_fast(e);e.capture_always=preset!="capture_hold";
             e.capture_tolerance=(preset=="capture_direct"?.3:.5)*fixed_a::rad;
-            for(unsigned j=0;j<axes;++j){e.limits.amin[j]=-450*fixed_a::rad;e.limits.amax[j]=450*fixed_a::rad;e.limits.jerk[j]=12000*fixed_a::rad;}
             auto& s=service();s.cfg_capture_mode=e.capture_always?2:1;s.cfg_endpoint_tolerance=e.capture_tolerance/fixed_a::rad;s.cfg_jerk=12000;s.record_limits(e.limits);
         }
         run_->internal=true;run_->feed.points=std::move(points);

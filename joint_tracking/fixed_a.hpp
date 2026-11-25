@@ -12,6 +12,12 @@ inline constexpr double acceleration_deg_s2=225;
 inline constexpr char command_xml[]=R"(<Command name="timed_aj"><GroupParam name="options"><Param name="stream_id" default="0"/><Param name="input_dt" default="0.033333333333333333"/><Param name="delay" default="0"/><Param name="lookahead" default="1"/><Param name="omega" default="25"/><Param name="jerk" default="5000"/><Param name="velocity_ff" default="0.8"/><Param name="acceleration_ff" default="0"/><Param name="velocity_bandwidth" default="3"/><Param name="terminal_ff_time" default="0.040"/><Param name="startup_ff_time" default="0"/></GroupParam></Command>)";
 inline constexpr char test_command_xml[]=R"(<Command name="timed_aj_test"><GroupParam name="options"><Param name="preset" default="A"/></GroupParam></Command>)";
 
+// Production zero-buffer profile. Historical A limits above remain reproducible.
+inline void apply_capture_fast(Engine& e) noexcept {
+    e.capture_enabled=true;e.capture_always=true;e.capture_tolerance=.5*rad;
+    for(unsigned j=0;j<axes;++j){e.limits.amin[j]=-450*rad;e.limits.amax[j]=450*rad;e.limits.jerk[j]=12000*rad;}
+}
+
 inline bool compatible(double sample_dt,double buffer,std::uint64_t ahead,double w,double j,
                        double vf,double af,double band,double end,double start) noexcept {
     const std::array<double,8> values={sample_dt,w,j,vf,af,band,end,start};

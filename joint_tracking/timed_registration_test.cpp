@@ -116,10 +116,12 @@ int main(int argc,char** argv){try{
         }else std::cout<<"SKIP non-loopback probe: no active IPv4 network interface\n";
     }
     require(status["parameter_policy"]=="fixed_A"&&status["motion_limits"]["source"]=="fixed_A","fixed limits not visible");
+    require(status["tracking_profile"]=="capture_fast"&&status["parameters"]["endpoint_capture_mode"]==2&&status["parameters"]["endpoint_tolerance_deg"]==.5,"production fast capture not visible");
+    require(status["parameters"]["jerk_deg_s3"]==12000,"production jerk must report actual fixed limit");
     require(status["gap_policy"]=="hold_and_resume"&&!status["waiting_for_input"].get<bool>()&&!status["final_reference_reached"].get<bool>(),"hold/resume capability/state missing");
     for(unsigned j=0;j<12;++j){
         require(std::abs(status["motion_limits"]["velocity_max_deg_s"][j].get<double>()-timed_aj::fixed_a::velocity_deg_s[j])<1e-9,"wrong fixed velocity");
-        require(std::abs(status["motion_limits"]["acceleration_max_deg_s2"][j].get<double>()-225)<1e-9,"wrong fixed acceleration");
+        require(std::abs(status["motion_limits"]["acceleration_max_deg_s2"][j].get<double>()-450)<1e-9,"wrong fixed acceleration");
     }
     require(status["feedback_source"]==(scenario=="virtual"?"virtual":"real"),"feedback source is mislabelled");
     for(auto& flag:status["virtual_axes"])require(flag== (scenario=="virtual"),"per-axis feedback source mismatch");

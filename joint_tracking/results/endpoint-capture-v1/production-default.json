@@ -1,0 +1,13 @@
+{
+  "command": "timed_aj",
+  "profile": "capture_fast",
+  "delay_s": 0,
+  "endpoint_tolerance_deg": 0.5,
+  "acceleration_deg_s2": 450,
+  "jerk_deg_s3": 12000,
+  "cpp_tests_passed": 12,
+  "python_tests_passed": 17,
+  "real_motion_started": false,
+  "library_sha256": "5be7c13d951a994802c99d50c46dd4e8ee4687c945290b40e8b8b07ce1e91247",
+  "protocol_zip_sha256": "6eaf04c9e06aa970864151df47f09b91b987e3cec3f2bfc47aac434cd4d550f1"
+}
