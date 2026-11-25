@@ -26,7 +26,7 @@ def table(headers,rows):
     return '<div class="scroll"><table><thead><tr>'+''.join('<th>'+html.escape(str(h))+'</th>' for h in headers)+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<td>'+html.escape(str(c))+'</td>' for c in row)+'</tr>' for row in rows)+'</tbody></table></div>'
 def fmt(x,n=3):return '—' if x is None else f'{x:.{n}f}'
 def export_csv(path,headers,rows):
-    with path.open('w',newline='') as out:w=csv.writer(out);w.writerow(headers);w.writerows(rows)
+    with path.open('w',newline='') as out:w=csv.writer(out,lineterminator="\n");w.writerow(headers);w.writerows(rows)
 
 def report(root,dest):
     dest.mkdir(parents=True,exist_ok=True);figures=dest/'figures';figures.mkdir(exist_ok=True)
