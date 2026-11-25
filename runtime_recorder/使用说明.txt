@@ -125,7 +125,7 @@ link：bit0 在线、bit1 OP、bit2 虚拟轴。
 元数据同时保留原始 Unix 纳秒时间和 local_start_time；已有旧命名文件仍能读取、恢复。
 每次记录使用唯一 session_id；文件达到 64 MiB 后分卷，逻辑上仍是同一次记录。
 文件超过分卷阈值时可能多出一个样本/事件及结束记录。
-目录中所有 .rlog 默认总量上限 1 GiB，达到上限停止记录并报错，不删除或覆盖旧日志。
+目录中所有 .rlog 默认总量上限 10 GiB，达到上限停止记录并报错，不删除或覆盖旧日志。
 需由使用者归档旧日志。写盘错误时可能缺少结束标记，仍可恢复有效前缀。
 新建文件以 0640 权限保存；控制器通常以 root 运行，归档/读取时需相应权限。
 
@@ -171,7 +171,7 @@ events 输出 JSON Lines，包含故障文本等状态变化事件。
   KAANH_RECORD_SYNC_MS          默认 100，允许 1..60000
   KAANH_RECORD_HEARTBEAT_MS     默认 5000，允许 10..3600000
   KAANH_RECORD_SEGMENT_BYTES    默认 67108864，最小 4096
-  KAANH_RECORD_TOTAL_BYTES      默认 1073741824，必须不小于单卷容量
+  KAANH_RECORD_TOTAL_BYTES      默认 10737418240（10 GiB），必须不小于单卷容量
 
 例：sudo env KAANH_RECORD_SYNC_MS=50 ./kaanhbin
 记录器适配启动时的控制器、轴与 PDO 配置；变更轴池、主站或 PDO 后应重启控制程序。

@@ -1,0 +1,56 @@
+启动免密登录变更记录（2026-11-11）
+
+目标：每次通过项目根目录的 kaanhbin 启动控制器后，无需手动输入程序登录密码。
+基线提交：c60dbd7 first commit。
+
+对照结果：
+A10_new/main.cpp 在 cs.init() 后调用 a10_auth::auto_login_manufacturer。
+当前项目已有等价逻辑：startup_login/a10_startup_login.hpp 与启动适配库，
+但 kaanhbin 将 KAANH_STARTUP_AUTO_LOGIN 固定为 0。
+本次复用现有 SDK 2.5.10.4 适配，将启动脚本改为默认 1，并允许显式设置 0。
+没有替换控制器 ELF 或已部署的记录/登录共享库。
+
+变更文件：
+kaanhbin：默认启用自动登录，保留参数、工作目录与记录库加载。
+startup_login/tests/launcher_test.py：启动脚本的五项自动化检查。
+startup_login/CMakeLists.txt：将脚本检查纳入 CTest。
+startup_login/使用说明.txt：更新默认行为、关闭方法与验收入口。
+本文件：记录基线、验证及人工验收步骤。
+
+人工验收：
+1. 按现场原有流程退出旧程序，再在项目根目录执行 sudo ./kaanhbin。
+2. 应出现“自动登录成功：当前用户为 Manufacturer（厂家）。”。
+3. 使用现有命令通道执行 get，检查 ret_context.user_management_msg.user
+   为 Manufacturer；不需要执行 login，也不需要输入程序登录密码。
+4. 手动 logout 后应保持退出状态；重新启动程序后才再次自动登录。
+5. 如需恢复手动登录，执行 sudo env KAANH_STARTUP_AUTO_LOGIN=0 ./kaanhbin。
+本次不启动实际控制器，以上现场验收仍待用户执行。
+
+重新构建与验证：
+cmake -S startup_login -B build/startup-auto-login-20261111 -DCMAKE_BUILD_TYPE=Release -DKAANH_SDK_VERSION=2.5.10.4
+cmake --build build/startup-auto-login-20261111 -j2
+ctest --test-dir build/startup-auto-login-20261111 --output-on-failure
+
+代码管理：
+当前环境将 .git 设为只读，创建功能分支失败，因此本次未创建 Git 提交。
+完整变更补丁保存于 build/startup-auto-login-20261111/review/startup-auto-login.patch。
+修改前的启动脚本保存于同目录 kaanhbin.before。
+可在本机终端执行以下命令完成提交（代码已在工作区，无需再次应用补丁）：
+git switch -c feat/startup-auto-login
+git add -- kaanhbin startup_login/CMakeLists.txt startup_login/tests/launcher_test.py startup_login/使用说明.txt startup_login/验收记录-2026-11-11.txt
+git commit -m "Enable startup auto login by default"
+
+部署文件校验（修改前后保持一致）：
+522062f0fb78a795ad0e61f5b5cfdfc575ef0b8d3fd263579a5c27eb6cabd6aa  startup_login/libkaanh_startup_login.so
+b9a7eb58549a5d259ece9c3db503336efb2da14b8ec79efbe6aa459b51c31ba3  kaanhbin.sdk-2.5.10.4
+
+验证结果：
+- SDK 2.5.10.4 Release 重新构建成功。
+- CTest 共 19 项：18 项通过，1 项因环境禁止网络 socket 而跳过，0 项失败。
+- 跳过项 runtime_recorder_sdk_adapter 是本机 WebSocket 传输测试，仍待现场环境验证。
+- 登录相关 7 项均通过；其中启动脚本测试包含默认开启、显式关闭、空值默认、
+  参数与工作目录保持、控制器/库缺失诊断等 5 个用例。
+- 另外使用当前实际部署的 libkaanh_startup_login.so 运行 hook 离线场景通过：
+  SDK 成功登录 Manufacturer、原初始化被调用、logout 后不会重复自动登录。
+- sh -n kaanhbin 通过；git diff --check 通过。
+- 现场尚待验收：真实控制器启动、get 返回用户角色。

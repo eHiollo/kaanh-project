@@ -112,7 +112,7 @@ void prepare(Adapter& a,CS& cs) {
         {"valid_bits",{{"robot",0},{"bus",1}}},{"robot_motion_note","SDK reserved state; use measured axis velocity to assess motion"}}.dump();
     Config c;if(const auto* p=std::getenv("KAANH_RECORD_DIR"))c.directory=p;
     c.sync_ms=env_number("KAANH_RECORD_SYNC_MS",100);c.heartbeat_ms=env_number("KAANH_RECORD_HEARTBEAT_MS",5000);
-    c.segment_bytes=env_number("KAANH_RECORD_SEGMENT_BYTES",64ULL*1024*1024);c.total_bytes=env_number("KAANH_RECORD_TOTAL_BYTES",1024ULL*1024*1024);
+    c.segment_bytes=env_number("KAANH_RECORD_SEGMENT_BYTES",c.segment_bytes);c.total_bytes=env_number("KAANH_RECORD_TOTAL_BYTES",c.total_bytes);
     a.recorder=std::make_unique<Recorder>(c);
 }
 }

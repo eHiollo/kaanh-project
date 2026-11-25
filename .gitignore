@@ -3,6 +3,7 @@
 /log/
 /syslog.db
 /syslog.db-*
+*.rlog
 
 # Python caches and editor backup files
 __pycache__/

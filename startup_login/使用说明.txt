@@ -1,3 +1,36 @@
+2026-11-20 更新：恢复 SDK 2.5.10.6 启动自动登录
+当前说明以本段为准，后文为历史记录。
+升级覆盖了 kaanhbin 启动脚本；现已恢复脚本，执行原厂 kaanhbin.sdk-2.5.10.6。
+原厂新版 ELF 按字节保留；自动登录和运行记录适配库已使用 2.5.10.6 重新编译。
+运行：在项目根目录执行 sudo ./kaanhbin。
+启动初始化完成后默认登录 Manufacturer（厂家）；手动 logout 后不重复登录。
+关闭自动登录：sudo env KAANH_STARTUP_AUTO_LOGIN=0 ./kaanhbin。
+此次未重启或启动真实控制器，下一次正常启动生效。
+应显示“自动登录成功：当前用户为 Manufacturer（厂家）。”；可通过 get 确认用户角色。
+离线 CTest：18 项通过、1 项网络适配测试跳过、0 项失败；启动脚本另有 5 项用例通过。
+kaanh.xml 和 ethercat.xml 未改动；新版 follower 功能随原厂 SDK 保留。
+备份：startup_login/backup/upgrade-2.5.10.6-20261120_141405
+回退入口：控制器退出后，将 kaanhbin.sdk-2.5.10.6 复制到临时文件，原子替换 kaanhbin。
+重建：
+  cmake -S startup_login -B build/auto-login-sdk-2.5.10.6 -DCMAKE_BUILD_TYPE=Release -DKAANH_SDK_VERSION=2.5.10.6
+  cmake --build build/auto-login-sdk-2.5.10.6 -j2
+  ctest --test-dir build/auto-login-sdk-2.5.10.6 --output-on-failure
+
+2026-11-11 更新：启动时默认免密登录
+当前说明以本段为准，后文为历史记录。
+已对照 A10_new/a10_startup_login.hpp 和 main.cpp：通过现有适配库在
+ControlServer::init() 成功后，使用 SDK 登录 Manufacturer（厂家）角色。
+当前 SDK 为 2.5.10.4，继续执行 kaanhbin.sdk-2.5.10.4。
+原启动脚本将 KAANH_STARTUP_AUTO_LOGIN 固定为 0，本次改为默认 1。
+保持运行方式：在项目根目录 sudo ./kaanhbin，不需要再输入程序登录密码。
+sudo 的系统权限密码属于操作系统权限验证，本修改不改变该行为。
+手动关闭自动登录：sudo env KAANH_STARTUP_AUTO_LOGIN=0 ./kaanhbin
+恢复默认：下一次正常执行 sudo ./kaanhbin 即可。
+仅启动时尝试一次；手动 logout 后不会自动重新登录；已有其他角色不会被替换。
+口令使用控制器本地日期在内存生成，不写入口令配置或输出提示。
+当前运行中的进程不会受脚本修改影响，下一次启动生效。
+验收、离线测试结果及代码管理限制见 startup_login/验收记录-2026-11-11.txt。
+
 2026-11-09 最终现场验收：同名入口已恢复，SDK2.5.10.4记录模块已加载。
 18项离线测试通过；5999静止记录、心跳、正常断开后立即保存均通过，结束原因disconnected。
 Socket断开桥接保留原SDK处理，接口级回调被清空时仍能保存，不在Socket回调等待命令锁。

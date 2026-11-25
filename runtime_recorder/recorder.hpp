@@ -30,7 +30,7 @@ struct Sample {
 };
 struct Config {
     std::filesystem::path directory="log/robot_state";
-    std::uint64_t segment_bytes=64ULL*1024*1024, total_bytes=1024ULL*1024*1024;
+    std::uint64_t segment_bytes=64ULL*1024*1024, total_bytes=10ULL*1024*1024*1024;
     std::uint64_t sync_ms=100, heartbeat_ms=5000;
 };
 enum class Stop : unsigned { none, disconnected, heartbeat_timeout, shutdown, io_error, capacity, sampling_error };
