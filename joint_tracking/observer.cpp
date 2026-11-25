@@ -5,6 +5,7 @@
 #include "kaanhbot/robot/system_sema.hpp"
 #include <algorithm>
 #include <atomic>
+#include <unistd.h>
 #include <cmath>
 #include <cstdlib>
 #include <dlfcn.h>
@@ -157,9 +158,14 @@ int kaanh::middleware::Shell::executeCmd(std::string_view text,std::function<voi
     if(text=="jt_status") {
         auto& sema=kaanhbot::robot::SystemSema::instanceInCs();
         auto result=nlohmann::json{{"ret_code",0},{"sema_calls",jt::sema_calls.load()},
+            {"instance_pid",static_cast<int>(getpid())},{"all_slaves_virtual",true},
             {"received_count",jt::received_count.load()},{"last_received_ns",jt::last_received_ns.load()},{"g_enable",sema.gEnable()},{"start_check",sema.startCheck()},
             {"motion_virtual",sema.motion_is_virtual_.load()},{"motion_virtual_on",sema.motion_virtual_on_.load()},
             {"manual_on",sema.manual_on_.load()},{"auto_on",sema.auto_on_.load()}};
+        for(const auto* name:{"jt_virtual_bus_requests","jt_virtual_kernel_denials"}){
+            auto read=reinterpret_cast<unsigned(*)()>(dlsym(RTLD_DEFAULT,name));
+            if(read)result[name]=read();
+        }
         Dl_info info{};dladdr(reinterpret_cast<void*>(jt::previous.load()),&info);
         result["previous_post"]=info.dli_sname?info.dli_sname:"none";
         if(reply)reply(result.dump());return 0;

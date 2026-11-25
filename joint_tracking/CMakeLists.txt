@@ -61,3 +61,8 @@ add_executable(endpoint_capture_test endpoint_capture_test.cpp)
 add_test(NAME timed_endpoint_capture COMMAND endpoint_capture_test)
 add_executable(capture_engine_test capture_engine_test.cpp)
 add_test(NAME timed_capture_engine COMMAND capture_engine_test)
+
+# Loaded only by the isolated parallel virtual runner, never by kaanhbin.
+add_library(virtual_rt_guard SHARED virtual_rt_guard.cpp)
+target_include_directories(virtual_rt_guard PRIVATE ${kaanhbot_INCLUDE_DIRS} /opt/etherlab/include)
+target_link_libraries(virtual_rt_guard PRIVATE /usr/aris/aris-2.5.10.6/lib/release/libaris_lib.so dl pthread)

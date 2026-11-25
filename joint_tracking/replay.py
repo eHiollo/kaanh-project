@@ -124,21 +124,34 @@ def move_initial(c, initial):
 
 class Session:
     def __init__(self, output, timed=False):
+        parallel=os.environ.get('JT_PARALLEL_VIRTUAL')=='1'
+        offset=10000 if parallel else 0
+        if parallel:
+            # This mode is entered only by parallel_virtual.py after unshare.
+            if os.readlink('/proc/self/ns/net')==os.environ.get('JT_HOST_NETNS'):
+                raise RuntimeError('parallel virtual SDK requires a separate network namespace')
+            if not os.environ.get('JT_HOST_NETNS'):raise RuntimeError('missing host namespace identity')
         self.output=Path(output).resolve()
         self.output.mkdir(parents=True,exist_ok=False)
-        self.runtime=prepare(ROOT/'build/joint-tracking-runs'/(self.output.parent.name+'-'+self.output.name))
+        self.runtime=prepare(ROOT/'build/joint-tracking-runs'/(self.output.parent.name+'-'+self.output.name),port_offset=offset)
+        self.port_offset=offset;self.udp_port=10000+offset
         self.ports=validate(self.runtime/'kaanh.xml')
         if timed:
             with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as probe:
-                probe.bind(('127.0.0.1',10000))
-            self.ports.append(10000)
+                probe.bind(('127.0.0.1',self.udp_port))
+            self.ports.append(self.udp_port)
         env=dict(os.environ,JT_OBSERVER_DIR=str(self.output),KAANH_STARTUP_AUTO_LOGIN='1',
                  KAANH_RECORD_DIR=str(self.runtime/'production_record'),
                  LD_PRELOAD=str(ROOT/'build/joint-tracking/libjoint_tracking_observer.so')+':'+
                             str(ROOT/'startup_login/libkaanh_startup_login.so'))
         if timed:
             env['TIMED_AJ_RECORD_DIR']=str(self.output)
+            env['TIMED_AJ_BIND_ADDRESS']='127.0.0.1'
+            env['TIMED_AJ_UDP_PORT']=str(self.udp_port)
             env['LD_PRELOAD']=str(ROOT/'build/joint-tracking/libtimed_aj_plan.so')+':'+env['LD_PRELOAD']
+        if parallel:
+            env['JT_VIRTUAL_RT_PRIORITY']='10'
+            env['LD_PRELOAD']=str(ROOT/'build/joint-tracking/libvirtual_rt_guard.so')+':'+env['LD_PRELOAD']
         self.log=(self.output/'controller.log').open('w')
         self.process=subprocess.Popen([str(ROOT/'kaanhbin.sdk-2.5.10.6')],cwd=self.runtime,
                                       env=env,stdin=subprocess.PIPE,stdout=self.log,stderr=subprocess.STDOUT)
@@ -148,15 +161,21 @@ class Session:
                 if self.process.poll() is not None:
                     raise RuntimeError('controller exited: '+str(self.process.returncode))
                 try:
-                    self.client=Client();break
+                    self.client=Client(port=5867+offset,plan_port=5888+offset);break
                 except OSError:time.sleep(.1)
             if self.client is None:raise RuntimeError('external interface timeout')
+            identity=self.client.command('jt_status')
+            if identity.get('instance_pid')!=self.process.pid or not identity.get('all_slaves_virtual'):
+                self.client.close();self.client=None
+                raise RuntimeError('virtual SDK identity mismatch; refusing control commands')
             self.client.command('set_op_mode --manual')
             self.client.command('set_jog_vel --vel_percent=100')
             self.client.command('manual_en')
             # SDK startup gate is separate from action execution timing.
             for _ in range(1500):
-                if self.client.state()['robot_msg']['activate']=='Enabled':break
+                robot=self.client.state()['robot_msg']
+                if robot.get('cs_error_code'):raise RuntimeError('virtual SDK startup fault: '+str(robot))
+                if robot['activate']=='Enabled':break
                 time.sleep(.04)
             else:raise RuntimeError('virtual enable timeout')
         except BaseException:
@@ -175,7 +194,9 @@ class Session:
         self.log.close()
         (self.output/'session.json').write_text(json.dumps(dict(
             controller_returncode=self.process.returncode, commands=self.client.commands if self.client else [],
-            runtime=str(self.runtime),ports_checked=self.ports),ensure_ascii=False,indent=2)+'\n')
+            runtime=str(self.runtime),ports_checked=self.ports,port_offset=self.port_offset,
+            pid=self.process.pid,network_namespace=os.readlink('/proc/self/ns/net')),
+            ensure_ascii=False,indent=2)+'\n')
 
 
 def run(case, output, shared=None):

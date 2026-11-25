@@ -1,3 +1,6 @@
+实机运行时并行虚拟验证：parallel_virtual.py；用法见“虚拟并行测试说明.txt”。
+独立网络/端口/运行目录，测试专用虚拟总线适配，不修改或重启实机。
+
 2026-11-25 最新：生产timed_aj已切换capture_fast，直接接原上游模型。
 0ms、端点±0.5°、速度135/162°/s、加速度450°/s²、jerk12000°/s³。
 启动/UDP协议不变；状态tracking_profile=capture_fast。重启kaanhbin加载新库。

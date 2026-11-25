@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "cpp_tests_passed": 12,
+  "python_tests_passed": 19,
+  "hardware_pids": [
+    3081134
+  ],
+  "hardware_pids_unchanged": true,
+  "hardware_rt_settings_unchanged": true,
+  "source_xml_unchanged": true,
+  "virtual_pid": 239418,
+  "virtual_exit_code": 0,
+  "virtual_points_received": 20,
+  "virtual_points_consumed": 20,
+  "virtual_reason": 0,
+  "virtual_device_handles": [],
+  "virtual_bus_requests": 1,
+  "physical_kernel_request_attempts": 0,
+  "virtual_cpu": 2,
+  "virtual_rt_priority": 10,
+  "real_motion_commands": false,
+  "hardware_cycle_jitter_measured": false,
+  "source_sha256": {
+    "joint_tracking/parallel_virtual.py": "8d467ad9c7fbe36dd76246c4961da781db6dcb0e2f8d07597ea7c6a5ea4b9ddf",
+    "joint_tracking/prepare.py": "a3d9a17aa8a8ee75de7f4162fe636cf9158b6173bf3a936884c8ad0f4307f057",
+    "joint_tracking/replay.py": "c6cdacbef9c8df009969f4e1fdd448285022e230cf40ad66f3a702e68d75fef6",
+    "joint_tracking/observer.cpp": "2c8283fb6f3783d618f6596ccea545f9c9b809771b53c55faaf3cffdd121f75f",
+    "joint_tracking/virtual_rt_guard.cpp": "80b7a2e95369ae882c16b9c52eea42b7de8368af63465f5e70a3762f22db3ac8",
+    "build/joint-tracking/libvirtual_rt_guard.so": "6bc1cf399a4ce58cddbba5ce16ca3edf8ee32874ef844875386339d981d13ba3",
+    "build/joint-tracking/libjoint_tracking_observer.so": "01b64593b301f2b0d6bb4f32a619357047bce0fe304bb61f00ae37d3e04936c2",
+    "build/joint-tracking/libtimed_aj_plan.so": "5be7c13d951a994802c99d50c46dd4e8ee4687c945290b40e8b8b07ce1e91247"
+  }
+}

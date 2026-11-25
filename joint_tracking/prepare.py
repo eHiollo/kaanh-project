@@ -52,7 +52,9 @@ def validate(config):
     return check_ports(config)
 
 
-def prepare(dest):
+def prepare(dest, port_offset=0):
+    if type(port_offset) is not int or not 0<=port_offset<=45000:
+        raise ValueError('invalid virtual port offset')
     dest = Path(dest).resolve()
     if dest.exists():
         raise FileExistsError(f'refuse to overwrite runtime: {dest}')
@@ -60,10 +62,19 @@ def prepare(dest):
     tree = ET.parse(ROOT / 'kaanh.xml')
     r = tree.getroot()
     changes = []
+    port_map = {}
     for x in r.iter():
         if x.tag == 'EthercatSlave' or 'is_virtual' in x.attrib:
             changes.append({'tag': x.tag, 'id': x.get('phy_id'), 'old': x.get('is_virtual'), 'new': 'true'})
             x.set('is_virtual', 'true')
+        if x.tag != 'CameraInfo':
+            for key in ('port','file_socket_port'):
+                if x.get(key):
+                    original=int(x.get(key));replacement=original+port_offset
+                    if not 1<=replacement<=65535:raise ValueError('virtual port out of range')
+                    port_map[str(original)]=replacement;x.set(key,str(replacement))
+        if port_offset and x.tag=='ModbusTcpServer':x.set('ip','127.0.0.1')
+        if port_offset and x.tag=='System':x.set('mount_dir',str(dest/'media'))
     pool = r.find('.//PlanPoolObject')
     # The native interface suite does not preload the timed plugin. Timed
     # sessions register their plans at init, keeping this clone usable for both.
@@ -84,16 +95,18 @@ def prepare(dest):
         if x.tag == 'EthercatSlave' or 'is_virtual' in x.attrib:
             x.set('is_virtual', 'true')
     ethercat.write(dest / 'ethercat.xml', encoding='utf-8', xml_declaration=True)
-    # Copy mutable programs; read-only model/translation resources may be shared.
+    # Each runtime owns mutable programs, templates, translations and databases.
     shutil.copytree(ROOT / 'program', dest / 'program')
     for resource in ('doc', 'translate_resources'):
-        (dest / resource).symlink_to(ROOT / resource, target_is_directory=True)
+        shutil.copytree(ROOT / resource, dest / resource)
+    (dest / 'media').mkdir()
     (dest / 'web').mkdir()
     (dest / 'log').mkdir()
     (dest / 'manifest.json').write_text(json.dumps({
         'baseline': '2c09160', 'sdk': '2.5.10.6', 'source_xml_sha256': sha(ROOT / 'kaanh.xml'),
         'virtual_xml_sha256': sha(dest / 'kaanh.xml'), 'changes': changes,
         'sample_period_ns': 4000000, 'gripper_io': False,
+        'port_offset':port_offset,'port_map':port_map,
         'physical_mapping': {'left': {'ee_id': 1, 'motor_ids': list(range(6, 12))},
                              'right': {'ee_id': 0, 'motor_ids': list(range(6))}},
     }, ensure_ascii=False, indent=2) + '\n')

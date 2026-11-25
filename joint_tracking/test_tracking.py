@@ -161,6 +161,38 @@ class TrackingTests(unittest.TestCase):
             ET.ElementTree(after).write(dest/'kaanh.xml')
             with self.assertRaises(ValueError):validate(dest/'kaanh.xml')
 
+    def test_parallel_session_refuses_host_namespace_before_creating_runtime(self):
+        from replay import Session
+        import os
+        with tempfile.TemporaryDirectory() as d:
+            output=Path(d)/'must-not-exist'
+            env={'JT_PARALLEL_VIRTUAL':'1','JT_HOST_NETNS':os.readlink('/proc/self/ns/net')}
+            with patch.dict(os.environ,env):
+                with self.assertRaisesRegex(RuntimeError,'separate network namespace'):Session(output,timed=True)
+            self.assertFalse(output.exists())
+
+    def test_parallel_virtual_ports_and_mutable_resources_are_separate(self):
+        with tempfile.TemporaryDirectory() as d:
+            dest=prepare(Path(d)/'parallel',port_offset=10000)
+            before=ET.parse(ROOT/'kaanh.xml').getroot();after=ET.parse(dest/'kaanh.xml').getroot()
+            for a,b in zip(before.iter(),after.iter()):
+                # Plan registration below intentionally changes element layout.
+                if a.tag!=b.tag:break
+                for key in ('port','file_socket_port'):
+                    if a.get(key) and a.tag!='CameraInfo':self.assertEqual(int(b.get(key)),int(a.get(key))+10000)
+            self.assertEqual(after.find('.//ModbusTcpServer').get('port'),'10502')
+            self.assertEqual(after.find('.//ModbusTcpServer').get('ip'),'127.0.0.1')
+            self.assertEqual(after.find('.//System').get('file_socket_port'),'16789')
+            manifest=json.loads((dest/'manifest.json').read_text())
+            for port in ('5867','5888','5999','9998','9999'):
+                self.assertEqual(manifest['port_map'][port],int(port)+10000)
+            self.assertFalse((dest/'doc').is_symlink())
+            self.assertFalse((dest/'translate_resources').is_symlink())
+            self.assertEqual(after.find('.//System').get('mount_dir'),str(dest/'media'))
+            with patch('prepare.check_ports',return_value=[]):validate(dest/'kaanh.xml')
+            for a,b in zip(before.findall('.//MotorConfig'),after.findall('.//MotorConfig')):
+                self.assertEqual(a.attrib,b.attrib)
+
     def test_occupied_port_is_rejected(self):
         with tempfile.TemporaryDirectory() as d, socket.socket() as s:
             s.bind(('0.0.0.0',0));s.listen()

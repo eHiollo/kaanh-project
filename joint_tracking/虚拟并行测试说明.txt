@@ -1,0 +1,56 @@
+实机与虚拟 SDK 并行测试（2026-11-25）
+===================================
+实机程序可以保持运行，无需改现场 kaanh.xml、停止实机或重启实机程序。
+本工具自行创建和退出虚拟实例，检查失败时只退出自己的进程。
+
+快速验证（每次换一个未使用的结果目录）：
+  sudo build/joint-tracking-venv/bin/python joint_tracking/parallel_virtual.py build/parallel-virtual/run01
+
+回放此前真实30点、A及三种capture预设比较：
+  sudo build/joint-tracking-venv/bin/python joint_tracking/parallel_virtual.py build/parallel-virtual/run02 --suite capture
+首次虚拟回init按原低速执行，可能需要约50秒；这是初始化时间，不是动作块执行时间。
+快速验证发送的是标注为构造数据的20个小幅正弦目标，各点一次、30Hz、最后一点final=true。
+使用生产timed_aj入口，实际接收与消费20点；不是原始真实模型数据。
+默认运行结束后退出虚拟实例，未设置常驻后台服务。
+
+隔离范围
+--------
+- 独立进程、运行目录、XML副本、程序、模板、翻译资源、syslog与动作记录。
+- 所有EtherCAT和外设从站先置is_virtual=true并校验，原轴序、标定、位置限制和4ms周期保留。
+- XML监听端口统一加10000：5867→15867，5888→15888，5999→15999，
+  9999→19999，9998→19998，502→10502，6789→16789，8001→18001。
+  自定义timed_aj目标UDP改为127.0.0.1:20000。
+- 使用Linux独立网络命名空间，只启用lo，不配置物理网卡、veth或对外转发。
+  所以这些虚拟端口不出现在宿主机监听列表，也不能直接从宿主机/外部电脑连接。
+  测试客户端随实例在同一网络命名空间内运行，不会误连实机的同名接口。
+- 发送使能/运动之前，核验jt_status实例PID与自己启动的PID一致且全部从站虚拟。
+- 虚拟进程默认绑到允许的最高编号CPU，可用--cpu指定；不修改实机CPU亲和性。
+  普通线程nice=10；测试专用库将SDK实时线程从FIFO99限制到FIFO10。
+  验证记录显示实机仍FIFO99、原CPU亲和性不变，虚拟线程仅在CPU2、FIFO10。
+  这不是物理CPU独占：实机仍可在CPU2调度，同机还共享缓存、内存及IO。
+
+为什么需要测试专用总线适配层
+----------------------------
+仅改is_virtual仍不够：SDK启动会调用aris_ecrt_master_request，尝试保留真实EtherCAT主站。
+第一次并行启动被正在运行的实机主站拒绝，虚拟实例已退出，实机继续运行。
+现在只在并行虚拟子进程预加载libvirtual_rt_guard.so：
+校验独立网络、14个全虚拟从站和4ms周期后，将EtherCAT底层收发与链路状态替换为虚拟实现。
+保留SDK控制循环、模型、Plan、UDP队列及原生虚拟电机反馈；不调用真实ecrt_request_master。
+另拒绝任何意外的ecrt_request_master/ecrt_open_master调用，禁止总线扫描。
+该库绝不加入生产kaanhbin启动器，也不复制覆盖生产libtimed_aj_plan.so。
+这是带虚拟总线适配层的SDK软件链路测试，不能当作真实EtherCAT通讯或电机精度验收。
+
+验证与记录
+----------
+parallel_smoke.json：虚拟PID、线程优先级/CPU、适配层计数、20个发送目标和完成状态。
+isolation.json：实机PID、网络命名空间、实时线程设置、源XML校验值与宿主监听的前后快照。
+session.json、controller.log、stream_*、cycles.csv/events.csv：独立完整原始记录。
+实机只读取/proc及ss进行检查，不连接其WebSocket、不发送GET/UDP或停止指令。
+观察到实机PID与实时线程设置保持不变，仅证明本次隔离与存活检查通过；
+没有采集实机控制周期逐周期数据，不能据此宣称同机并行对4ms周期零影响。
+独立网络不能隔离文件系统设备访问，因此额外使用全虚拟校验、总线适配和设备句柄检查。
+
+重新编译测试工具：
+  cmake -S joint_tracking -B build/joint-tracking -DCMAKE_BUILD_TYPE=Release
+  cmake --build build/joint-tracking -j2
+此流程更新build目录中的测试库；无需部署或重启现场实机。
