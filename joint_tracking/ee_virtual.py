@@ -62,6 +62,8 @@ def run(output,quick=False):
             if not invalid and record['stopped']['reason'] not in (0,1):raise RuntimeError('unexpected EE stop')
             if gap and record['stopped']['hold_count']<1:raise RuntimeError('block gap did not exercise hold/resume')
             client.close();client=None
+        replay('derived_real20','FK of first selected20 real joint prediction points, not native EE model output',20,real_poses[:20])
+        wait_plan(session.client,'timed_aj_init --speed=30 --acceleration=100 --jerk=2000',30)
         replay('derived_real30','FK of real joint prediction, not native EE model output',30,real_poses)
         replay('two_blocks','constructed Cartesian translations, unmarked ordinary block boundary',40,gap=True)
         if not quick:replay('long1000_jitter','constructed Cartesian translations with quaternion sign flips and +/-1.5ms send jitter',1000,jitter=True)

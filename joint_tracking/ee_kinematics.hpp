@@ -45,6 +45,26 @@ public:
         }
         return true;
     }
+    bool forward_checked(const Vec& q,EePoses& result)noexcept {
+        model_->setInputPos(q.data());if(model_->forwardKinematics())return false;
+        for(unsigned i=0;i<2;++i){double pm[16];ees_[i]->updP();ees_[i]->getMpm(pm);aris::dynamic::s_pm2pq(pm,result[i].data());}
+        return true;
+    }
+    static constexpr double position_tolerance_m=.002,orientation_tolerance_rad=.003490658503988659;
+    bool valid_endpoint(const Vec& reference,const Vec& endpoint)noexcept {
+        EePoses expected{},actual{};
+        if(!forward_checked(reference,expected)||!forward_checked(endpoint,actual))return false;
+        for(unsigned i=0;i<2;++i){
+            double d2=0,dot=0;for(unsigned j=0;j<3;++j)d2+=std::pow(actual[i][j]-expected[i][j],2);
+            for(unsigned j=3;j<7;++j)dot+=actual[i][j]*expected[i][j];
+            // Margins cover the already-checked IK residual, not physical calibration error.
+            if(std::sqrt(d2)>position_tolerance_m-1e-6||2*std::acos(std::clamp(std::abs(dot),0.,1.))>orientation_tolerance_rad-.00035)return false;
+        }
+        return true;
+    }
+    static bool validate_endpoint(void* context,const Vec& reference,const Vec& endpoint)noexcept {
+        return static_cast<EeKinematics*>(context)->valid_endpoint(reference,endpoint);
+    }
     EePoses forward(const Vec& q){
         model_->setInputPos(q.data());
         if(model_->forwardKinematics())throw std::runtime_error("EE forward kinematics failed");

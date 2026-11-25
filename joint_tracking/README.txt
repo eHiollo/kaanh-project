@@ -1,3 +1,6 @@
+EE当前默认：2mm/0.2°几何门控快速收尾，自动收紧内部关节候选；timed_aj不变。
+最新结果results/timed-ee-fast-v2/结论.txt；EE协议包和客户端已同步。
+
 末端入口timed_ee已实现，复用timed_aj/capture_fast。位姿m+xyzw、ee0右/ee1左。
 接入说明：timed_ee接入说明.txt；隔离虚拟测量：results/timed-ee-v1/结论.txt。
 

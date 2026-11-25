@@ -43,7 +43,7 @@ class TimedEeTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):client.send(POSES)
 
     def test_completion_reads_joint_band_and_command_velocity(self):
-        commands=Mock();commands.command.return_value=dict(stream_id=9,active=True,reason=0,control_space='ee',final_reference_reached=True,consumed=1,parameters={'endpoint_tolerance_deg':0},command_joint_rad=[0]*12,joint_goal_rad=[0]*12,command_joint_velocity_rad_s=[0]*12,endpoint_position_error_m=[.0005]*2,endpoint_position_tolerance_m=.001,endpoint_orientation_error_rad=[0]*2,endpoint_orientation_tolerance_rad=.00174533)
+        commands=Mock();commands.command.return_value=dict(stream_id=9,active=True,reason=0,control_space='ee',final_reference_reached=True,endpoint_capture_complete=True,consumed=1,parameters={'endpoint_tolerance_deg':0},command_joint_rad=[0]*12,joint_goal_rad=[0]*12,command_joint_velocity_rad_s=[0]*12,endpoint_position_error_m=[.0005]*2,endpoint_position_tolerance_m=.001,endpoint_orientation_error_rad=[0]*2,endpoint_orientation_tolerance_rad=.00174533)
         client=TimedEeClient(command_client=commands);client.stream_id=9;client.index=1;client.ended=True
         try:
             with patch('timed_ee_client.time.sleep'):
@@ -52,7 +52,16 @@ class TimedEeTests(unittest.TestCase):
         finally:client.socket.close()
 
     def test_cartesian_completion_cannot_pass_on_joint_state_alone(self):
-        commands=Mock();commands.command.return_value=dict(stream_id=9,active=True,reason=0,control_space='ee',final_reference_reached=True,consumed=1,parameters={'endpoint_tolerance_deg':0},command_joint_rad=[0]*12,joint_goal_rad=[0]*12,command_joint_velocity_rad_s=[0]*12,endpoint_position_error_m=[.006]*2,endpoint_position_tolerance_m=.001,endpoint_orientation_error_rad=[0]*2,endpoint_orientation_tolerance_rad=.00174533)
+        commands=Mock();commands.command.return_value=dict(stream_id=9,active=True,reason=0,control_space='ee',final_reference_reached=True,endpoint_capture_complete=True,consumed=1,parameters={'endpoint_tolerance_deg':0},command_joint_rad=[0]*12,joint_goal_rad=[0]*12,command_joint_velocity_rad_s=[0]*12,endpoint_position_error_m=[.006]*2,endpoint_position_tolerance_m=.001,endpoint_orientation_error_rad=[0]*2,endpoint_orientation_tolerance_rad=.00174533)
+        client=TimedEeClient(command_client=commands);client.stream_id=9;client.index=1;client.ended=True
+        clock=iter(i*.02 for i in range(100))
+        try:
+            with patch('timed_ee_client.time.sleep'),patch('timed_ee_client.time.monotonic',side_effect=lambda:next(clock)):
+                with self.assertRaises(TimeoutError):client.wait_finished(timeout_s=.1,stable_s=0)
+        finally:client.socket.close()
+
+    def test_low_speed_near_target_still_waits_for_capture_completion(self):
+        commands=Mock();commands.command.return_value=dict(stream_id=9,active=True,reason=0,control_space='ee',final_reference_reached=True,endpoint_capture_complete=False,consumed=1,parameters={'endpoint_tolerance_deg':.3},command_joint_rad=[0]*12,joint_goal_rad=[0]*12,command_joint_velocity_rad_s=[0]*12,endpoint_position_error_m=[.0005]*2,endpoint_position_tolerance_m=.002,endpoint_orientation_error_rad=[0]*2,endpoint_orientation_tolerance_rad=.00349)
         client=TimedEeClient(command_client=commands);client.stream_id=9;client.index=1;client.ended=True
         clock=iter(i*.02 for i in range(100))
         try:

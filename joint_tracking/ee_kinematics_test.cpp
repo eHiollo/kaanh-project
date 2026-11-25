@@ -2,6 +2,12 @@
 #include "model_sample.hpp"
 #include <fstream>
 #include <iostream>
+#include <cstdlib>
+#include <new>
+static bool forbid_heap=false;
+void* operator new(std::size_t n){if(forbid_heap)std::abort();if(auto p=std::malloc(n?n:1))return p;throw std::bad_alloc();}
+void operator delete(void* p)noexcept{std::free(p);}
+void operator delete(void* p,std::size_t)noexcept{std::free(p);}
 using namespace timed_aj;
 void require(bool ok,const char* text){if(!ok)throw std::runtime_error(text);}
 int main(int argc,char** argv){try{
@@ -22,6 +28,10 @@ int main(int argc,char** argv){try{
  double pq[7]={0,0,0,0,0,std::sqrt(.5),std::sqrt(.5)},pm[16];aris::dynamic::s_pq2pm(pq,pm);
  require(std::abs(pm[0])<1e-12&&std::abs(pm[1]+1)<1e-12&&std::abs(pm[4]-1)<1e-12,"SDK quaternion is not xyzw");
  auto flipped=k.forward(k.seed);for(auto& pose:flipped)for(unsigned j=3;j<7;++j)pose[j]=-pose[j];require(k.solve(flipped,q)==0,"quaternion sign changed IK");
+ auto near=sample_initial,far=sample_initial;near[0]+=.0002;far[0]+=.05;
+ forbid_heap=true;
+ for(unsigned i=0;i<1000;++i){require(k.valid_endpoint(sample_initial,near),"near Cartesian endpoint rejected");require(!k.valid_endpoint(sample_initial,far),"out-of-band Cartesian endpoint accepted");}
+ forbid_heap=false;
  auto invalid=poses;invalid[0][3]=10;require(!EeKinematics::normalize(invalid),"bad quaternion accepted");
  invalid=poses;invalid[0][0]=100;require(k.solve(invalid,q)!=0,"unreachable pose accepted");
  std::cout<<"PASS independent-model full30 FK/IK, physical mapping, branch continuity, invalid/unreachable rejection; no SDK init or hardware\n";

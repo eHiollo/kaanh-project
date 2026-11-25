@@ -25,6 +25,8 @@ public:
     std::uint64_t next_index=0,final_index=0,consumed=0,constraint_cycles=0;
     bool capture_enabled=false,capture_always=false,capture_active=false,capture_was_waiting=false;
     double capture_tolerance=.3*std::acos(-1)/180,capture_elapsed=0;
+    using CaptureValidator=bool(*)(void*,const Vec&,const Vec&)noexcept;
+    CaptureValidator capture_validator=nullptr;void* capture_validator_context=nullptr;
     std::array<EndpointCapture,axes> captures{};
     unsigned capture_plans=0,capture_quintics=0;
     bool ended=false;
@@ -165,13 +167,19 @@ public:
         bool use_capture=capture_enabled&&state!=Braking&&(capture_always||waiting_for_input||ended);
         if(use_capture){
             if(!capture_active||(waiting_for_input&&!capture_was_waiting)){
-                const double tolerance=(waiting_for_input||ended)?capture_tolerance:0;
-                for(unsigned j=0;j<axes;++j){
-                    if(!captures[j].plan({p[j],v[j],a[j]},reference[j],tolerance,limits,j)){
-                        brake(CaptureInfeasible);use_capture=false;break;
+                double tolerance=(waiting_for_input||ended)?capture_tolerance:0;
+                bool accepted=false;
+                for(unsigned attempt=0;attempt<5;++attempt){
+                    bool planned=true;Vec endpoint{};
+                    for(unsigned j=0;j<axes;++j){
+                        if(!captures[j].plan({p[j],v[j],a[j]},reference[j],tolerance,limits,j)){planned=false;break;}
+                        endpoint[j]=captures[j].goal;++capture_plans;capture_quintics+=captures[j].polynomial;
                     }
-                    ++capture_plans;capture_quintics+=captures[j].polynomial;
+                    if(planned&&(!capture_validator||capture_validator(capture_validator_context,reference,endpoint))){accepted=true;break;}
+                    if(!capture_validator||tolerance==0)break;
+                    tolerance=attempt>=3?0:tolerance*.5;
                 }
+                if(!accepted){brake(CaptureInfeasible);use_capture=false;}
                 if(use_capture){capture_elapsed=0;capture_active=true;}
             }
             if(use_capture)capture_elapsed+=dt;

@@ -34,7 +34,7 @@ class TimedEeClient(TimedJointClient):
         return index
 
     def wait_finished(self,timeout_s=5,speed_tolerance_deg_s=.5,stable_s=.04):
-        """Wait for exact IK goal and the declared EE band; command FK is not real feedback."""
+        """Wait for capture completion and the declared EE band; command FK is not real feedback."""
         if not self.ended:raise RuntimeError('mark the final point before waiting for completion')
         deadline=time.monotonic()+timeout_s;quiet=None
         while time.monotonic()<deadline:
@@ -45,7 +45,7 @@ class TimedEeClient(TimedJointClient):
             near=max(abs(q-g) for q,g in zip(status['command_joint_rad'],status['joint_goal_rad']))<=tolerance+1e-9
             slow=max(abs(v) for v in status['command_joint_velocity_rad_s'])<=math.radians(speed_tolerance_deg_s)
             pose_near=max(status['endpoint_position_error_m'])<=status['endpoint_position_tolerance_m'] and max(status['endpoint_orientation_error_rad'])<=status['endpoint_orientation_tolerance_rad']
-            if status['final_reference_reached'] and status['consumed']==self.index and near and slow and pose_near:
+            if status['final_reference_reached'] and status['consumed']==self.index and near and slow and pose_near and status['endpoint_capture_complete']:
                 if quiet is None:quiet=now
                 if now-quiet>=stable_s:return status
             else:quiet=None

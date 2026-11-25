@@ -1,0 +1,76 @@
+{
+  "host_network_namespace": "net:[4026531840]",
+  "hardware_before": [
+    {
+      "pid": 3081134,
+      "cwd": "/home/kaanh/Desktop/kaanh-project",
+      "network_namespace": "net:[4026531840]",
+      "threads": [
+        {
+          "tid": 3082462,
+          "policy": 1,
+          "priority": 99,
+          "cpus": [
+            0,
+            1,
+            2
+          ],
+          "schedstat": [
+            486066398747,
+            30438500,
+            1709771
+          ]
+        }
+      ]
+    }
+  ],
+  "virtual_cpu": 2,
+  "port_offset": 10000,
+  "xml_sha256_before": "6e96f7edf716578a23aef50b7abe081c7936a8d74ec9f2d7dd5726a5f5df347f",
+  "command": [
+    "taskset",
+    "-c",
+    "2",
+    "nice",
+    "-n",
+    "10",
+    "unshare",
+    "--net",
+    "/home/kaanh/Desktop/kaanh-project/build/joint-tracking-venv/bin/python",
+    "/home/kaanh/Desktop/kaanh-project/joint_tracking/parallel_virtual.py",
+    "/home/kaanh/Desktop/kaanh-project/build/ee-virtual/fast-band2mm-20261125",
+    "--suite",
+    "ee",
+    "--inside"
+  ],
+  "host_listeners_before": "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                       \nudp   UNCONN 0      0            0.0.0.0:10000      0.0.0.0:*    users:((\"kaanhbin.sdk-2.\",pid=3081134,fd=11))\nudp   UNCONN 0      0            0.0.0.0:48054      0.0.0.0:*    users:((\"avahi-daemon\",pid=617,fd=14))       \nudp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=493,fd=13))    \nudp   UNCONN 0      0            0.0.0.0:631        0.0.0.0:*    users:((\"cups-browsed\",pid=112795,fd=7))     \nudp   UNCONN 0      0            0.0.0.0:5353       0.0.0.0:*    users:((\"avahi-daemon\",pid=617,fd=12))       \nudp   UNCONN 0      0            0.0.0.0:9998       0.0.0.0:*    users:((\"kaanhbin.sdk-2.\",pid=3081134,fd=9)) \nudp   UNCONN 0      0            0.0.0.0:9999       0.0.0.0:*    users:((\"kaanhbin.sdk-2.\",pid=3081134,fd=8)) \nudp   UNCONN 0      0               [::]:43010         [::]:*    users:((\"avahi-daemon\",pid=617,fd=15))       \nudp   UNCONN 0      0               [::]:5353          [::]:*    users:((\"avahi-daemon\",pid=617,fd=13))       \ntcp   LISTEN 0      128          0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=737,fd=3))                \ntcp   LISTEN 0      5            0.0.0.0:12345      0.0.0.0:*    users:((\"servertool\",pid=1839,fd=5))         \ntcp   LISTEN 0      10           0.0.0.0:502        0.0.0.0:*    users:((\"kaanhbin.sdk-2.\",pid=3081134,fd=6)) \ntcp   LISTEN 0      128        127.0.0.1:631        0.0.0.0:*    users:((\"cupsd\",pid=112775,fd=7))            \ntcp   LISTEN 0      5            0.0.0.0:5867       0.0.0.0:*    users:((\"kaanhbin.sdk-2.\",pid=3081134,fd=13))\ntcp   LISTEN 0      5            0.0.0.0:9876       0.0.0.0:*    users:((\"servertool\",pid=1839,fd=3))         \ntcp   LISTEN 0      5            0.0.0.0:5888       0.0.0.0:*    users:((\"kaanhbin.sdk-2.\",pid=3081134,fd=10))\ntcp   LISTEN 0      128        127.0.0.1:51446      0.0.0.0:*    users:((\"sshd\",pid=1918299,fd=7))            \ntcp   LISTEN 0      5            0.0.0.0:6789       0.0.0.0:*    users:((\"kaanhbin.sdk-2.\",pid=3081134,fd=3)) \ntcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=493,fd=14))    \ntcp   LISTEN 0      511        127.0.0.1:35435      0.0.0.0:*    users:((\"MainThread\",pid=241241,fd=21))      \ntcp   LISTEN 0      128        127.0.0.1:40925      0.0.0.0:*    users:((\"codex\",pid=568272,fd=40))           \ntcp   LISTEN 0      511        127.0.0.1:40471      0.0.0.0:*    users:((\"MainThread\",pid=241629,fd=21))      \ntcp   LISTEN 0      128        127.0.0.1:7897       0.0.0.0:*    users:((\"sshd\",pid=1918299,fd=9))            \ntcp   LISTEN 0      4096         0.0.0.0:8001       0.0.0.0:*    users:((\"kaanhbin.sdk-2.\",pid=3081134,fd=21))\ntcp   LISTEN 0      128             [::]:22            [::]:*    users:((\"sshd\",pid=737,fd=4))                \ntcp   LISTEN 0      128            [::1]:631           [::]:*    users:((\"cupsd\",pid=112775,fd=6))            \n",
+  "returncode": 0,
+  "hardware_after": [
+    {
+      "pid": 3081134,
+      "cwd": "/home/kaanh/Desktop/kaanh-project",
+      "network_namespace": "net:[4026531840]",
+      "threads": [
+        {
+          "tid": 3082462,
+          "policy": 1,
+          "priority": 99,
+          "cpus": [
+            0,
+            1,
+            2
+          ],
+          "schedstat": [
+            491667391837,
+            31102734,
+            1728318
+          ]
+        }
+      ]
+    }
+  ],
+  "xml_sha256_after": "6e96f7edf716578a23aef50b7abe081c7936a8d74ec9f2d7dd5726a5f5df347f",
+  "host_listeners_after": "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                       \nudp   UNCONN 0      0            0.0.0.0:10000      0.0.0.0:*    users:((\"kaanhbin.sdk-2.\",pid=3081134,fd=11))\nudp   UNCONN 0      0            0.0.0.0:48054      0.0.0.0:*    users:((\"avahi-daemon\",pid=617,fd=14))       \nudp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=493,fd=13))    \nudp   UNCONN 0      0            0.0.0.0:631        0.0.0.0:*    users:((\"cups-browsed\",pid=112795,fd=7))     \nudp   UNCONN 0      0            0.0.0.0:5353       0.0.0.0:*    users:((\"avahi-daemon\",pid=617,fd=12))       \nudp   UNCONN 0      0            0.0.0.0:9998       0.0.0.0:*    users:((\"kaanhbin.sdk-2.\",pid=3081134,fd=9)) \nudp   UNCONN 0      0            0.0.0.0:9999       0.0.0.0:*    users:((\"kaanhbin.sdk-2.\",pid=3081134,fd=8)) \nudp   UNCONN 0      0               [::]:43010         [::]:*    users:((\"avahi-daemon\",pid=617,fd=15))       \nudp   UNCONN 0      0               [::]:5353          [::]:*    users:((\"avahi-daemon\",pid=617,fd=13))       \ntcp   LISTEN 0      128          0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=737,fd=3))                \ntcp   LISTEN 0      5            0.0.0.0:12345      0.0.0.0:*    users:((\"servertool\",pid=1839,fd=5))         \ntcp   LISTEN 0      10           0.0.0.0:502        0.0.0.0:*    users:((\"kaanhbin.sdk-2.\",pid=3081134,fd=6)) \ntcp   LISTEN 0      128        127.0.0.1:631        0.0.0.0:*    users:((\"cupsd\",pid=112775,fd=7))            \ntcp   LISTEN 0      5            0.0.0.0:5867       0.0.0.0:*    users:((\"kaanhbin.sdk-2.\",pid=3081134,fd=13))\ntcp   LISTEN 0      5            0.0.0.0:9876       0.0.0.0:*    users:((\"servertool\",pid=1839,fd=3))         \ntcp   LISTEN 0      5            0.0.0.0:5888       0.0.0.0:*    users:((\"kaanhbin.sdk-2.\",pid=3081134,fd=10))\ntcp   LISTEN 0      128        127.0.0.1:51446      0.0.0.0:*    users:((\"sshd\",pid=1918299,fd=7))            \ntcp   LISTEN 0      5            0.0.0.0:6789       0.0.0.0:*    users:((\"kaanhbin.sdk-2.\",pid=3081134,fd=3)) \ntcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=493,fd=14))    \ntcp   LISTEN 0      511        127.0.0.1:35435      0.0.0.0:*    users:((\"MainThread\",pid=241241,fd=21))      \ntcp   LISTEN 0      128        127.0.0.1:40925      0.0.0.0:*    users:((\"codex\",pid=568272,fd=40))           \ntcp   LISTEN 0      511        127.0.0.1:40471      0.0.0.0:*    users:((\"MainThread\",pid=241629,fd=21))      \ntcp   LISTEN 0      128        127.0.0.1:7897       0.0.0.0:*    users:((\"sshd\",pid=1918299,fd=9))            \ntcp   LISTEN 0      4096         0.0.0.0:8001       0.0.0.0:*    users:((\"kaanhbin.sdk-2.\",pid=3081134,fd=21))\ntcp   LISTEN 0      128             [::]:22            [::]:*    users:((\"sshd\",pid=737,fd=4))                \ntcp   LISTEN 0      128            [::1]:631           [::]:*    users:((\"cupsd\",pid=112775,fd=6))            \n",
+  "hardware_pids_unchanged": true,
+  "hardware_rt_settings_unchanged": true
+}

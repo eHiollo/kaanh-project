@@ -87,6 +87,21 @@ def analyze(source,output):
         hit=np.flatnonzero(np.logical_and.accumulate(ee_near[::-1])[::-1])
         record['tail_to_ee_1mm_and_slow_ms']=float((t[hit[0]]-et[-1])*1e-6) if len(hit) else None
 
+        full_stop=(np.max(np.abs(v),axis=1)<=1e-10)&(np.max(np.abs(a),axis=1)<=1e-9)&(t>=et[-1])
+        full_hit=np.flatnonzero(np.logical_and.accumulate(full_stop[::-1])[::-1])
+        if len(full_hit):
+            record['tail_to_full_stop_ms']=float((t[full_hit[0]]-et[-1])*1e-6)
+            record['first_packet_to_full_stop_s']=float((t[full_hit[0]]-et[0])*1e-9)
+        ptol=run['started'].get('endpoint_position_tolerance_m',.001)
+        atol=run['started'].get('endpoint_orientation_tolerance_rad',np.deg2rad(.1))
+        record['declared_position_tolerance_mm']=float(ptol*1000)
+        record['declared_orientation_tolerance_deg']=float(atol*180/np.pi)
+        band_stop=full_stop&(position_distance.max(axis=1)<=ptol+1e-12)&(angles.max(axis=1)<=atol+1e-12)
+        band_hit=np.flatnonzero(np.logical_and.accumulate(band_stop[::-1])[::-1])
+        record['tail_to_declared_ee_band_and_full_stop_ms']=float((t[band_hit[0]]-et[-1])*1e-6) if len(band_hit) else None
+        if 'finished' in run:
+            record['declared_ee_endpoint_passed']=bool(position_distance[-1].max()<=ptol+1e-12 and angles[-1].max()<=atol+1e-12)
+
         if run['name']=='two_blocks':
             tails=[]
             for last,next_first in [(19,20),(39,None)]:
@@ -97,6 +112,15 @@ def analyze(source,output):
                 persistent_good=np.logical_and.accumulate(good[::-1])[::-1];hits=np.flatnonzero(persistent_good)
                 tails.append(float((t[indices_window[hits[0]]]-et[last])*1e-6) if len(hits) else None)
             record['each_block_tail_ms']=tails
+            full_tails=[];block_errors=[]
+            for last,next_first in [(19,20),(39,None)]:
+                window=(t>=et[last])&((t<et[next_first]) if next_first is not None else True)
+                ids=np.flatnonzero(window)
+                good=(np.max(np.abs(v[window]),axis=1)<=1e-10)&(np.max(np.abs(a[window]),axis=1)<=1e-9)
+                hits=np.flatnonzero(np.logical_and.accumulate(good[::-1])[::-1])
+                full_tails.append(float((t[ids[hits[0]]]-et[last])*1e-6) if len(hits) else None)
+                block_errors.append((np.linalg.norm(poses[ids[-1],:,:3]-raw[last,:,:3],axis=1)*1000).tolist())
+            record['each_block_full_stop_ms']=full_tails;record['each_block_endpoint_position_mm']=block_errors
         # Diagnostic lag only: never use this shifted curve in the errors above.
         grid=np.arange(0,.301,.004);score=[]
         for lag in grid:

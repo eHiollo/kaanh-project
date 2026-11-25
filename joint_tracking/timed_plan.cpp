@@ -48,7 +48,7 @@ struct Service {
     std::atomic<std::uint64_t> consumed{0},constraint_cycles{0};
     std::atomic<double> model_s{-1};
     std::atomic<unsigned> input_mode{0},input_points{0};
-    std::atomic<bool> cfg_ee{false};
+    std::atomic<bool> cfg_ee{false},ee_capture_complete{false};
     std::shared_ptr<EeKinematics> ee_context; // NRT only, protected by inbound.
     std::array<EeReceipt,event_capacity> ee_events{};
     std::atomic<unsigned> ee_event_count{0};
@@ -191,9 +191,10 @@ struct Service {
             if(!valid)throw std::runtime_error("EE command snapshot busy");
             const auto actual=ee_context->forward(q);result["command_pose_m_quat"]=actual;
             result["goal_pose_m_quat"]=ee_context->pose_goal;
-            result["ee_endpoint_policy"]="exact_ik_goal";
-            result["endpoint_position_tolerance_m"]=.001;
-            result["endpoint_orientation_tolerance_rad"]=.1*fixed_a::rad;
+            result["ee_endpoint_policy"]="bounded_cartesian_capture";
+            result["endpoint_capture_complete"]=ee_capture_complete.load();
+            result["endpoint_position_tolerance_m"]=EeKinematics::position_tolerance_m;
+            result["endpoint_orientation_tolerance_rad"]=EeKinematics::orientation_tolerance_rad;
             std::array<double,2> position_error{},orientation_error{};
             for(unsigned i=0;i<2;++i){
                 double p2=0,dot=0;for(unsigned j=0;j<3;++j)p2+=std::pow(actual[i][j]-ee_context->pose_goal[i][j],2);
@@ -232,7 +233,7 @@ struct Service {
     }
 };
 Service& service(){static Service* s=new Service;return *s;}
-struct Runtime {Engine engine;bool initialized=false,internal=false;TestFeed feed;};
+struct Runtime {std::shared_ptr<EeKinematics> ee_endpoint_model;Engine engine;bool initialized=false,internal=false;TestFeed feed;};
 
 class TimedAj:public aris::core::CloneObject<TimedAj,aris::plan::Plan> {
 protected:
@@ -277,7 +278,7 @@ protected:
         bool idle=false;if(!s.active.compare_exchange_strong(idle,true))throw std::runtime_error("timed tracking already active");
         run_=std::move(run);s.input_mode=0;s.input_points=0;s.input_scale=1;s.accept=false;s.ready=false;s.stop=0;s.state=Awaiting;s.reason=None;s.received=0;s.rejected=0;s.duplicates=0;s.consumed=0;s.constraint_cycles=0;
         s.cfg_omega=omega;s.cfg_vf=vf;s.cfg_af=af;s.cfg_bandwidth=bandwidth;s.cfg_terminal=terminal;s.cfg_startup=startup;s.cfg_delay=delay;s.cfg_jerk=jerk;
-        s.cfg_capture_mode=0;s.cfg_endpoint_tolerance=0;s.cfg_ee=false;s.ee_context.reset();s.ee_event_count=0;
+        s.cfg_capture_mode=0;s.cfg_endpoint_tolerance=0;s.cfg_ee=false;s.ee_capture_complete=false;s.ee_context.reset();s.ee_event_count=0;
         s.cfg_locked=locked;s.cfg_fixed_limits=fixed_limits;s.record_limits(run_->engine.limits);
         s.waiting_for_input=false;s.hold_transition=false;s.end_received=false;s.final_reference=false;s.pause_s=0;s.hold_count=0;
         s.clear_pending(); // inactive RT + locked producer; discard old targets
@@ -296,6 +297,9 @@ protected:
         modelBase()->setInputPos(engine.p.data());modelBase()->setInputVel(engine.v.data());modelBase()->setInputAcc(engine.a.data());
         const int fk=modelBase()->forwardKinematics();
         if(s.cfg_ee.load()){
+            bool complete=engine.capture_active;
+            for(const auto& capture:engine.captures)complete&=engine.capture_elapsed>=capture.duration;
+            s.ee_capture_complete=complete;
             s.command_version.fetch_add(1,std::memory_order_acq_rel);
             for(unsigned j=0;j<axes;++j){s.command_q[j]=engine.p[j];s.command_v[j]=engine.v[j];}
             s.command_version.fetch_add(1,std::memory_order_release);
@@ -328,11 +332,15 @@ public:
         requireReady();Vec initial{};Limits limits{};
         for(unsigned j=0;j<axes;++j){auto& motor=controller()->motorPool()[j];initial[j]=motor.targetPos();limits.pmin[j]=motor.minPos();limits.pmax[j]=motor.maxPos();}
         auto context=std::make_shared<EeKinematics>(aris::core::toXmlString(*modelBase()),initial,limits);
+        auto endpoint_model=std::make_shared<EeKinematics>(aris::core::toXmlString(*modelBase()),initial,limits);
         const auto requested=uint64Param("stream_id");
         configure(requested?requested:service().last_stream.load()+1,fixed_a::input_dt,0,1,25,5000,.8,0,3,.04,0,true,true);
-        fixed_a::apply_capture_fast(run_->engine);run_->engine.capture_tolerance=0;
+        fixed_a::apply_capture_fast(run_->engine);run_->engine.capture_tolerance=.3*fixed_a::rad;
+        run_->ee_endpoint_model=std::move(endpoint_model);
+        run_->engine.capture_validator=&EeKinematics::validate_endpoint;
+        run_->engine.capture_validator_context=run_->ee_endpoint_model.get();
         auto& s=service();std::lock_guard<std::mutex> lock(s.inbound);
-        s.ee_context=std::move(context);s.cfg_ee=true;s.cfg_capture_mode=2;s.cfg_endpoint_tolerance=0;s.cfg_jerk=12000;s.record_limits(run_->engine.limits);
+        s.ee_context=std::move(context);s.cfg_ee=true;s.cfg_capture_mode=2;s.cfg_endpoint_tolerance=.3;s.cfg_jerk=12000;s.record_limits(run_->engine.limits);
         for(unsigned j=0;j<axes;++j){s.command_q[j]=initial[j];s.command_v[j]=0;}s.command_version=0;
     }
 };

@@ -1,0 +1,1306 @@
+{
+  "time_axis": "original monotonic UDP receipt times, zero-order-held raw targets; no phase shift",
+  "feedback_scope": "SDK virtual actualPos only, never real motor accuracy",
+  "runs": [
+    {
+      "name": "derived_real20",
+      "source_kind": "FK of first selected20 real joint prediction points, not native EE model output",
+      "stream_id": 2,
+      "points": 20,
+      "command_fk_error": {
+        "translation_rms_mm": [
+          3.7781173061924074,
+          4.898658880854428
+        ],
+        "translation_peak_mm": [
+          7.983650156860788,
+          9.188715292775134
+        ],
+        "orientation_rms_deg": [
+          0.08668444056214573,
+          0.05747022022132508
+        ],
+        "orientation_peak_deg": [
+          0.12848864206792757,
+          0.09801398460032765
+        ]
+      },
+      "motion_window_command_fk_error": {
+        "translation_rms_mm": [
+          3.8510991722575776,
+          5.112205533067568
+        ],
+        "translation_peak_mm": [
+          7.5219929176186495,
+          8.82921029240162
+        ],
+        "orientation_rms_deg": [
+          0.08267430285950596,
+          0.05542068164602764
+        ],
+        "orientation_peak_deg": [
+          0.12848864206792757,
+          0.09801398460032765
+        ]
+      },
+      "virtual_feedback_fk_error": {
+        "translation_rms_mm": [
+          4.031682742413558,
+          5.206888396071958
+        ],
+        "translation_peak_mm": [
+          8.382485552801633,
+          9.63316011983992
+        ],
+        "orientation_rms_deg": [
+          0.08793266920678985,
+          0.056868695100986355
+        ],
+        "orientation_peak_deg": [
+          0.1314222152158245,
+          0.09801398460032917
+        ]
+      },
+      "endpoint_joint_capture_band_deg": 0.3,
+      "receive_span_s": 0.6332318530000001,
+      "ik_us_p50_p95_max": [
+        80.10499999999999,
+        109.8588,
+        119.22200000000001
+      ],
+      "receive_processing_us_p50_p95_max": [
+        117.68950000000001,
+        149.51760000000004,
+        191.633
+      ],
+      "cycle_ms_p50_p99_max": [
+        3.9991879999999997,
+        4.046212,
+        4.085477
+      ],
+      "plan_cost_us_max": 220.802,
+      "peak_joint_speed_deg_s": [
+        7.790325534059605,
+        1.0926575721206022,
+        8.708520568858201,
+        6.936927567773392,
+        3.4330933785079187,
+        7.093897360512732,
+        7.286457956198325,
+        1.8278154413883023,
+        9.828892472006226,
+        7.995023609083534,
+        1.9308729236490083,
+        7.649660861099762
+      ],
+      "peak_joint_acceleration_deg_s2": [
+        151.8808436009775,
+        85.35639338979645,
+        157.3081872612682,
+        141.0918846149072,
+        174.43833829895078,
+        136.96734029871476,
+        144.6775712264711,
+        113.09285106793105,
+        163.41174789202805,
+        143.47369532231212,
+        128.35457929362457,
+        153.11560221671067
+      ],
+      "peak_joint_jerk_deg_s3_nominal4ms": [
+        10831.225976089218,
+        12000.000000000002,
+        10023.786329367744,
+        10086.527898512344,
+        12000.000000000004,
+        10470.897163969574,
+        10045.26060433875,
+        12000.000000000002,
+        9756.195859565612,
+        9249.240355358803,
+        12000.000000000004,
+        10799.017251603747
+      ],
+      "joint_jerk_rms_deg_s3_nominal4ms": 3268.2648140226474,
+      "queue_depth_max": 0,
+      "first_last_quarter_receive_processing_p95_us": [
+        178.0756,
+        136.852
+      ],
+      "sender_to_receive_us_p50_p95_max": [
+        302.6735,
+        327.601,
+        331.439
+      ],
+      "tail_to_joint_capture_settle_ms": 100.796447,
+      "first_packet_to_settle_s": 0.7340283000000001,
+      "last_endpoint_command_error": {
+        "translation_rms_mm": [
+          1.6397374716352697,
+          1.7168601383091038
+        ],
+        "translation_peak_mm": [
+          1.6397374716352697,
+          1.7168601383091038
+        ],
+        "orientation_rms_deg": [
+          0.11693880462664524,
+          0.08192352903887462
+        ],
+        "orientation_peak_deg": [
+          0.11693880462664524,
+          0.08192352903887462
+        ]
+      },
+      "tail_to_ee_1mm_and_slow_ms": null,
+      "tail_to_full_stop_ms": 108.843554,
+      "first_packet_to_full_stop_s": 0.7420754070000001,
+      "declared_position_tolerance_mm": 2.0,
+      "declared_orientation_tolerance_deg": 0.2,
+      "tail_to_declared_ee_band_and_full_stop_ms": 108.843554,
+      "declared_ee_endpoint_passed": true,
+      "diagnostic_translation_lag_ms": 56.0,
+      "nominal4ms_limits_passed": true
+    },
+    {
+      "name": "derived_real30",
+      "source_kind": "FK of real joint prediction, not native EE model output",
+      "stream_id": 4,
+      "points": 30,
+      "command_fk_error": {
+        "translation_rms_mm": [
+          4.954170058735642,
+          5.767968444664007
+        ],
+        "translation_peak_mm": [
+          9.005834283499627,
+          9.595282489525896
+        ],
+        "orientation_rms_deg": [
+          0.09610141497848126,
+          0.06406699577770379
+        ],
+        "orientation_peak_deg": [
+          0.19177139981377145,
+          0.13014370923489835
+        ]
+      },
+      "motion_window_command_fk_error": {
+        "translation_rms_mm": [
+          5.156838502056254,
+          6.031327011989317
+        ],
+        "translation_peak_mm": [
+          9.005834283499627,
+          9.595282489525896
+        ],
+        "orientation_rms_deg": [
+          0.09664034865221059,
+          0.06485981902046993
+        ],
+        "orientation_peak_deg": [
+          0.19177139981377145,
+          0.13014370923489835
+        ]
+      },
+      "virtual_feedback_fk_error": {
+        "translation_rms_mm": [
+          5.2775917899854,
+          6.127755759769575
+        ],
+        "translation_peak_mm": [
+          9.467445588154767,
+          10.06068939693376
+        ],
+        "orientation_rms_deg": [
+          0.09794658913120019,
+          0.0634826750528117
+        ],
+        "orientation_peak_deg": [
+          0.19571532743543937,
+          0.13190653693821172
+        ]
+      },
+      "endpoint_joint_capture_band_deg": 0.3,
+      "receive_span_s": 0.9666846410000001,
+      "ik_us_p50_p95_max": [
+        91.963,
+        118.9164,
+        194.20600000000002
+      ],
+      "receive_processing_us_p50_p95_max": [
+        134.2235,
+        170.47514999999996,
+        233.447
+      ],
+      "cycle_ms_p50_p99_max": [
+        3.9991394999999996,
+        4.0555204,
+        4.080932
+      ],
+      "plan_cost_us_max": 224.389,
+      "peak_joint_speed_deg_s": [
+        10.367212884365298,
+        1.4312959894631194,
+        9.538145732063828,
+        7.276544237851843,
+        3.921011347638983,
+        9.686371020912963,
+        8.376284592026431,
+        1.8278154413884513,
+        10.416709590334387,
+        8.270509511614899,
+        2.2570507926074646,
+        8.519299103449622
+      ],
+      "peak_joint_acceleration_deg_s2": [
+        173.7650451582051,
+        92.35897871493785,
+        161.67490854132015,
+        144.47539536661608,
+        126.6271862643014,
+        173.21217109587207,
+        151.73571512587594,
+        95.44877508279494,
+        166.18891786615677,
+        143.609464594603,
+        140.09072309363074,
+        160.8090730286491
+      ],
+      "peak_joint_jerk_deg_s3_nominal4ms": [
+        10581.607612561298,
+        12000.0,
+        10665.566149338065,
+        10147.34999385372,
+        10445.290829722424,
+        11004.710744263639,
+        10054.16359723073,
+        12000.000000000002,
+        10071.712889560722,
+        9664.91701143458,
+        12000.000000000004,
+        10487.973221848308
+      ],
+      "joint_jerk_rms_deg_s3_nominal4ms": 3163.1747250360945,
+      "queue_depth_max": 0,
+      "first_last_quarter_receive_processing_p95_us": [
+        141.563,
+        151.2515
+      ],
+      "sender_to_receive_us_p50_p95_max": [
+        337.26599999999996,
+        632.814149999999,
+        825.263
+      ],
+      "tail_to_joint_capture_settle_ms": 98.158284,
+      "first_packet_to_settle_s": 1.064842925,
+      "last_endpoint_command_error": {
+        "translation_rms_mm": [
+          1.737619696296031,
+          1.7449287113809575
+        ],
+        "translation_peak_mm": [
+          1.737619696296031,
+          1.7449287113809575
+        ],
+        "orientation_rms_deg": [
+          0.10181593878747469,
+          0.07398438620417441
+        ],
+        "orientation_peak_deg": [
+          0.10181593878747469,
+          0.07398438620417441
+        ]
+      },
+      "tail_to_ee_1mm_and_slow_ms": null,
+      "tail_to_full_stop_ms": 106.19091999999999,
+      "first_packet_to_full_stop_s": 1.072875561,
+      "declared_position_tolerance_mm": 2.0,
+      "declared_orientation_tolerance_deg": 0.2,
+      "tail_to_declared_ee_band_and_full_stop_ms": 106.19091999999999,
+      "declared_ee_endpoint_passed": true,
+      "diagnostic_translation_lag_ms": 60.0,
+      "nominal4ms_limits_passed": true,
+      "ik_recovered_original_joint_max_error_rad": 6.75617339851442e-11
+    },
+    {
+      "name": "two_blocks",
+      "source_kind": "constructed Cartesian translations, unmarked ordinary block boundary",
+      "stream_id": 5,
+      "points": 40,
+      "command_fk_error": {
+        "translation_rms_mm": [
+          0.4441362309261345,
+          0.2612484126819491
+        ],
+        "translation_peak_mm": [
+          1.0750436598493747,
+          0.6333747414707912
+        ],
+        "orientation_rms_deg": [
+          0.013427426641860666,
+          0.004466718703045836
+        ],
+        "orientation_peak_deg": [
+          0.0370605580814647,
+          0.011181212954736902
+        ]
+      },
+      "motion_window_command_fk_error": {
+        "translation_rms_mm": [
+          0.4147589207270809,
+          0.2376487966364418
+        ],
+        "translation_peak_mm": [
+          1.0750436598493747,
+          0.6333747414707912
+        ],
+        "orientation_rms_deg": [
+          0.013578181912418266,
+          0.004404627487617168
+        ],
+        "orientation_peak_deg": [
+          0.0370605580814647,
+          0.011181212954736902
+        ]
+      },
+      "virtual_feedback_fk_error": {
+        "translation_rms_mm": [
+          0.48337453711951395,
+          0.2894981257108404
+        ],
+        "translation_peak_mm": [
+          1.140675019010568,
+          0.6891402405687971
+        ],
+        "orientation_rms_deg": [
+          0.013420995165177677,
+          0.004460103789206494
+        ],
+        "orientation_peak_deg": [
+          0.03706055808147418,
+          0.01118121295474426
+        ]
+      },
+      "endpoint_joint_capture_band_deg": 0.3,
+      "receive_span_s": 1.5499214430000001,
+      "ik_us_p50_p95_max": [
+        78.3455,
+        120.93079999999999,
+        129.041
+      ],
+      "receive_processing_us_p50_p95_max": [
+        119.064,
+        165.7887,
+        178.07500000000002
+      ],
+      "cycle_ms_p50_p99_max": [
+        3.9992729999999996,
+        4.04180696,
+        4.088832
+      ],
+      "plan_cost_us_max": 114.671,
+      "peak_joint_speed_deg_s": [
+        2.625085781320262,
+        3.1426640608814322,
+        1.4048066591699997,
+        1.0419026802720124,
+        1.1010034585294064,
+        2.6225111307896376,
+        0.0,
+        0.591852620034124,
+        1.6034364350984156,
+        2.074635804683614,
+        0.0,
+        0.0
+      ],
+      "peak_joint_acceleration_deg_s2": [
+        139.66985975285903,
+        167.49933556456847,
+        97.10494430039239,
+        96.52077905370962,
+        93.54241142299772,
+        139.5820493724603,
+        0.0,
+        45.45428121862074,
+        117.80411578840831,
+        131.73599445847893,
+        0.0,
+        0.0
+      ],
+      "peak_joint_jerk_deg_s3_nominal4ms": [
+        12000.000000000004,
+        12000.000000000004,
+        12000.000000000002,
+        12000.000000000002,
+        12000.000000000002,
+        12000.000000000002,
+        0.0,
+        9616.323909264369,
+        12000.000000000004,
+        12000.000000000002,
+        0.0,
+        0.0
+      ],
+      "joint_jerk_rms_deg_s3_nominal4ms": 3329.2860692317736,
+      "queue_depth_max": 0,
+      "first_last_quarter_receive_processing_p95_us": [
+        166.4657,
+        154.86999999999998
+      ],
+      "sender_to_receive_us_p50_p95_max": [
+        309.639,
+        561.04855,
+        620.702
+      ],
+      "tail_to_joint_capture_settle_ms": 16.55722,
+      "first_packet_to_settle_s": 1.566478663,
+      "last_endpoint_command_error": {
+        "translation_rms_mm": [
+          0.7723116265938009,
+          0.513466139200553
+        ],
+        "translation_peak_mm": [
+          0.7723116265938009,
+          0.513466139200553
+        ],
+        "orientation_rms_deg": [
+          0.008414080430815292,
+          0.004920423383546932
+        ],
+        "orientation_peak_deg": [
+          0.008414080430815292,
+          0.004920423383546932
+        ]
+      },
+      "tail_to_ee_1mm_and_slow_ms": 16.55722,
+      "tail_to_full_stop_ms": 24.592245,
+      "first_packet_to_full_stop_s": 1.5745136880000001,
+      "declared_position_tolerance_mm": 2.0,
+      "declared_orientation_tolerance_deg": 0.2,
+      "tail_to_declared_ee_band_and_full_stop_ms": 24.592245,
+      "declared_ee_endpoint_passed": true,
+      "each_block_tail_ms": [
+        53.38718,
+        16.55722
+      ],
+      "each_block_full_stop_ms": [
+        61.409842999999995,
+        24.592245
+      ],
+      "each_block_endpoint_position_mm": [
+        [
+          0.1038605498346523,
+          0.01783208030297206
+        ],
+        [
+          0.7723116265938009,
+          0.513466139200553
+        ]
+      ],
+      "diagnostic_translation_lag_ms": 28.0,
+      "nominal4ms_limits_passed": true
+    },
+    {
+      "name": "long1000_jitter",
+      "source_kind": "constructed Cartesian translations with quaternion sign flips and +/-1.5ms send jitter",
+      "stream_id": 6,
+      "points": 1000,
+      "command_fk_error": {
+        "translation_rms_mm": [
+          0.14169721625598627,
+          0.08851564373115654
+        ],
+        "translation_peak_mm": [
+          0.34173080877898576,
+          0.2511821417610175
+        ],
+        "orientation_rms_deg": [
+          0.003949208510534243,
+          0.0016137353666339426
+        ],
+        "orientation_peak_deg": [
+          0.012450300378430708,
+          0.005478906786930067
+        ]
+      },
+      "motion_window_command_fk_error": {
+        "translation_rms_mm": [
+          0.14118596029477642,
+          0.08813147195818857
+        ],
+        "translation_peak_mm": [
+          0.34173080877898576,
+          0.2511821417610175
+        ],
+        "orientation_rms_deg": [
+          0.003951482067674294,
+          0.001614592640053005
+        ],
+        "orientation_peak_deg": [
+          0.012450300378430708,
+          0.005478906786930067
+        ]
+      },
+      "virtual_feedback_fk_error": {
+        "translation_rms_mm": [
+          0.16059608132110084,
+          0.10199169234340189
+        ],
+        "translation_peak_mm": [
+          0.3691054800332959,
+          0.27497562399456454
+        ],
+        "orientation_rms_deg": [
+          0.003949130221873642,
+          0.001613694002112347
+        ],
+        "orientation_peak_deg": [
+          0.012450300378377547,
+          0.005478906786923363
+        ]
+      },
+      "endpoint_joint_capture_band_deg": 0.3,
+      "receive_span_s": 33.299932815000005,
+      "ik_us_p50_p95_max": [
+        82.8275,
+        127.6843,
+        590.8290000000001
+      ],
+      "receive_processing_us_p50_p95_max": [
+        127.8775,
+        172.86769999999999,
+        635.825
+      ],
+      "cycle_ms_p50_p99_max": [
+        3.9989345,
+        4.05739876,
+        4.162635
+      ],
+      "plan_cost_us_max": 202.35,
+      "peak_joint_speed_deg_s": [
+        1.1588301355035402,
+        1.3947370386165971,
+        0.6657519992685919,
+        0.5372603292243547,
+        0.5735573639869906,
+        1.1570273158334732,
+        0.0,
+        0.2874478728036889,
+        0.8737085912318011,
+        1.0523663053676362,
+        0.0,
+        0.0
+      ],
+      "peak_joint_acceleration_deg_s2": [
+        91.85280113391673,
+        115.81943008206332,
+        72.52541864241887,
+        66.5325961606682,
+        56.79706745164452,
+        91.8280925709029,
+        0.0,
+        28.766863586918674,
+        80.63283769841107,
+        76.22965361963158,
+        0.0,
+        0.0
+      ],
+      "peak_joint_jerk_deg_s3_nominal4ms": [
+        12000.000000000002,
+        11999.999999999998,
+        11999.999999999998,
+        12000.000000000002,
+        12000.0,
+        12000.000000000002,
+        0.0,
+        7984.427943733242,
+        12000.0,
+        12000.000000000002,
+        0.0,
+        0.0
+      ],
+      "joint_jerk_rms_deg_s3_nominal4ms": 3359.6549253117955,
+      "queue_depth_max": 0,
+      "first_last_quarter_receive_processing_p95_us": [
+        160.60094999999993,
+        178.7652
+      ],
+      "sender_to_receive_us_p50_p95_max": [
+        310.12800000000004,
+        391.408,
+        3622.257
+      ],
+      "tail_to_joint_capture_settle_ms": 8.531934999999999,
+      "first_packet_to_settle_s": 33.30846475,
+      "last_endpoint_command_error": {
+        "translation_rms_mm": [
+          0.2915853750570869,
+          0.19768599328397177
+        ],
+        "translation_peak_mm": [
+          0.2915853750570869,
+          0.19768599328397177
+        ],
+        "orientation_rms_deg": [
+          0.0022713205279203835,
+          0.0010553669725510242
+        ],
+        "orientation_peak_deg": [
+          0.0022713205279203835,
+          0.0010553669725510242
+        ]
+      },
+      "tail_to_ee_1mm_and_slow_ms": 8.531934999999999,
+      "tail_to_full_stop_ms": 16.555155,
+      "first_packet_to_full_stop_s": 33.316487970000004,
+      "declared_position_tolerance_mm": 2.0,
+      "declared_orientation_tolerance_deg": 0.2,
+      "tail_to_declared_ee_band_and_full_stop_ms": 16.555155,
+      "declared_ee_endpoint_passed": true,
+      "diagnostic_translation_lag_ms": 20.0,
+      "diagnostic_first_last_quarter_lag_ms": [
+        20.0,
+        20.0
+      ],
+      "nominal4ms_limits_passed": true
+    },
+    {
+      "name": "active_stop",
+      "source_kind": "constructed translation, active stop before final",
+      "stream_id": 7,
+      "points": 10,
+      "command_fk_error": {
+        "translation_rms_mm": [
+          2.330085410026955,
+          1.154689782823667
+        ],
+        "translation_peak_mm": [
+          5.249983962327498,
+          2.8978725078689687
+        ],
+        "orientation_rms_deg": [
+          0.21408366015322952,
+          0.044936361136297925
+        ],
+        "orientation_peak_deg": [
+          0.26117288082944295,
+          0.07201199710542565
+        ]
+      },
+      "motion_window_command_fk_error": {
+        "translation_rms_mm": [
+          2.672173116938194,
+          1.4589225099353504
+        ],
+        "translation_peak_mm": [
+          5.249983962327498,
+          2.8978725078689687
+        ],
+        "orientation_rms_deg": [
+          0.12035134361149716,
+          0.03949169565770118
+        ],
+        "orientation_peak_deg": [
+          0.20999540405263092,
+          0.07201199710542565
+        ]
+      },
+      "virtual_feedback_fk_error": {
+        "translation_rms_mm": [
+          2.383727657310626,
+          1.2129843644294376
+        ],
+        "translation_peak_mm": [
+          5.460801630392254,
+          3.1049328229600945
+        ],
+        "orientation_rms_deg": [
+          0.21341324128168215,
+          0.04479413244638849
+        ],
+        "orientation_peak_deg": [
+          0.2611726752054096,
+          0.07201199710542495
+        ]
+      },
+      "endpoint_joint_capture_band_deg": 0.3,
+      "receive_span_s": 0.299832963,
+      "ik_us_p50_p95_max": [
+        93.362,
+        110.23564999999999,
+        114.881
+      ],
+      "receive_processing_us_p50_p95_max": [
+        131.63150000000002,
+        169.70089999999993,
+        190.238
+      ],
+      "cycle_ms_p50_p99_max": [
+        3.9961019999999996,
+        4.08228016,
+        4.098001
+      ],
+      "plan_cost_us_max": 125.31700000000001,
+      "peak_joint_speed_deg_s": [
+        7.369638555042948,
+        9.64245331363151,
+        4.041008944048826,
+        3.0951584763587903,
+        3.36842725511165,
+        7.370497680409438,
+        0.0,
+        1.740173585079808,
+        4.98410384848532,
+        6.321909130012993,
+        0.0,
+        0.0
+      ],
+      "peak_joint_acceleration_deg_s2": [
+        205.86800307712997,
+        233.65348065429401,
+        128.89977000044337,
+        114.23769657517558,
+        120.48891077702632,
+        206.1882763737642,
+        0.0,
+        79.55099490021033,
+        150.73042056180924,
+        187.65903066784492,
+        0.0,
+        0.0
+      ],
+      "peak_joint_jerk_deg_s3_nominal4ms": [
+        10794.624569533296,
+        10073.979245612567,
+        10370.579404673184,
+        9058.688172379789,
+        10031.079505583315,
+        10761.570462707014,
+        0.0,
+        9662.32810153827,
+        10201.616947411885,
+        10465.44537726248,
+        0.0,
+        0.0
+      ],
+      "joint_jerk_rms_deg_s3_nominal4ms": 1923.7581033340323,
+      "queue_depth_max": 0,
+      "first_last_quarter_receive_processing_p95_us": [
+        187.9561,
+        142.72445
+      ],
+      "sender_to_receive_us_p50_p95_max": [
+        333.1645,
+        532.6122499999998,
+        610.307
+      ],
+      "tail_to_joint_capture_settle_ms": 210.463137,
+      "first_packet_to_settle_s": 0.5102961,
+      "last_endpoint_command_error": {
+        "translation_rms_mm": [
+          1.9301278723657838,
+          0.9466324114765726
+        ],
+        "translation_peak_mm": [
+          1.9301278723657838,
+          0.9466324114765726
+        ],
+        "orientation_rms_deg": [
+          0.26117288082944295,
+          0.0551127537887807
+        ],
+        "orientation_peak_deg": [
+          0.26117288082944295,
+          0.0551127537887807
+        ]
+      },
+      "tail_to_ee_1mm_and_slow_ms": null,
+      "tail_to_full_stop_ms": 650.463523,
+      "first_packet_to_full_stop_s": 0.950296486,
+      "declared_position_tolerance_mm": 2.0,
+      "declared_orientation_tolerance_deg": 0.2,
+      "tail_to_declared_ee_band_and_full_stop_ms": null,
+      "diagnostic_translation_lag_ms": 56.0,
+      "nominal4ms_limits_passed": true
+    },
+    {
+      "name": "restart",
+      "source_kind": "constructed new EE stream after active stop",
+      "stream_id": 8,
+      "points": 20,
+      "command_fk_error": {
+        "translation_rms_mm": [
+          1.207338495711574,
+          0.6867032798868453
+        ],
+        "translation_peak_mm": [
+          2.2545692443038226,
+          1.3401484299759103
+        ],
+        "orientation_rms_deg": [
+          0.04093849604157757,
+          0.014259852558436105
+        ],
+        "orientation_peak_deg": [
+          0.07951328039021946,
+          0.027626679767900918
+        ]
+      },
+      "motion_window_command_fk_error": {
+        "translation_rms_mm": [
+          1.1360488392017538,
+          0.6160369173694037
+        ],
+        "translation_peak_mm": [
+          2.2545692443038226,
+          1.3401484299759103
+        ],
+        "orientation_rms_deg": [
+          0.04253267565356304,
+          0.014777740106086524
+        ],
+        "orientation_peak_deg": [
+          0.07951328039021946,
+          0.027626679767900918
+        ]
+      },
+      "virtual_feedback_fk_error": {
+        "translation_rms_mm": [
+          1.2865710504034933,
+          0.7450492383272952
+        ],
+        "translation_peak_mm": [
+          2.398217362210116,
+          1.4525296578788318
+        ],
+        "orientation_rms_deg": [
+          0.04091076261715513,
+          0.0142468357099923
+        ],
+        "orientation_peak_deg": [
+          0.07951328039021938,
+          0.0276266797679043
+        ]
+      },
+      "endpoint_joint_capture_band_deg": 0.3,
+      "receive_span_s": 0.633232141,
+      "ik_us_p50_p95_max": [
+        81.0065,
+        107.11825,
+        107.408
+      ],
+      "receive_processing_us_p50_p95_max": [
+        120.049,
+        144.0837,
+        147.403
+      ],
+      "cycle_ms_p50_p99_max": [
+        3.9986214999999996,
+        4.06140287,
+        4.085864
+      ],
+      "plan_cost_us_max": 117.324,
+      "peak_joint_speed_deg_s": [
+        4.161256342683235,
+        5.343660632398854,
+        2.2733833289073893,
+        1.7967705947921657,
+        1.9427132096327395,
+        4.160948735974853,
+        0.0,
+        1.1138463123685185,
+        2.798431995556162,
+        3.4266942342853897,
+        0.0,
+        0.0
+      ],
+      "peak_joint_acceleration_deg_s2": [
+        177.45846722478717,
+        210.6216831646856,
+        140.53856557358841,
+        110.58716264844787,
+        116.13889446870914,
+        177.87933690629407,
+        0.0,
+        63.416584084925425,
+        137.92873593789713,
+        177.78106722226585,
+        0.0,
+        0.0
+      ],
+      "peak_joint_jerk_deg_s3_nominal4ms": [
+        12000.000000000004,
+        12000.000000000011,
+        11999.999999999998,
+        12000.000000000002,
+        12000.000000000004,
+        12000.000000000004,
+        0.0,
+        12000.000000000002,
+        11999.999999999998,
+        12000.000000000002,
+        0.0,
+        0.0
+      ],
+      "joint_jerk_rms_deg_s3_nominal4ms": 3462.666128601683,
+      "queue_depth_max": 0,
+      "first_last_quarter_receive_processing_p95_us": [
+        145.9132,
+        139.0272
+      ],
+      "sender_to_receive_us_p50_p95_max": [
+        305.486,
+        382.3358,
+        390.711
+      ],
+      "tail_to_joint_capture_settle_ms": 27.418173,
+      "first_packet_to_settle_s": 0.6606503140000001,
+      "last_endpoint_command_error": {
+        "translation_rms_mm": [
+          1.5786017311023433,
+          1.0567749756657179
+        ],
+        "translation_peak_mm": [
+          1.5786017311023433,
+          1.0567749756657179
+        ],
+        "orientation_rms_deg": [
+          0.020269750897632655,
+          0.008195313940441155
+        ],
+        "orientation_peak_deg": [
+          0.020269750897632655,
+          0.008195313940441155
+        ]
+      },
+      "tail_to_ee_1mm_and_slow_ms": null,
+      "tail_to_full_stop_ms": 39.370546,
+      "first_packet_to_full_stop_s": 0.672602687,
+      "declared_position_tolerance_mm": 2.0,
+      "declared_orientation_tolerance_deg": 0.2,
+      "tail_to_declared_ee_band_and_full_stop_ms": 39.370546,
+      "declared_ee_endpoint_passed": true,
+      "diagnostic_translation_lag_ms": 40.0,
+      "nominal4ms_limits_passed": true
+    },
+    {
+      "name": "unreachable",
+      "source_kind": "constructed moving Cartesian targets followed by an unreachable target, expected bounded stop",
+      "stream_id": 9,
+      "points": 11,
+      "expected_reason": 10,
+      "command_fk_error": {
+        "translation_rms_mm": [
+          2.506373522449769,
+          1.9518948021708271
+        ],
+        "translation_peak_mm": [
+          4.76091327789524,
+          2.639938787605539
+        ],
+        "orientation_rms_deg": [
+          0.11108973905905863,
+          0.026008922804986994
+        ],
+        "orientation_peak_deg": [
+          0.17221710516077526,
+          0.047002967166530255
+        ]
+      },
+      "motion_window_command_fk_error": {
+        "translation_rms_mm": [
+          2.5636290224215452,
+          1.3452645411754744
+        ],
+        "translation_peak_mm": [
+          4.76091327789524,
+          2.639938787605539
+        ],
+        "orientation_rms_deg": [
+          0.1101215111708494,
+          0.03170450904371856
+        ],
+        "orientation_peak_deg": [
+          0.17221710516077526,
+          0.047002967166530255
+        ]
+      },
+      "virtual_feedback_fk_error": {
+        "translation_rms_mm": [
+          2.543303894607599,
+          1.9720999184533277
+        ],
+        "translation_peak_mm": [
+          4.948147469908148,
+          2.8159528313514106
+        ],
+        "orientation_rms_deg": [
+          0.1108636659389964,
+          0.025955873579011298
+        ],
+        "orientation_peak_deg": [
+          0.1722171051607865,
+          0.04700296716654125
+        ]
+      },
+      "endpoint_joint_capture_band_deg": 0.3,
+      "receive_span_s": 0.30044410600000004,
+      "ik_us_p50_p95_max": [
+        83.93299999999999,
+        93.1677,
+        94.11
+      ],
+      "receive_processing_us_p50_p95_max": [
+        131.4025,
+        347.45634999999965,
+        504.262
+      ],
+      "cycle_ms_p50_p99_max": [
+        3.997489,
+        4.055671039999999,
+        4.07388
+      ],
+      "plan_cost_us_max": 135.93,
+      "peak_joint_speed_deg_s": [
+        6.9109053277232855,
+        9.069529236217672,
+        3.5261621095239066,
+        2.736987050286158,
+        2.934307566140121,
+        6.931702367890847,
+        0.0,
+        1.4579214090843056,
+        4.414589601280744,
+        5.651438924521371,
+        0.0,
+        0.0
+      ],
+      "peak_joint_acceleration_deg_s2": [
+        174.9337610208967,
+        219.37547640748647,
+        105.73503375109749,
+        92.51948855605855,
+        94.56169768669638,
+        175.58113752415093,
+        0.0,
+        63.95308651833858,
+        125.7478746322029,
+        160.481234263321,
+        0.0,
+        0.0
+      ],
+      "peak_joint_jerk_deg_s3_nominal4ms": [
+        10519.359979314131,
+        10107.508164021076,
+        9566.786727784496,
+        10182.175103770607,
+        9706.024441609736,
+        10536.009124780152,
+        0.0,
+        9283.799864155695,
+        9322.145816910617,
+        9578.89494999474,
+        0.0,
+        0.0
+      ],
+      "joint_jerk_rms_deg_s3_nominal4ms": 1824.9267562263828,
+      "queue_depth_max": 0,
+      "first_last_quarter_receive_processing_p95_us": [
+        486.83914999999996,
+        132.19379999999998
+      ],
+      "sender_to_receive_us_p50_p95_max": [
+        385.65,
+        734.1243,
+        766.149
+      ],
+      "last_endpoint_command_error": {
+        "translation_rms_mm": [
+          2.8361101873647816,
+          2.447068845354599
+        ],
+        "translation_peak_mm": [
+          2.8361101873647816,
+          2.447068845354599
+        ],
+        "orientation_rms_deg": [
+          0.1115529887361,
+          0.026146886470257015
+        ],
+        "orientation_peak_deg": [
+          0.1115529887361,
+          0.026146886470257015
+        ]
+      },
+      "tail_to_ee_1mm_and_slow_ms": null,
+      "tail_to_full_stop_ms": 691.795275,
+      "first_packet_to_full_stop_s": 0.9922393810000001,
+      "declared_position_tolerance_mm": 2.0,
+      "declared_orientation_tolerance_deg": 0.2,
+      "tail_to_declared_ee_band_and_full_stop_ms": null,
+      "diagnostic_translation_lag_ms": 52.00000000000001,
+      "nominal4ms_limits_passed": true
+    },
+    {
+      "name": "restart_after_ik_failure",
+      "source_kind": "constructed valid new EE stream after IK fault",
+      "stream_id": 10,
+      "points": 20,
+      "command_fk_error": {
+        "translation_rms_mm": [
+          1.2232698210080046,
+          0.7132966068537399
+        ],
+        "translation_peak_mm": [
+          2.345773073127602,
+          1.351408511498841
+        ],
+        "orientation_rms_deg": [
+          0.0413606665943077,
+          0.012237798221930418
+        ],
+        "orientation_peak_deg": [
+          0.0786473533879802,
+          0.02421833563068212
+        ]
+      },
+      "motion_window_command_fk_error": {
+        "translation_rms_mm": [
+          1.1383051319129691,
+          0.6209499473381046
+        ],
+        "translation_peak_mm": [
+          2.345773073127602,
+          1.351408511498841
+        ],
+        "orientation_rms_deg": [
+          0.04343048993779594,
+          0.0129008480675596
+        ],
+        "orientation_peak_deg": [
+          0.0786473533879802,
+          0.02421833563068212
+        ]
+      },
+      "virtual_feedback_fk_error": {
+        "translation_rms_mm": [
+          1.3004541629152484,
+          0.769492391442573
+        ],
+        "translation_peak_mm": [
+          2.486062196364169,
+          1.453102316212404
+        ],
+        "orientation_rms_deg": [
+          0.04133926084989635,
+          0.0122336197972837
+        ],
+        "orientation_peak_deg": [
+          0.07864735338797374,
+          0.024218335630692363
+        ]
+      },
+      "endpoint_joint_capture_band_deg": 0.3,
+      "receive_span_s": 0.63318414,
+      "ik_us_p50_p95_max": [
+        85.41749999999999,
+        128.1982500000003,
+        521.408
+      ],
+      "receive_processing_us_p50_p95_max": [
+        124.636,
+        196.0845500000003,
+        566.652
+      ],
+      "cycle_ms_p50_p99_max": [
+        3.9975069999999997,
+        4.075368269999999,
+        4.10087
+      ],
+      "plan_cost_us_max": 136.41,
+      "peak_joint_speed_deg_s": [
+        4.299042094871579,
+        5.320601315166748,
+        2.2422682411895667,
+        1.7754988998528016,
+        1.867342121696096,
+        4.311890046771697,
+        0.0,
+        1.0073192727068327,
+        2.754964914169275,
+        3.446822385123857,
+        0.0,
+        0.0
+      ],
+      "peak_joint_acceleration_deg_s2": [
+        189.8583814277414,
+        190.35674519056636,
+        129.20908229881147,
+        121.11666586708215,
+        106.64137316228202,
+        190.55820954074994,
+        0.0,
+        76.17449492279253,
+        151.68046570866346,
+        154.7271170872158,
+        0.0,
+        0.0
+      ],
+      "peak_joint_jerk_deg_s3_nominal4ms": [
+        12000.000000000002,
+        12000.000000000004,
+        12000.000000000002,
+        12000.000000000002,
+        12000.000000000002,
+        12000.000000000004,
+        0.0,
+        12000.0,
+        12000.000000000004,
+        12000.000000000002,
+        0.0,
+        0.0
+      ],
+      "joint_jerk_rms_deg_s3_nominal4ms": 3496.3004700927604,
+      "queue_depth_max": 0,
+      "first_last_quarter_receive_processing_p95_us": [
+        484.91919999999993,
+        139.886
+      ],
+      "sender_to_receive_us_p50_p95_max": [
+        333.67050000000006,
+        379.43025000000006,
+        392.925
+      ],
+      "tail_to_joint_capture_settle_ms": 25.8605,
+      "first_packet_to_settle_s": 0.6590446400000001,
+      "last_endpoint_command_error": {
+        "translation_rms_mm": [
+          1.6468632360264046,
+          1.1510567659410051
+        ],
+        "translation_peak_mm": [
+          1.6468632360264046,
+          1.1510567659410051
+        ],
+        "orientation_rms_deg": [
+          0.0179001643932148,
+          0.0043020469188703205
+        ],
+        "orientation_peak_deg": [
+          0.0179001643932148,
+          0.0043020469188703205
+        ]
+      },
+      "tail_to_ee_1mm_and_slow_ms": null,
+      "tail_to_full_stop_ms": 33.85042,
+      "first_packet_to_full_stop_s": 0.66703456,
+      "declared_position_tolerance_mm": 2.0,
+      "declared_orientation_tolerance_deg": 0.2,
+      "tail_to_declared_ee_band_and_full_stop_ms": 33.85042,
+      "declared_ee_endpoint_passed": true,
+      "diagnostic_translation_lag_ms": 40.0,
+      "nominal4ms_limits_passed": true
+    }
+  ]
+}
