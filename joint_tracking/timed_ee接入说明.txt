@@ -1,3 +1,6 @@
+实机接上游前可先内置测试：manual_en → timed_ee_init → 等待结束 → timed_ee_test。
+每次重测先init再test；需重启kaanhbin加载新库/XML，详见EE实机测试指令.txt。
+
 末端跟踪 timed_ee（2026-11-25，默认2mm快速收尾）
 ============================
 复用当前 timed_aj / capture_fast 的受限轨迹内核：30Hz每点一次、0ms接收缓冲、4ms控制、

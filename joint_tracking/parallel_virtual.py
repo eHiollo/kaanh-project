@@ -87,7 +87,7 @@ def smoke(output):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('output',type=Path)
-    p.add_argument('--suite',choices=('smoke','capture','ee','ee_quick'),default='smoke')
+    p.add_argument('--suite',choices=('smoke','capture','ee','ee_quick','ee_builtin'),default='smoke')
     p.add_argument('--cpu',type=int,help='virtual CPU, default highest permitted CPU')
     p.add_argument('--inside',action='store_true',help=argparse.SUPPRESS)
     args=p.parse_args();output=args.output.resolve()
@@ -97,6 +97,9 @@ def main():
         links=json.loads(subprocess.check_output(['ip','-j','link','show'],text=True))
         if sorted(x['ifname'] for x in links)!=['lo']:raise RuntimeError('unexpected external network interface')
         if args.suite=='smoke':smoke(output/'sdk')
+        elif args.suite=='ee_builtin':
+            from ee_builtin_virtual import run
+            run(output/'sdk')
         elif args.suite in ('ee','ee_quick'):
             from ee_virtual import run
             run(output/'sdk',quick=args.suite=='ee_quick')

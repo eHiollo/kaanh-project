@@ -1,3 +1,7 @@
+末端EE内置测试：manual_en → timed_ee_init → 等待结束 → timed_ee_test。
+重复测试先init再test；需重启kaanhbin加载。详见EE实机测试指令.txt。
+以下为原有关节测试说明。
+
 最新：接上游推理直接用原timed_aj，现在默认capture_fast，无需运行测试轨迹。
 重启kaanhbin加载新库后，按已有使能/初始姿态流程启动上游即可。
 30Hz单发、UDP10000、rad轴序不变；新默认加速度450、jerk12000、末点±0.5°。

@@ -163,7 +163,7 @@ struct Service {
             {"end_received",end_received.load()},{"final_reference_reached",final_reference.load()},
             {"pause_s",pause_s.load()},{"hold_count",hold_count.load()},
             {"motion_limits",{{"source",(cfg_capture_mode.load()&&input_mode.load()!=0)?"test_endpoint_capture":cfg_fixed_limits.load()?"fixed_A":"motor_configuration"},{"velocity_min_deg_s",vmin},{"velocity_max_deg_s",vmax},{"acceleration_min_deg_s2",amin},{"acceleration_max_deg_s2",amax},{"jerk_max_deg_s3",jmax}}},
-            {"input_source",input_mode.load()==0?"udp":input_mode.load()==1?"sample30":input_mode.load()==2?"constructed_long":"init"},
+            {"input_source",input_mode.load()==0?"udp":input_mode.load()==1?"sample30":input_mode.load()==2?"constructed_long":input_mode.load()==4?"sample30_ee_fk_ik":"init"},
             {"stop_requested",stop.load()!=None},{"input_points",input_points.load()},{"input_scale",input_scale.load()},
             {"feedback_source",all_virtual.load()?"virtual":any_virtual.load()?"mixed":"real"},{"virtual_axes",flags},
             {"parameters",{{"omega",cfg_omega.load()},{"velocity_ff",cfg_vf.load()},{"acceleration_ff",cfg_af.load()},
@@ -384,7 +384,7 @@ public:
         return advanceRT(begin);
     }
 };
-class TimedAjInit final:public aris::core::CloneObject<TimedAjInit,TimedAjTest>{
+class TimedAjInit:public aris::core::CloneObject<TimedAjInit,TimedAjTest>{
 public:
     TimedAjInit(){
         setName("timed_aj_init");
@@ -402,7 +402,57 @@ public:
         run_->internal=true;run_->feed.points=std::move(points);service().input_mode=3;service().input_points=run_->feed.points.size();
     }
 };
+inline constexpr char ee_init_command_xml[]=R"(<Command name="timed_ee_init"><GroupParam name="options"><Param name="speed" default="5"/><Param name="acceleration" default="25"/><Param name="jerk" default="500"/></GroupParam></Command>)";
+inline constexpr char ee_test_command_xml[]=R"(<Command name="timed_ee_test"><GroupParam name="options"><Param name="stream_id" default="0"/></GroupParam></Command>)";
+// Return to the known package start pose in joint space, using the same slow init.
+class TimedEeInit final:public aris::core::CloneObject<TimedEeInit,TimedAjInit>{
+public:
+    TimedEeInit(){setName("timed_ee_init");command()=aris::core::Command{};aris::core::fromXmlString(command(),ee_init_command_xml);}
+};
+class TimedEeTest final:public aris::core::CloneObject<TimedEeTest,TimedEe>{
+    std::vector<EePoses> poses_;
+    std::vector<std::int64_t> ik_costs_;
+public:
+    TimedEeTest(){setName("timed_ee_test");command()=aris::core::Command{};aris::core::fromXmlString(command(),ee_test_command_xml);}
+    void prepareNrt()override{
+        requireReady();Vec initial{};Limits limits{};
+        for(unsigned j=0;j<axes;++j){auto& motor=controller()->motorPool()[j];initial[j]=motor.targetPos();limits.pmin[j]=motor.minPos();limits.pmax[j]=motor.maxPos();
+            if(std::abs(initial[j]-sample_initial[j])>.2*fixed_a::rad)throw std::runtime_error("return to package init pose first: timed_ee_init");}
+        // FK of real joint predictions, followed by the production EE inverse solver.
+        // Precompute outside RT: this command tests EE tracking, not UDP/IK latency.
+        auto kinematics=std::make_shared<EeKinematics>(aris::core::toXmlString(*modelBase()),initial,limits);
+        std::vector<Vec> points;poses_.clear();ik_costs_.clear();
+        for(const auto& source:sample_positions){
+            for(unsigned j=0;j<axes;++j)if(source[j]<limits.pmin[j]||source[j]>limits.pmax[j])throw std::runtime_error("EE sample exceeds joint position limit");
+            auto pose=kinematics->forward(source);Vec solved{};const auto begin=clock_ns();const int reason=kinematics->solve(pose,solved);
+            if(reason)throw std::runtime_error("EE sample IK failed: "+std::to_string(reason));
+            points.push_back(solved);poses_.push_back(pose);ik_costs_.push_back(clock_ns()-begin);
+        }
+        TimedEe::prepareNrt();run_->internal=true;run_->feed.points=std::move(points);
+        auto& s=service();std::lock_guard<std::mutex> lock(s.inbound);
+        s.ee_context=std::move(kinematics);s.input_mode=4;s.input_points=run_->feed.points.size();
+    }
+    int executeRT()override{
+        const auto begin=clock_ns();initializeRT(begin);auto& s=service();auto& engine=run_->engine;auto& feed=run_->feed;
+        if(feed.may_emit(engine,begin*1e-9)){
+            auto point=feed.point(s.stream.load());point.final=false; // Exercise ordinary unmarked block tail.
+            if(engine.push(point)){
+                const auto index=feed.next++;++s.received;
+                const auto i=s.event_count.fetch_add(1);if(i<event_capacity)s.events[i]={point.received_ns,begin,point.stream,point.index,1,point.p};
+                const auto k=s.ee_event_count.fetch_add(1);if(k<event_capacity)s.ee_events[k]={begin,begin,ik_costs_[index],point.index,0,poses_[index]};
+            }
+        }
+        bool complete=engine.capture_active&&feed.next==feed.points.size();
+        for(const auto& capture:engine.captures)complete&=engine.capture_elapsed>=capture.duration;
+        if(!complete)feed.quiet_cycles=0;
+        if(complete&&feed.settled(engine))engine.brake(None);
+        if(begin*1e-9-feed.origin_s>(feed.points.size()-1)/30.+5&&engine.state!=Stopped)engine.brake(WaitTimeout);
+        return advanceRT(begin);
+    }
+};
 ARIS_REGISTRATION {
+    aris::core::class_<TimedEeInit>("joint_tracking::TimedEeInit").inherit<TimedAjInit>();
+    aris::core::class_<TimedEeTest>("joint_tracking::TimedEeTest").inherit<TimedEe>();
     aris::core::class_<TimedEe>("joint_tracking::TimedEe").inherit<TimedAj>();
     aris::core::class_<TimedAj>("joint_tracking::TimedAj").inherit<aris::plan::Plan>();
     aris::core::class_<TimedAjTest>("joint_tracking::TimedAjTest").inherit<TimedAj>();
@@ -433,6 +483,15 @@ void aris::server::ControlServer::init() {
     if(!test_installed)planRoot().planPool().add<timed_aj::TimedAjTest>();
     bool init_installed=false;for(auto& plan:planRoot().planPool())if(plan.command().name()=="timed_aj_init")init_installed=true;
     if(!init_installed)planRoot().planPool().add<timed_aj::TimedAjInit>();
+    bool ee_init_installed=false,ee_test_installed=false;
+    for(auto& plan:planRoot().planPool()){
+        if(plan.command().name()=="timed_ee_init"){
+            plan.command()=aris::core::Command{};aris::core::fromXmlString(plan.command(),timed_aj::ee_init_command_xml);ee_init_installed=true;}
+        if(plan.command().name()=="timed_ee_test"){
+            plan.command()=aris::core::Command{};aris::core::fromXmlString(plan.command(),timed_aj::ee_test_command_xml);ee_test_installed=true;}
+    }
+    if(!ee_init_installed)planRoot().planPool().add<timed_aj::TimedEeInit>();
+    if(!ee_test_installed)planRoot().planPool().add<timed_aj::TimedEeTest>();
     timed_aj::next_symbol<void(*)(aris::server::ControlServer*)>("_ZN4aris6server13ControlServer4initEv")(this);
     timed_aj::service().start();
 }

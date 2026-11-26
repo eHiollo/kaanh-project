@@ -22,7 +22,7 @@ int main(int argc,char** argv){try{
     const std::string scenario=argv[2];
     std::ifstream source(argv[1]);std::string xml((std::istreambuf_iterator<char>(source)),{});
     require(!xml.empty(),"missing test XML");
-    if(scenario=="missing")for(const std::string name:{"TimedAj","TimedAjTest","TimedAjInit","TimedEe"}){
+    if(scenario=="missing")for(const std::string name:{"TimedAj","TimedAjTest","TimedAjInit","TimedEe","TimedEeInit","TimedEeTest"}){
         const auto open="<joint_tracking."+name+" name=";
         const auto close="</joint_tracking."+name+">";
         const auto begin=xml.find(open);require(begin!=std::string::npos,"missing source plan");
@@ -52,7 +52,7 @@ int main(int argc,char** argv){try{
     }
     require(installed==1,"exactly one timed_aj command required");
     cs.planRoot().init(); // Real SDK normally initializes the parser inside init.
-    unsigned test_count=0,init_count=0,ee_count=0;
+    unsigned test_count=0,init_count=0,ee_count=0,ee_init_count=0,ee_test_count=0;
     for(auto& plan:cs.planRoot().planPool()){
         if(plan.command().name()=="timed_aj"){
             plan.parse("timed_aj");
@@ -64,6 +64,13 @@ int main(int argc,char** argv){try{
             plan.parse("timed_aj --omega=30");
             bool rejected=false;try{plan.prepareNrt();}catch(const std::exception& e){rejected=std::string(e.what()).find("fixed to tested A")!=std::string::npos;}
             require(rejected,"explicit tuning must be rejected before robot/motor access");
+        }
+        if(plan.command().name()=="timed_ee_init"){
+            ++ee_init_count;plan.parse("timed_ee_init");
+            require(plan.doubleParam("speed")==5&&plan.doubleParam("acceleration")==25&&plan.doubleParam("jerk")==500,"EE init slow defaults missing");
+        }
+        if(plan.command().name()=="timed_ee_test"){
+            ++ee_test_count;plan.parse("timed_ee_test");require(plan.uint64Param("stream_id")==0,"EE test numbering must be automatic");
         }
         if(plan.command().name()=="timed_ee"){
             ++ee_count;plan.parse("timed_ee");require(plan.uint64Param("stream_id")==0,"EE task numbering must be automatic");
@@ -89,7 +96,7 @@ int main(int argc,char** argv){try{
             require(plan.cmdParams().at("speed")=="5","init parameters not parsed");
         }
     }
-    require(ee_count==1&&test_count==1&&init_count==1,"test/init XML commands missing or duplicated");
+    require(ee_count==1&&test_count==1&&init_count==1&&ee_init_count==1&&ee_test_count==1,"test/init XML commands missing or duplicated");
     auto* shell=dynamic_cast<kaanh::middleware::Shell*>(&cs.middleWare());require(shell,"SDK shell missing");
     auto command=[&](const char* text){Json result;static_cast<aris::server::MiddleWare*>(shell)->executeCmd(text,[&](std::string reply){result=Json::parse(reply);},nullptr);return result;};
     auto ee_status=command("tee_status");require(ee_status["pose_convention"]=="xyz_m_quaternion_xyzw"&&ee_status["frame"]=="wobj0","EE status command missing");
