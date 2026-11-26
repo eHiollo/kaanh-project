@@ -9,7 +9,7 @@ POSES=[[.4,-.2,.3,0,0,0,1],[-.4,.2,.3,0,0,0,-1]]
 class TimedEeTests(unittest.TestCase):
     def test_wire_order_units_and_fixed_frame(self):
         doc=json.loads(encode_ee_target(8,0,POSES))
-        self.assertEqual(doc,dict(stream_id=8,index=0,pose_m_quat=POSES,frame='wobj0',tool='tool0',final=False))
+        self.assertEqual(doc,dict(stream_id=8,index=0,pose_m_quat=POSES,frame='wobj0',tool='tool1',final=False))
         self.assertNotIn('position_rad',doc)
 
     def test_bad_shapes_numbers_and_quaternions(self):

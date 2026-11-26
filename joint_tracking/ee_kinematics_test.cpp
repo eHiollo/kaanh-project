@@ -18,6 +18,23 @@ int main(int argc,char** argv){try{
  Limits l;for(unsigned j=0;j<axes;++j){l.pmin[j]=-7;l.pmax[j]=7;}
  EeKinematics k(model_xml,sample_initial,l);
  auto poses=k.forward(sample_initial);
+ // Independent fixture: a zero-offset SDK marker is the flange reference.
+ // This catches selecting tool0 accidentally even when FK/IK roundtrips succeed.
+ auto flange_xml=model_xml;unsigned changed=0;
+ for(std::size_t pos=0;(pos=flange_xml.find("<Marker name=\"tool1\"",pos))!=std::string::npos;){
+     const auto b=flange_xml.find("pe=\"",pos)+4,e=flange_xml.find('"',b);
+     require(e!=std::string::npos,"missing tool1 calibration");flange_xml.replace(b,e-b,"{0,0,0,0,0,0}");++changed;++pos;
+ }
+ require(changed==2,"both arms need calibrated tool1");
+ EeKinematics flange(flange_xml,sample_initial,l);const auto flange_poses=flange.forward(sample_initial);
+ for(unsigned arm=0;arm<2;++arm){
+     double pm[16];aris::dynamic::s_pq2pm(flange_poses[arm].data(),pm);
+     for(unsigned j=0;j<3;++j)require(std::abs(poses[arm][j]-flange_poses[arm][j]-.295*pm[j*4+2])<1e-9,"tool1 must use SDK calibration, 295mm along flange Z");
+ }
+ auto missing=model_xml;
+ for(std::size_t pos=0;(pos=missing.find("name=\"tool1\"",pos))!=std::string::npos;pos+=20)missing.replace(pos,12,"name=\"disabled_tool1\"");
+ bool refused=false;try{EeKinematics absent(missing,sample_initial,l);}catch(const std::exception&){refused=true;}
+ require(refused,"missing tool1 must not silently fall back to tool0");
  Vec q;auto ret=k.solve(poses,q);std::cout<<"same-pose IK result="<<ret<<'\n';require(ret==0,"initial pose IK failed");
  for(unsigned j=0;j<axes;++j)require(std::abs(q[j]-sample_initial[j])<1e-7,"wrong IK branch or joint mapping");
  for(const auto& point:sample_positions){auto target=k.forward(point);require(k.solve(target,q)==0,"full30 FK/IK failed");for(unsigned j=0;j<axes;++j)require(std::abs(point[j]-q[j])<1e-6,"full30 branch mismatch");}

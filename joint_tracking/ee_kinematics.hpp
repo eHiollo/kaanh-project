@@ -6,6 +6,7 @@
 #include <string>
 
 namespace timed_aj {
+inline constexpr char ee_tool_name[]="tool1"; // SDK-calibrated marker; never compute a separate TCP offset.
 using EePose=std::array<double,7>; // x,y,z [m], quaternion x,y,z,w
 using EePoses=std::array<EePose,2>; // physical ee0/right, ee1/left
 class EeKinematics {
@@ -25,15 +26,19 @@ public:
             auto* ee=dynamic_cast<aris::dynamic::GeneralMotion*>(&arms_[i]->generalMotionPool()[0]);
             if(!ee)throw std::runtime_error("timed_ee requires six-dimensional GeneralMotion");
             aris::dynamic::Marker *tool=nullptr,*wobj=nullptr;
-            for(auto& marker:ee->makI()->fatherPart().markerPool())if(marker.name()=="tool0")tool=&marker;
+            for(auto& marker:ee->makI()->fatherPart().markerPool())if(marker.name()==ee_tool_name)tool=&marker;
             for(auto& marker:arms_[i]->ground().markerPool())if(marker.name()=="wobj0")wobj=&marker;
-            if(!tool||!wobj)throw std::runtime_error("timed_ee requires tool0 and wobj0");
+            if(!tool||!wobj)throw std::runtime_error("timed_ee requires tool1 and wobj0");
             ee->setMakI(tool);ee->setMakJ(wobj);ees_[i]=ee;
             auto* solver=dynamic_cast<aris::dynamic::UrInverseKinematicSolver*>(&arms_[i]->solverPool()[0]);
             if(!solver)throw std::runtime_error("timed_ee requires nearest-root UR inverse solver");
             solver->setWhichRoot(8);
         }
-        model_->init();seed=goal=initial;
+        // Full model init restores the XML's original tool0 selection. Reallocate
+        // SDK solver caches after selecting tool1 without resetting the selection.
+        for(auto* arm:arms_)for(auto& solver:arm->solverPool())solver.allocateMemory();
+        seed=goal=initial;
+
         pose_goal=forward(initial);
     }
     static bool normalize(EePoses& poses) noexcept {

@@ -1,7 +1,7 @@
 实机接上游前可先内置测试：manual_en → timed_ee_init → 等待结束 → timed_ee_test。
 每次重测先init再test；需重启kaanhbin加载新库/XML，详见EE实机测试指令.txt。
 
-末端跟踪 timed_ee（2026-11-25，默认2mm快速收尾）
+末端跟踪 timed_ee（2026-11-26，tool1，默认2mm快速收尾）
 ============================
 复用当前 timed_aj / capture_fast 的受限轨迹内核：30Hz每点一次、0ms接收缓冲、4ms控制、
 无限等待首点、普通块间末点保持后续接、控制器管理缓存与内部任务编号。
@@ -37,15 +37,17 @@ wait_finished要求逆解终点收敛、速度≤0.5°/s且末端位置≤2mm、
 ----------------------
 每包同时包含两个末端，顺序固定为[物理右臂ee0, 物理左臂ee1]。
 每个末端7个数：[x,y,z,qx,qy,qz,qw]，xyz单位米，四元数为xyzw。
-绝对位姿，表示各臂tool0相对各自wobj0；不是机体统一坐标系的隐含约定。
-工具、工件和基座标定来自当前SDK模型。固定使用tool0/wobj0，不跟随界面选择的其他工具/工件。
+绝对位姿，表示各臂tool1相对各自wobj0；不是机体统一坐标系的隐含约定。
+工具、工件和基座标定来自当前SDK模型。程序通过SDK工具标记自动选择tool1/wobj0，不需要界面手动切换。
+读取当前tool1标定，不在控制算法中另写295mm补偿。两臂当前标定均为法兰Z正方向295mm、旋转为0。
+本版EE客户端自动携带tool=tool1；输入/状态位姿均表示tool1。旧版tool0报文会被拒绝，不能只改标签后复用旧TCP坐标。
 其他坐标系、其他TCP、mm、deg、欧拉角、相对增量必须由上游明确转换，不能直接填入。
 四元数范数必须接近1（平方范数误差≤0.002）；仅修正浮点级归一化误差。
 q和-q表示同一方向，交替符号已测试，不会作为整圈转动执行。
 只控制一只手时，另一只手必须显式传入希望保持的当前位姿；不接受缺省/单臂/夹爪字段。
 
 普通UTF-8 JSON UDP10000，无ARIS头，无夹爪：
-  {"stream_id":8,"index":0,"pose_m_quat":[[x0,y0,z0,qx0,qy0,qz0,qw0],[x1,y1,z1,qx1,qy1,qz1,qw1]],"frame":"wobj0","tool":"tool0","final":false}
+  {"stream_id":8,"index":0,"pose_m_quat":[[x0,y0,z0,qx0,qy0,qz0,qw0],[x1,y1,z1,qx1,qy1,qz1,qw1]],"frame":"wobj0","tool":"tool1","final":false}
 这是字段示意，x0等必须替换为真实数值；不要把零姿态当作默认目标。
 stream_id/index由客户端维护，与joint协议一致，操作者不用手填。
 EE启动后不接收position_rad，joint启动后不接收pose_m_quat。
@@ -76,7 +78,7 @@ UR逆解使用nearest-root模式8，以上一成功目标为种子，2π等价�
 状态与异常
 ----------
 tee_status：原joint字段之外新增control_space=ee、implementation=joint_tracking.TimedEe、
-tracking_profile=capture_fast、pose_convention=xyz_m_quaternion_xyzw、frame=wobj0、tool=tool0、
+tracking_profile=capture_fast、pose_convention=xyz_m_quaternion_xyzw、frame=wobj0、tool=tool1、
 path_policy=per_target_ik_then_capture_fast_joint_tracking、cartesian_line_guaranteed=false。
 command_pose_m_quat来自同周期命令关节快照的独立FK，ee_pose_source=command_fk，不能冒充实机反馈。
 command_joint_rad、command_joint_velocity_rad_s、joint_goal_rad用于检查命令收敛。

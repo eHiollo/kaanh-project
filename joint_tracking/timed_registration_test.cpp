@@ -100,7 +100,7 @@ int main(int argc,char** argv){try{
     require(ee_count==1&&test_count==1&&init_count==1&&ee_init_count==1&&ee_test_count==1,"test/init XML commands missing or duplicated");
     auto* shell=dynamic_cast<kaanh::middleware::Shell*>(&cs.middleWare());require(shell,"SDK shell missing");
     auto command=[&](const char* text){Json result;static_cast<aris::server::MiddleWare*>(shell)->executeCmd(text,[&](std::string reply){result=Json::parse(reply);},nullptr);return result;};
-    auto ee_status=command("tee_status");require(ee_status["pose_convention"]=="xyz_m_quaternion_xyzw"&&ee_status["frame"]=="wobj0","EE status command missing");
+    auto ee_status=command("tee_status");require(ee_status["pose_convention"]=="xyz_m_quaternion_xyzw"&&ee_status["frame"]=="wobj0"&&ee_status["tool"]=="tool1","EE status command missing");
     require(command("tee_stop")["stop_requested"]==false,"EE stop must not affect inactive joint mode");
     {
         auto idle=command("taj_status");idle["control_space"]="ee";idle["implementation"]="joint_tracking.TimedEe";

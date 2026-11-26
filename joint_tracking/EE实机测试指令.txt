@@ -17,7 +17,9 @@ init 是关节空间平滑回到测试包 initial_state.npy 的十二轴绝对�
 完整参数形式：timed_ee_init --speed=5 --acceleration=25 --jerk=500
 首次返回时长取决于当前位置；等待运动命令执行结束后再运行test。
 
-test 回放测试包 actions_full.npy 的全部30点：先通过当前 tool0/wobj0 正运动学生成
+程序自动使用SDK模型中标定的tool1，不需要手动选工具或计算偏移。
+
+test 回放测试包 actions_full.npy 的全部30点：先通过当前 tool1/wobj0 正运动学生成
 两臂末端位姿，再经生产EE逆解器求解，使用与 timed_ee 相同的跟踪器与末端几何收尾门控。
 数据是“真实关节模型预测经FK得到的末端轨迹”，不是模型原生预测的末端输出。
 30Hz，每点一次，0ms接收缓冲；首末点间隔29/30秒，之后完成受限收尾。

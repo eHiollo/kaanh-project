@@ -15,7 +15,7 @@ def encode_ee_target(stream_id,index,poses,final=False):
         norm=sum(x*x for x in pose[3:])
         if abs(norm-1)>.002:raise ValueError('quaternion must be unit length')
         pose[3:]=[x/math.sqrt(norm) for x in pose[3:]]
-    return json.dumps(dict(stream_id=stream_id,index=index,pose_m_quat=values,frame='wobj0',tool='tool0',final=bool(final)),separators=(',',':'),allow_nan=False).encode()
+    return json.dumps(dict(stream_id=stream_id,index=index,pose_m_quat=values,frame='wobj0',tool='tool1',final=bool(final)),separators=(',',':'),allow_nan=False).encode()
 
 
 class TimedEeClient(TimedJointClient):

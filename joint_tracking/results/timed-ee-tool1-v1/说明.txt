@@ -1,0 +1,11 @@
+末端控制统一选择已标定tool1（2026-11-26）
+=======================================
+用户核对并确认两臂tool1：相对法兰平移0、0、0.295m，旋转为0。
+生产代码使用SDK的setMakI/setMakJ选择tool1/wobj0，读取SDK模型中工具标记，不在算法中添加固定TCP平移。
+SDK完整MultiModel.init会恢复XML的tool0选择；选工具之后改用SDK solver.allocateMemory更新求解缓存，保留tool1选择。
+EE接收逆解、实时终点门控FK、tee_status位姿、内置timed_ee_test和离线FK转换器统一使用tool1。
+客户端报文字段tool自动为tool1，文档及客户端ZIP同步更新。旧tool0坐标不能仅改标签复用。
+joint跟踪器和运动参数不变；XML中的现有标定和用户其他编辑未修改。
+离线检查独立构造零偏移工具参考，验证两臂tool1相对法兰的295mm方向偏移；
+核对完整30点FK/IK、左右臂轴映射、缺失tool1拒绝、末端几何门控和实时无堆分配。
+虚拟控制器及实机运动均未运行；操作者重启kaanhbin加载新库后继续使用原有init/test命令。

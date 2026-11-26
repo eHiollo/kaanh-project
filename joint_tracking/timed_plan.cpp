@@ -104,7 +104,7 @@ struct Service {
                 if(cfg_ee.load()){
                     EePoses poses{};int failure=InvalidInput;std::int64_t ik_ns=0;
                     try{
-                        if(doc.contains("position_rad")||doc.at("frame")!="wobj0"||doc.at("tool")!="tool0")throw std::runtime_error("EE frame/tool mismatch");
+                        if(doc.contains("position_rad")||doc.at("frame")!="wobj0"||doc.at("tool")!=ee_tool_name)throw std::runtime_error("EE frame/tool mismatch");
                         const auto& values=doc.at("pose_m_quat");
                         if(!values.is_array()||values.size()!=2)throw std::runtime_error("expected two EE poses");
                         for(unsigned i=0;i<2;++i){if(!values[i].is_array()||values[i].size()!=7)throw std::runtime_error("expected xyz plus xyzw");for(unsigned j=0;j<7;++j)poses[i][j]=values[i][j].get<double>();}
@@ -178,7 +178,7 @@ struct Service {
     }
     Json ee_status(){
         std::lock_guard<std::mutex> lock(inbound);auto result=status();
-        result["pose_convention"]="xyz_m_quaternion_xyzw";result["frame"]="wobj0";result["tool"]="tool0";
+        result["pose_convention"]="xyz_m_quaternion_xyzw";result["frame"]="wobj0";result["tool"]=ee_tool_name;
         result["ee_order"]={"physical_right_ee0","physical_left_ee1"};
         result["path_policy"]="per_target_ik_then_capture_fast_joint_tracking";
         result["cartesian_line_guaranteed"]=false;result["max_joint_target_step_rad"]=.35;
