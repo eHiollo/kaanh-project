@@ -47,7 +47,7 @@ class TimedEeTests(unittest.TestCase):
         client=TimedEeClient(command_client=commands);client.stream_id=9;client.index=1;client.ended=True
         try:
             with patch('timed_ee_client.time.sleep'):
-                self.assertEqual(client.wait_finished(stable_s=0)['consumed'],1)
+                self.assertEqual(client.wait_finished()['consumed'],1)
             self.assertEqual(commands.state.call_count,0)
         finally:client.socket.close()
 

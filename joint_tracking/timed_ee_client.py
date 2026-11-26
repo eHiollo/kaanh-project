@@ -33,7 +33,7 @@ class TimedEeClient(TimedJointClient):
         index=self.index;self.index+=1;self.ended=bool(final)
         return index
 
-    def wait_finished(self,timeout_s=5,speed_tolerance_deg_s=.5,stable_s=.04):
+    def wait_finished(self,timeout_s=5,speed_tolerance_deg_s=.5,stable_s=0):
         """Wait for capture completion and the declared EE band; command FK is not real feedback."""
         if not self.ended:raise RuntimeError('mark the final point before waiting for completion')
         deadline=time.monotonic()+timeout_s;quiet=None

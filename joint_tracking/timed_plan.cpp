@@ -445,7 +445,7 @@ public:
         bool complete=engine.capture_active&&feed.next==feed.points.size();
         for(const auto& capture:engine.captures)complete&=engine.capture_elapsed>=capture.duration;
         if(!complete)feed.quiet_cycles=0;
-        if(complete&&feed.settled(engine))engine.brake(None);
+        if(complete&&feed.settled(engine,1))engine.brake(None); // No extra dwell after the completed, stationary trajectory.
         if(begin*1e-9-feed.origin_s>(feed.points.size()-1)/30.+5&&engine.state!=Stopped)engine.brake(WaitTimeout);
         return advanceRT(begin);
     }

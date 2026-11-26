@@ -34,10 +34,10 @@ struct TestFeed {
     Point point(std::uint64_t stream)const noexcept {
         Point p;p.stream=stream;p.index=next;p.received_ns=std::llround((origin_s+next/30.)*1e9);p.final=next+1==points.size();p.p=points[next];return p;
     }
-    bool settled(const Engine& e)noexcept {
+    bool settled(const Engine& e,unsigned required_cycles=10)noexcept {
         bool near=e.state==Holding;
         for(unsigned j=0;j<axes;++j)near&=std::abs(e.p[j]-e.reference[j])<(e.capture_enabled?e.capture_tolerance+1e-10:.01*std::acos(-1)/180)&&std::abs(e.v[j])<.05*std::acos(-1)/180&&std::abs(e.a[j])<std::acos(-1)/180;
-        quiet_cycles=near?quiet_cycles+1:0;return quiet_cycles>=10;
+        quiet_cycles=near?quiet_cycles+1:0;return quiet_cycles>=required_cycles;
     }
 };
 }
