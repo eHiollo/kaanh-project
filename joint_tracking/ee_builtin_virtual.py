@@ -31,6 +31,7 @@ def run(output):
                 result['default_init'] = init
             status = wait_plan(session.client, 'timed_ee_test', 10)
             ee = session.client.command('tee_status')
+            ee = ee.get('last_execution', ee)
             if status['input_source'] != 'sample30_ee_fk_ik' or status['control_space'] != 'ee':
                 raise RuntimeError('built-in test did not use EE production engine')
             if status['received'] != 30 or status['consumed'] != 30 or status['rejected']:

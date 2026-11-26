@@ -76,3 +76,9 @@ add_executable(ee_fk ee_fk.cpp)
 target_include_directories(ee_fk PRIVATE ${kaanhbot_INCLUDE_DIRS})
 target_link_libraries(ee_fk PRIVATE /usr/aris/aris-2.5.10.6/lib/release/libaris_lib.so)
 set_target_properties(ee_fk PROPERTIES BUILD_RPATH "/opt/etherlab/lib;/usr/aris/aris-2.5.10.6/lib/release")
+
+# No SDK initialization, bus, sockets, or motion; inject a blocked recording job.
+add_executable(recording_writer_test recording_writer_test.cpp)
+target_link_libraries(recording_writer_test PRIVATE pthread)
+add_test(NAME timed_recording_writer COMMAND recording_writer_test)
+set_tests_properties(timed_recording_writer PROPERTIES TIMEOUT 10)

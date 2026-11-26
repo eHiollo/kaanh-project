@@ -8,6 +8,7 @@
 #include "test_motion.hpp"
 #include "ee_kinematics.hpp"
 #include "joint_status.hpp"
+#include "recording_writer.hpp"
 #include <atomic>
 #include <cerrno>
 #include <cstring>
@@ -42,6 +43,35 @@ struct Cycle {
 };
 struct Receipt { std::int64_t ns=0,end_ns=0;std::uint64_t stream=0,index=0;int accepted=0;Vec p{}; };
 struct EeReceipt {std::int64_t ns=0,end_ns=0,ik_ns=0;std::uint64_t index=0;int reason=0;EePoses poses{};};
+struct TraceDump {
+    std::string prefix;
+    bool all_virtual=false,ee_mode=false;
+    std::vector<Cycle> cycles;
+    std::vector<Receipt> events;
+    std::vector<EeReceipt> ee_events;
+    Json meta;
+    void write(){
+        std::ofstream out(prefix+"_cycles.csv");out<<std::setprecision(17);
+        out<<"monotonic_ns,cost_ns,count,state,reason,model_s,consumed,queue_depth,constraint_cycles";
+        for(auto key:{"reference","target","velocity","acceleration",all_virtual?"virtual_feedback":"actual_feedback"})for(unsigned j=0;j<axes;++j)out<<','<<key<<j;
+        out<<",waiting_for_input,hold_transition,end_received,final_reference_reached,pause_s,hold_count\n";
+        for(unsigned i=0;i<cycles.size();++i){const auto& c=cycles[i];
+            out<<c.ns<<','<<c.cost_ns<<','<<c.count<<','<<c.state<<','<<c.reason<<','<<c.model_s<<','<<c.consumed<<','<<c.depth<<','<<c.constraints;
+            for(auto vec:{c.reference,c.p,c.v,c.a,c.feedback})for(double value:vec)out<<','<<value;
+            out<<','<<c.waiting<<','<<c.transition<<','<<c.ended<<','<<c.final_reference<<','<<c.pause_s<<','<<c.holds<<'\n';}
+        std::ofstream ev(prefix+"_events.csv");ev<<std::setprecision(17)<<"monotonic_ns,end_ns,stream_id,index,accepted";
+        for(unsigned j=0;j<axes;++j)ev<<",pos"<<j;ev<<'\n';
+        for(unsigned i=0;i<events.size();++i){const auto& e=events[i];ev<<e.ns<<','<<e.end_ns<<','<<e.stream<<','<<e.index<<','<<e.accepted;for(double p:e.p)ev<<','<<p;ev<<'\n';}
+        if(ee_mode){
+            std::ofstream ee(prefix+"_ee_events.csv");ee<<std::setprecision(17)<<"monotonic_ns,end_ns,ik_ns,index,reason";
+            for(unsigned i=0;i<2;++i)for(unsigned j=0;j<7;++j)ee<<",ee"<<i<<"_"<<j;ee<<'\n';
+            for(unsigned i=0;i<ee_events.size();++i){const auto& e=ee_events[i];ee<<e.ns<<','<<e.end_ns<<','<<e.ik_ns<<','<<e.index<<','<<e.reason;for(auto pose:e.poses)for(double x:pose)ee<<','<<x;ee<<'\n';}
+        }
+        std::ofstream info(prefix+"_status.json");info<<meta.dump(2)<<'\n';
+        if(!out||!ev||!info)throw std::runtime_error("timed recording write failed");
+    }
+};
+void finish_service();
 struct Service {
     std::atomic<bool> active{false},ready{false},accept{false},running{false};
     std::atomic<std::uint64_t> stream{0},last_stream{0},head{0},tail{0},received{0},rejected{0},duplicates{0};
@@ -71,6 +101,7 @@ struct Service {
     std::array<Receipt,event_capacity> events{};
     std::atomic<unsigned> cycle_count{0},event_count{0};
     int fd=-1;
+    RecordingWriter recorder;
     std::mutex inbound; // NRT receiver/prepare/collect only; never used by RT.
     std::thread worker;
     Service(){Engine e;fixed_a::apply_motion_limits(e.limits);fixed_a::apply_capture_fast(e);record_limits(e.limits);}
@@ -145,7 +176,7 @@ struct Service {
         }
         socklen_t length=sizeof(address);if(getsockname(fd,reinterpret_cast<sockaddr*>(&address),&length)==0)udp_port=ntohs(address.sin_port);
         for(auto& row:cycles)row.ns=0;
-        running=true;worker=std::thread([this]{receive_loop();});
+        running=true;worker=std::thread([this]{receive_loop();});std::atexit(finish_service);
     }
     bool pop(Point& p) noexcept {
         const auto t=tail.load(std::memory_order_relaxed),h=head.load(std::memory_order_acquire);
@@ -155,7 +186,7 @@ struct Service {
         Json flags=Json::array();for(const auto& flag:virtual_axes)flags.push_back(flag.load());
         Json vmin=Json::array(),vmax=Json::array(),amin=Json::array(),amax=Json::array(),jmax=Json::array();
         for(unsigned j=0;j<axes;++j){vmin.push_back(cfg_vmin[j].load()/fixed_a::rad);vmax.push_back(cfg_vmax[j].load()/fixed_a::rad);amin.push_back(cfg_amin[j].load()/fixed_a::rad);amax.push_back(cfg_amax[j].load()/fixed_a::rad);jmax.push_back(cfg_jmax[j].load()/fixed_a::rad);}
-        return Json{{"ret_code",0},{"implementation",cfg_ee.load()?"joint_tracking.TimedEe":"joint_tracking.TimedAj"},{"control_space",cfg_ee.load()?"ee":"joint"},{"udp_port",udp_port.load()},{"udp_bind_address",udp_bind_address},
+        return Json{{"ret_code",0},{"recording_pending",recorder.pending.load()},{"recording_errors",recorder.errors.load()},{"implementation",cfg_ee.load()?"joint_tracking.TimedEe":"joint_tracking.TimedAj"},{"control_space",cfg_ee.load()?"ee":"joint"},{"udp_port",udp_port.load()},{"udp_bind_address",udp_bind_address},
             {"parameter_policy",(cfg_capture_mode.load()&&input_mode.load()!=0)?"test_endpoint_capture":cfg_locked.load()?"fixed_A":"test_or_init"},
             {"tracking_profile",cfg_capture_mode.load()==2?"capture_fast":cfg_capture_mode.load()==1?"capture_hold":"legacy_tracker"},
             {"gap_policy",cfg_locked.load()?"hold_and_resume":"brake"},
@@ -206,34 +237,28 @@ struct Service {
             result["command_joint_rad"]=q;result["command_joint_velocity_rad_s"]=v;result["joint_goal_rad"]=ee_context->goal;
             result["ee_pose_source"]="command_fk";
         }
-        return result;
+        return ee_startup_status(std::move(result));
     }
     void dump() {
         const char* root=std::getenv("TIMED_AJ_RECORD_DIR");if(!root)return;
-        const std::string prefix=std::string(root)+"/stream_"+std::to_string(stream.load());
-        std::ofstream out(prefix+"_cycles.csv");out<<std::setprecision(17);
-        out<<"monotonic_ns,cost_ns,count,state,reason,model_s,consumed,queue_depth,constraint_cycles";
-        for(auto key:{"reference","target","velocity","acceleration",all_virtual?"virtual_feedback":"actual_feedback"})for(unsigned j=0;j<axes;++j)out<<','<<key<<j;
-        out<<",waiting_for_input,hold_transition,end_received,final_reference_reached,pause_s,hold_count\n";
-        for(unsigned i=0;i<std::min(cycle_count.load(),trace_capacity);++i){const auto& c=cycles[i];
-            out<<c.ns<<','<<c.cost_ns<<','<<c.count<<','<<c.state<<','<<c.reason<<','<<c.model_s<<','<<c.consumed<<','<<c.depth<<','<<c.constraints;
-            for(auto vec:{c.reference,c.p,c.v,c.a,c.feedback})for(double value:vec)out<<','<<value;
-            out<<','<<c.waiting<<','<<c.transition<<','<<c.ended<<','<<c.final_reference<<','<<c.pause_s<<','<<c.holds<<'\n';}
-        std::ofstream ev(prefix+"_events.csv");ev<<std::setprecision(17)<<"monotonic_ns,end_ns,stream_id,index,accepted";
-        for(unsigned j=0;j<axes;++j)ev<<",pos"<<j;ev<<'\n';
-        for(unsigned i=0;i<std::min(event_count.load(),event_capacity);++i){const auto& e=events[i];ev<<e.ns<<','<<e.end_ns<<','<<e.stream<<','<<e.index<<','<<e.accepted;for(double p:e.p)ev<<','<<p;ev<<'\n';}
-        if(cfg_ee.load()){
-            std::ofstream ee(prefix+"_ee_events.csv");ee<<std::setprecision(17)<<"monotonic_ns,end_ns,ik_ns,index,reason";
-            for(unsigned i=0;i<2;++i)for(unsigned j=0;j<7;++j)ee<<",ee"<<i<<"_"<<j;ee<<'\n';
-            for(unsigned i=0;i<std::min(ee_event_count.load(),event_capacity);++i){const auto& e=ee_events[i];ee<<e.ns<<','<<e.end_ns<<','<<e.ik_ns<<','<<e.index<<','<<e.reason;for(auto pose:e.poses)for(double x:pose)ee<<','<<x;ee<<'\n';}
-        }
-        auto meta=status();meta["active"]=false;meta["virtual_feedback"]=all_virtual.load();meta["production_feedback_valid"]=false;
+        // Called after RT stopped, with the producer excluded. Copy only used rows;
+        // subsequent streams can reuse the original preallocated buffers immediately.
+        auto snapshot=std::make_shared<TraceDump>();
+        snapshot->prefix=std::string(root)+"/stream_"+std::to_string(stream.load());
+        snapshot->all_virtual=all_virtual.load();snapshot->ee_mode=cfg_ee.load();
+        snapshot->cycles.assign(cycles.begin(),cycles.begin()+std::min(cycle_count.load(),trace_capacity));
+        snapshot->events.assign(events.begin(),events.begin()+std::min(event_count.load(),event_capacity));
+        if(snapshot->ee_mode)snapshot->ee_events.assign(ee_events.begin(),ee_events.begin()+std::min(ee_event_count.load(),event_capacity));
+        auto& meta=snapshot->meta;meta=status();meta["active"]=false;meta["virtual_feedback"]=snapshot->all_virtual;meta["production_feedback_valid"]=false;
         meta["feedback_note"]="Raw actualPos samples; bus/PDO validity is owned by the independent production recorder.";
         meta["overflow"]=cycle_count.load()>trace_capacity||event_count.load()>event_capacity;
-        std::ofstream(prefix+"_status.json")<<meta.dump(2)<<'\n';
+        recorder.submit([snapshot]{snapshot->write();});
     }
+    void shutdown(){running=false;if(worker.joinable())worker.join();recorder.close();}
+
 };
 Service& service(){static Service* s=new Service;return *s;}
+void finish_service(){service().shutdown();}
 struct Runtime {std::shared_ptr<EeKinematics> ee_endpoint_model;Engine engine;bool initialized=false,internal=false;TestFeed feed;};
 
 class TimedAj:public aris::core::CloneObject<TimedAj,aris::plan::Plan> {
@@ -323,7 +348,7 @@ public:
         Point point;for(unsigned i=0;i<16&&s.pop(point);++i)if(point.stream==s.stream.load())run_->engine.push(point);
         return advanceRT(begin);
     }
-    void collectNrt() override {auto& s=service();std::lock_guard<std::mutex> lock(s.inbound);s.accept=false;s.ready=false;s.clear_pending();s.dump();run_.reset();s.active=false;}
+    void collectNrt() override {auto& s=service();std::lock_guard<std::mutex> lock(s.inbound);s.accept=false;s.ready=false;s.clear_pending();try{s.dump();}catch(...){++s.recorder.errors;}run_.reset();s.active=false;}
 };
 inline constexpr char ee_command_xml[]=R"(<Command name="timed_ee"><GroupParam name="options"><Param name="stream_id" default="0"/></GroupParam></Command>)";
 class TimedEe:public aris::core::CloneObject<TimedEe,TimedAj>{

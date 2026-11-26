@@ -1,0 +1,14 @@
+{
+  "library_sha256": "1f92958d234dafe0fdb05f97e5ce5be58166834d1af4e88f19b46fc2c6ef5fdf",
+  "sources": {
+    "joint_tracking/timed_plan.cpp": "2ea99e820b17097c5fd441c1e5addb60b16954805921680d7b0abe08c480526e",
+    "joint_tracking/joint_status.hpp": "e4281953792f1f3bba0fd9b915e0c48157a90dd4d722d574b30102a72bc9092f",
+    "joint_tracking/recording_writer.hpp": "4fb87afb7f63d5f3fbdf521621222684d44beed8979a32c681910ddfb0026fdb",
+    "joint_tracking/recording_writer_test.cpp": "b39c5d490c54a8c24185a282fccb5cdf2d3ac9a9cace4e80f858b3216bd9c366",
+    "joint_tracking/timed_registration_test.cpp": "279bae2213a5cd4129c59de8fe2607055be873544376b2f15891aae1411494c8"
+  },
+  "cpp_tests": 14,
+  "python_tests": 26,
+  "virtual_motion_run": false,
+  "real_motion_run": false
+}

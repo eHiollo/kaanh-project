@@ -101,6 +101,8 @@ int main(int argc,char** argv){try{
     auto* shell=dynamic_cast<kaanh::middleware::Shell*>(&cs.middleWare());require(shell,"SDK shell missing");
     auto command=[&](const char* text){Json result;static_cast<aris::server::MiddleWare*>(shell)->executeCmd(text,[&](std::string reply){result=Json::parse(reply);},nullptr);return result;};
     auto ee_status=command("tee_status");require(ee_status["pose_convention"]=="xyz_m_quaternion_xyzw"&&ee_status["frame"]=="wobj0"&&ee_status["tool"]=="tool1","EE status command missing");
+    require(ee_status["implementation"]=="joint_tracking.TimedEe"&&ee_status["control_space"]=="ee"&&ee_status["parameter_policy"]=="fixed_A"&&ee_status["motion_limits"]["source"]=="fixed_A","fresh EE startup must not require a previous EE run");
+    require(!ee_status["active"].get<bool>()&&ee_status["stream_id"]==0,"EE status must not start motion or manufacture an owner");
     require(command("tee_stop")["stop_requested"]==false,"EE stop must not affect inactive joint mode");
     {
         auto idle=command("taj_status");idle["control_space"]="ee";idle["implementation"]="joint_tracking.TimedEe";
@@ -115,6 +117,10 @@ int main(int argc,char** argv){try{
         idle["active"]=true;require(timed_aj::joint_startup_status(idle)==idle,"active EE ownership must never be hidden");
         idle["active"]=false;idle["control_space"]="joint";idle["input_source"]="init";
         require(timed_aj::joint_startup_status(idle)["parameter_policy"]=="fixed_A","old init parameters must not block startup");
+        const auto ee=timed_aj::ee_startup_status(idle);
+        require(ee["implementation"]=="joint_tracking.TimedEe"&&ee["control_space"]=="ee"&&ee["input_source"]=="udp"&&ee["parameter_policy"]=="fixed_A","joint/init history must not block EE startup");
+        require(ee["stream_id"]==4&&ee["last_execution"]==idle&&ee["parameters"]["endpoint_tolerance_deg"]==.3,"EE startup loses history, ID or configured tolerance");
+        idle["active"]=true;require(timed_aj::ee_startup_status(idle)==idle,"active joint owner must remain visible");
         const auto production=command("taj_status");require(timed_aj::joint_startup_status(production)==production,"production joint status must remain unchanged");
     }
     auto status=command("taj_status");require(status["implementation"]=="joint_tracking.TimedAj","middleware status not intercepted");
