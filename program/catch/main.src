@@ -12,7 +12,8 @@ MAIN
     calCoupleTool(1,1,1,2,1,2)
     setTool(2,2)
     L <catch_point,v100,z0,o0>
-    pauseProgram
+    Sleep <2000>
+    //     pauseProgram
     L <show_point1,v100,z0,o0>
     L <show_point2,v100,z0,o0>
     L <show_point3,v100,z0,o0>
@@ -21,7 +22,8 @@ MAIN
     L <show_point6,v100,z0,o0>
     L <show_point1,v100,z0,o0>
     L <catch_point,v100,z0,o0>
-    pauseProgram
+    Sleep <2000>
+    //     pauseProgram
     L <pre_catch,v100,z0,o0>
     
 END_MAIN

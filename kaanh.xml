@@ -70,7 +70,7 @@
 0,0,0,1}"/>
                         </GeometryPoolElement>
                     </Part>
-                    <Part name="L1" active="true" pe="{0,0,0,0.183250783022699,0,0.183250783022699}" vel="{0,0,0,0,0,0}" acc="{0,0,0,0,0,0}" inertia="{1,0,0,0,0,0,0,0,0,0}">
+                    <Part name="L1" active="true" pe="{0,0,0,0.34838741010606,0,0.34838741010606}" vel="{0,0,0,0,0,0}" acc="{0,0,0,0,0,0}" inertia="{1,0,0,0,0,0,0,0,0,0}">
                         <MarkerPoolElement __prop_name__="marker_pool">
                             <Marker name="joint_0_i" active="true" pe="{0,0,0.1693,0.785398163397448,0,0.785398163397448}"/>
                             <Marker name="joint_1_j" active="true" pe="{0,0,0.1693,3.14159265358979,1.5707963267949,4.71238898038469}"/>
@@ -82,7 +82,7 @@
 0,0,0,1}"/>
                         </GeometryPoolElement>
                     </Part>
-                    <Part name="L2" active="true" pe="{-0.0973083704414642,-0.0373512213299854,0.0358891409697468,1.9372978928364,0.66321899047704,4.7123889803886}" vel="{-4.94065645841247e-324,0,0,0,0,0}" acc="{0,0,0,0,0,0}" inertia="{1,0,0,0,0,0,0,0,0,0}">
+                    <Part name="L2" active="true" pe="{0.00342439886785263,0.00286550278071094,5.88927410987943e-05,5.4091638010629,0.0263772790269061,1.57079632632881}" vel="{-4.94065645841247e-324,0,0,0,0,0}" acc="{0,0,0,0,0,0}" inertia="{1,0,0,0,0,0,0,0,0,0}">
                         <MarkerPoolElement __prop_name__="marker_pool">
                             <Marker name="joint_1_i" active="true" pe="{0,0,0.1693,3.14159265358979,1.5707963267949,4.71238898038469}"/>
                             <Marker name="joint_2_j" active="true" pe="{0,0,0.7943,3.14159265358979,1.5707963267949,4.71238898038469}"/>
@@ -94,7 +94,7 @@
 0,0,0,1}"/>
                         </GeometryPoolElement>
                     </Part>
-                    <Part name="L3" active="true" pe="{1.09976178264187,0.422136816878015,0.703388400262423,5.07889054642932,1.62316738963104,1.57079632679469}" vel="{-4.94065645841247e-324,0,0,0,0,0}" acc="{0,0,0,0,0,0}" inertia="{1,0,0,0,0,0,0,0,0,0}">
+                    <Part name="L3" active="true" pe="{0.519299332550099,0.434544496382447,1.1811441982814,5.40916380059709,2.07979032697517,1.5707963267951}" vel="{-4.94065645841247e-324,4.94065645841247e-324,0,0,-4.94065645841247e-324,0}" acc="{0,0,0,0,0,0}" inertia="{1,0,0,0,0,0,0,0,0,0}">
                         <MarkerPoolElement __prop_name__="marker_pool">
                             <Marker name="joint_2_i" active="true" pe="{0,0,0.7943,3.14159265358979,1.5707963267949,4.71238898038469}"/>
                             <Marker name="joint_3_j" active="true" pe="{0,0,1.3893,3.14159265358979,1.5707963267949,4.71238898038469}"/>
@@ -106,7 +106,7 @@
 0,0,0,1}"/>
                         </GeometryPoolElement>
                     </Part>
-                    <Part name="L4" active="true" pe="{0.980175158874653,0.376234224612087,0.0438794879567991,5.07889054642899,1.13475030362364,1.57079632679568}" vel="{-4.94065645841247e-324,0,0,0,0,0}" acc="{0,0,0,0,0,0}" inertia="{1,0,0,0,0,0,0,0,0,0}">
+                    <Part name="L4" active="true" pe="{0.65436418702384,0.547565418012121,0.504622511755067,5.40916380059676,1.57114386932737,1.5707963267949}" vel="{4.94065645841247e-324,4.94065645841247e-324,-4.94065645841247e-324,0,0,0}" acc="{0,0,0,0,0,0}" inertia="{1,0,0,0,0,0,0,0,0,0}">
                         <MarkerPoolElement __prop_name__="marker_pool">
                             <Marker name="joint_3_i" active="true" pe="{0,0,1.3893,3.14159265358979,1.5707963267949,4.71238898038469}"/>
                             <Marker name="joint_4_j" active="true" pe="{0,0.1219,0.1693,0.785398163397448,0,0.785398163397448}"/>
@@ -118,7 +118,7 @@
 0,0,0,1}"/>
                         </GeometryPoolElement>
                     </Part>
-                    <Part name="L5" active="true" pe="{0.965711499239871,0.548046159729691,0.147034430954287,5.07889054642973,1.13475030362344,3.50810620386034}" vel="{-4.94065645841247e-324,0,0,0,0,0}" acc="{0,0,0,0,0,0}" inertia="{1,0,0,0,0,0,0,0,0,0}">
+                    <Part name="L5" active="true" pe="{0.576105477931955,0.641021920084305,0.626522504314503,5.40916380059678,1.57114386932737,3.14155670090487}" vel="{4.94065645841247e-324,4.94065645841247e-324,-4.94065645841247e-324,0,0,0}" acc="{0,0,0,0,0,0}" inertia="{1,0,0,0,0,0,0,0,0,0}">
                         <MarkerPoolElement __prop_name__="marker_pool">
                             <Marker name="joint_4_i" active="true" pe="{0,0.1219,0.1693,0.785398163397448,0,0.785398163397448}"/>
                             <Marker name="joint_5_j" active="true" pe="{0,0.1219,1.4945,3.14159265358979,1.5707963267949,4.71238898038469}"/>
@@ -130,7 +130,7 @@
 0,0,0,1}"/>
                         </GeometryPoolElement>
                     </Part>
-                    <Part name="L6" active="true" pe="{-0.342388612198579,-0.0235763420826057,0.624998105177016,5.81656959704123,2.57965815520127,2.17401802801054}" vel="{-4.94065645841247e-324,0,0,0,0,0}" acc="{0,0,0,0,0,0}" inertia="{1,0,0,0,0,0,0,0,0,0}">
+                    <Part name="L6" active="true" pe="{-0.570006209588557,-0.318024406458022,0.444903113064208,2.37065817847954,3.14124325638405,0.799801924312572}" vel="{4.94065645841247e-324,4.94065645841247e-324,-4.94065645841247e-324,0,0,0}" acc="{0,0,0,0,0,0}" inertia="{1,0,0,0,0,0,0,0,0,0}">
                         <MarkerPoolElement __prop_name__="marker_pool">
                             <Marker name="joint_5_i" active="true" pe="{0,0,-0.0592,1.5707963267949,0,1.5707963267949}"/>
                             <Marker name="tool0" active="true" pe="{0,0,0,-0,0,-0}"/>
@@ -192,12 +192,12 @@
                     </Part>
                 </PartPoolElement>
                 <MotionPoolElement __prop_name__="motion_pool">
-                    <Motion name="motion_0" active="true" prt_m="L1" prt_n="ground" mak_i="joint_0_i" mak_j="joint_0_j" cf="{0}" mp="{0.366501566045398}" mv="{0}" ma="{0}" component="5" pitch="0" rotate_range="nan" mp_offset="0" mp_factor="1" frc_coe="{0,0,0}"/>
-                    <Motion name="motion_1" active="true" prt_m="L2" prt_n="L1" mak_i="joint_1_i" mak_j="joint_1_j" cf="{0}" mp="{0.663218990477122}" mv="{0}" ma="{0}" component="5" pitch="0" rotate_range="nan" mp_offset="0" mp_factor="1" frc_coe="{0,0,0}"/>
-                    <Motion name="motion_2" active="true" prt_m="L3" prt_n="L2" mak_i="joint_2_i" mak_j="joint_2_j" cf="{0}" mp="{-2.28638638010843}" mv="{0}" ma="{0}" component="5" pitch="0" rotate_range="nan" mp_offset="0" mp_factor="1" frc_coe="{0,0,0}"/>
-                    <Motion name="motion_3" active="true" prt_m="L4" prt_n="L3" mak_i="joint_3_i" mak_j="joint_3_j" cf="{0}" mp="{0.488429070232496}" mv="{0}" ma="{0}" component="5" pitch="0" rotate_range="nan" mp_offset="0" mp_factor="1" frc_coe="{0,0,0}"/>
-                    <Motion name="motion_4" active="true" prt_m="L5" prt_n="L4" mak_i="joint_4_i" mak_j="joint_4_j" cf="{0}" mp="{1.9373218612901}" mv="{0}" ma="{0}" component="5" pitch="0" rotate_range="nan" mp_offset="0" mp_factor="1" frc_coe="{0,0,0}"/>
-                    <Motion name="motion_5" active="true" prt_m="L6" prt_n="L5" mak_i="joint_5_i" mak_j="joint_5_j" cf="{0}" mp="{-0.0523830470715305}" mv="{0}" ma="{0}" component="5" pitch="0" rotate_range="nan" mp_offset="0" mp_factor="1" frc_coe="{0,0,0}"/>
+                    <Motion name="motion_0" active="true" prt_m="L1" prt_n="ground" mak_i="joint_0_i" mak_j="joint_0_j" cf="{0}" mp="{0.69677482021212}" mv="{0}" ma="{0}" component="5" pitch="0" rotate_range="nan" mp_offset="0" mp_factor="1" frc_coe="{0,0,0}"/>
+                    <Motion name="motion_1" active="true" prt_m="L2" prt_n="L1" mak_i="joint_1_i" mak_j="joint_1_j" cf="{0}" mp="{-0.0263772790269061}" mv="{0}" ma="{0}" component="5" pitch="0" rotate_range="nan" mp_offset="0" mp_factor="1" frc_coe="{0,0,0}"/>
+                    <Motion name="motion_2" active="true" prt_m="L3" prt_n="L2" mak_i="joint_2_i" mak_j="joint_2_j" cf="{0}" mp="{-2.05341304794829}" mv="{0}" ma="{0}" component="5" pitch="0" rotate_range="nan" mp_offset="0" mp_factor="1" frc_coe="{0,0,0}"/>
+                    <Motion name="motion_3" active="true" prt_m="L4" prt_n="L3" mak_i="joint_3_i" mak_j="joint_3_j" cf="{0}" mp="{0.508646457647833}" mv="{0}" ma="{0}" component="5" pitch="0" rotate_range="nan" mp_offset="0" mp_factor="1" frc_coe="{0,0,0}"/>
+                    <Motion name="motion_4" active="true" prt_m="L5" prt_n="L4" mak_i="joint_4_i" mak_j="joint_4_j" cf="{0}" mp="{1.57076037410996}" mv="{0}" ma="{0}" component="5" pitch="0" rotate_range="nan" mp_offset="0" mp_factor="1" frc_coe="{0,0,0}"/>
+                    <Motion name="motion_5" active="true" prt_m="L6" prt_n="L5" mak_i="joint_5_i" mak_j="joint_5_j" cf="{0}" mp="{2.26751122588249}" mv="{0}" ma="{0}" component="5" pitch="0" rotate_range="nan" mp_offset="0" mp_factor="1" frc_coe="{0,0,0}"/>
                 </MotionPoolElement>
                 <JointPoolElement __prop_name__="joint_pool">
                     <RevoluteJoint name="joint_0" active="true" prt_m="L1" prt_n="ground" mak_i="joint_0_i" mak_j="joint_0_j" cf="{0,0,0,0,0}"/>
@@ -208,7 +208,7 @@
                     <RevoluteJoint name="joint_5" active="true" prt_m="L6" prt_n="L5" mak_i="joint_5_i" mak_j="joint_5_j" cf="{0,0,0,0,0}"/>
                 </JointPoolElement>
                 <GeneralMotionPoolElement __prop_name__="general_motion_pool">
-                    <GeneralMotion name="ee" active="false" prt_m="L6" prt_n="ground" mak_i="tool0" mak_j="wobj0" cf="{0,0,0,0,0,0}" mp="{-0.34238833795863,-0.0235769462785016,0.624999758154463,3.5625191432262,-0.454261179600976,3.48467702716176}" mv="{4.94065645841247e-324,0,0,0,0,0}" ma="{0,0,0,0,0,0}" pose_type="EULER321" vel_type="VEL" acc_type="ACC"/>
+                    <GeneralMotion name="ee" active="false" prt_m="L6" prt_n="ground" mak_i="tool0" mak_j="wobj0" cf="{0,0,0,0,0,0}" mp="{-0.570002455828757,-0.318021265349303,0.44489436541163,1.57084430519694,-0.000265976406556817,3.14133079569279}" mv="{0,0,4.94065645841247e-324,0,0,0}" ma="{0,0,0,0,0,0}" pose_type="EULER321" vel_type="VEL" acc_type="ACC"/>
                 </GeneralMotionPoolElement>
                 <ForcePoolElement __prop_name__="force_pool"/>
                 <SolverPoolElement __prop_name__="solver_pool">
@@ -288,7 +288,7 @@
 0,0,0,1}"/>
                         </GeometryPoolElement>
                     </Part>
-                    <Part name="L1" active="true" pe="{0,0,0,6.12610807133997,0,6.12610807133997}" vel="{0,0,0,0,0,0}" acc="{0,0,0,0,0,0}" inertia="{1,0,0,0,0,0,0,0,0,0}">
+                    <Part name="L1" active="true" pe="{0,0,0,5.83976898567628,0,5.83976898567628}" vel="{0,0,0,0,0,0}" acc="{0,0,0,0,0,0}" inertia="{1,0,0,0,0,0,0,0,0,0}">
                         <MarkerPoolElement __prop_name__="marker_pool">
                             <Marker name="joint_0_i" active="true" pe="{0,0,0.1693,0.785398163397448,0,0.785398163397448}"/>
                             <Marker name="joint_1_j" active="true" pe="{0,0,0.1693,3.14159265358979,1.5707963267949,4.71238898038469}"/>
@@ -300,7 +300,7 @@
 0,0,0,1}"/>
                         </GeometryPoolElement>
                     </Part>
-                    <Part name="L2" active="true" pe="{0.0946451589516549,-0.0307515747004494,0.032336046565344,4.39823450870457,0.628344896023145,1.5707963267958}" vel="{0,0,4.94065645841247e-324,0,0,-4.94065645841247e-324}" acc="{0,0,0,0,0,0}" inertia="{1,0,0,0,0,0,0,0,0,0}">
+                    <Part name="L2" active="true" pe="{-0.0275048347191264,0.0337384044642059,0.00569164406642987,0.683963683792869,0.260033711986247,4.71238898038011}" vel="{0,0,0,0,0,0}" acc="{0,0,0,0,0,0}" inertia="{1,0,0,0,0,0,0,0,0,0}">
                         <MarkerPoolElement __prop_name__="marker_pool">
                             <Marker name="joint_1_i" active="true" pe="{0,0,0.1693,3.14159265358979,1.5707963267949,4.71238898038469}"/>
                             <Marker name="joint_2_j" active="true" pe="{0,0,0.7943,3.14159265358979,1.5707963267949,4.71238898038469}"/>
@@ -312,7 +312,7 @@
 0,0,0,1}"/>
                         </GeometryPoolElement>
                     </Part>
-                    <Part name="L3" active="true" pe="{-1.10436425175861,0.358823844353222,0.702639840834477,1.25664185511553,1.6056943897192,4.71238898038464}" vel="{0,0,4.94065645841247e-324,0,0,-4.94065645841247e-324}" acc="{0,0,0,0,0,0}" inertia="{1,0,0,0,0,0,0,0,0,0}">
+                    <Part name="L3" active="true" pe="{-0.346049311097764,0.42447634176364,1.13265751074628,0.683963683788882,2.04029032168713,4.71238898038508}" vel="{0,4.94065645841247e-324,0,0,0,0}" acc="{0,0,0,0,0,0}" inertia="{1,0,0,0,0,0,0,0,0,0}">
                         <MarkerPoolElement __prop_name__="marker_pool">
                             <Marker name="joint_2_i" active="true" pe="{0,0,0.7943,3.14159265358979,1.5707963267949,4.71238898038469}"/>
                             <Marker name="joint_3_j" active="true" pe="{0,0,1.3893,3.14159265358979,1.5707963267949,4.71238898038469}"/>
@@ -324,7 +324,7 @@
 0,0,0,1}"/>
                         </GeometryPoolElement>
                     </Part>
-                    <Part name="L4" active="true" pe="{-1.05407391306565,0.342483789308164,0.271553955471399,1.25664185511559,1.29179158676279,4.71238898038473}" vel="{0,0,4.94065645841247e-324,0,0,-4.94065645841247e-324}" acc="{0,0,0,0,0,0}" inertia="{1,0,0,0,0,0,0,0,0,0}">
+                    <Part name="L4" active="true" pe="{-0.441035755394735,0.540990078677084,0.504505683236393,0.683963683788775,1.57109593240731,4.71238898038469}" vel="{-4.94065645841247e-324,0,-4.94065645841247e-324,0,-4.94065645841247e-324,0}" acc="{0,0,0,0,0,0}" inertia="{1,0,0,0,0,0,0,0,0,0}">
                         <MarkerPoolElement __prop_name__="marker_pool">
                             <Marker name="joint_3_i" active="true" pe="{0,0,1.3893,3.14159265358979,1.5707963267949,4.71238898038469}"/>
                             <Marker name="joint_4_j" active="true" pe="{0,0.1219,0.1693,0.785398163397448,0,0.785398163397448}"/>
@@ -336,7 +336,7 @@
 0,0,0,1}"/>
                         </GeometryPoolElement>
                     </Part>
-                    <Part name="L5" active="true" pe="{-1.03671351198741,0.500345929288491,0.384200371156459,1.2566418551157,1.29179158676282,2.86233624483489}" vel="{0,0,4.94065645841247e-324,0,0,-4.94065645841247e-324}" acc="{0,0,0,0,0,0}" inertia="{1,0,0,0,0,0,0,0,0,0}">
+                    <Part name="L5" active="true" pe="{-0.3465243297678,0.617992278696547,0.626405677450229,0.683963683788543,1.57109593240731,3.14152074823014}" vel="{-9.88131291682493e-324,-4.94065645841247e-324,-9.88131291682493e-324,4.94065645841247e-324,-4.94065645841247e-324,0}" acc="{0,0,0,0,0,0}" inertia="{1,0,0,0,0,0,0,0,0,0}">
                         <MarkerPoolElement __prop_name__="marker_pool">
                             <Marker name="joint_4_i" active="true" pe="{0,0.1219,0.1693,0.785398163397448,0,0.785398163397448}"/>
                             <Marker name="joint_5_j" active="true" pe="{0,0.1219,1.4945,3.14159265358979,1.5707963267949,4.71238898038469}"/>
@@ -348,12 +348,12 @@
 0,0,0,1}"/>
                         </GeometryPoolElement>
                     </Part>
-                    <Part name="L6" active="true" pe="{0.359849610278229,-0.00590494803603005,0.628431726103902,0.45105531052901,2.7494405817281,0.717403987031727}" vel="{0,0,4.94065645841247e-324,0,0,-4.94065645841247e-324}" acc="{0,0,0,0,0,0}" inertia="{1,0,0,0,0,0,0,0,0,0}">
+                    <Part name="L6" active="true" pe="{0.597761158077763,-0.540322355240993,0.444857925465349,4.06110321145421,3.14128454013084,5.63189952747749}" vel="{-9.88131291682493e-324,-4.94065645841247e-324,-9.88131291682493e-324,4.94065645841247e-324,-4.94065645841247e-324,0}" acc="{0,0,0,0,0,0}" inertia="{1,0,0,0,0,0,0,0,0,0}">
                         <MarkerPoolElement __prop_name__="marker_pool">
                             <Marker name="joint_5_i" active="true" pe="{0,0,-0.0592,1.5707963267949,0,1.5707963267949}"/>
                             <Marker name="tool0" active="true" pe="{0,0,0,-0,0,-0}"/>
                             <Marker name="tool1" active="true" pe="{0,0,0.295,-0,0,-0}"/>
-                            <Marker name="tool2" active="true" pe="{0.262575532341355,0.0228160568640146,0.293598108516917,6.18624862034765,0.000383944947996897,0.0968465938706509}"/>
+                            <Marker name="tool2" active="true" pe="{0.262575532341348,0.0228160568640145,0.293598108516917,6.18624862097095,0.00038394494799465,0.0968465932473639}"/>
                             <Marker name="tool3" active="true" pe="{0,0,0,-0,0,-0}"/>
                             <Marker name="tool4" active="true" pe="{0,0,0,-0,0,-0}"/>
                             <Marker name="tool5" active="true" pe="{0,0,0,-0,0,-0}"/>
@@ -410,12 +410,12 @@
                     </Part>
                 </PartPoolElement>
                 <MotionPoolElement __prop_name__="motion_pool">
-                    <Motion name="motion_0" active="true" prt_m="L1" prt_n="ground" mak_i="joint_0_i" mak_j="joint_0_j" cf="{0}" mp="{-0.314154471679234}" mv="{0}" ma="{0}" component="5" pitch="0" rotate_range="nan" mp_offset="0" mp_factor="1" frc_coe="{0,0,0}"/>
-                    <Motion name="motion_1" active="true" prt_m="L2" prt_n="L1" mak_i="joint_1_i" mak_j="joint_1_j" cf="{0}" mp="{-0.628356880247872}" mv="{0}" ma="{0}" component="5" pitch="0" rotate_range="nan" mp_offset="0" mp_factor="1" frc_coe="{0,0,0}"/>
-                    <Motion name="motion_2" active="true" prt_m="L3" prt_n="L2" mak_i="joint_2_i" mak_j="joint_2_j" cf="{0}" mp="{2.23403928574226}" mv="{0}" ma="{0}" component="5" pitch="0" rotate_range="nan" mp_offset="0" mp_factor="1" frc_coe="{0,0,0}"/>
-                    <Motion name="motion_3" active="true" prt_m="L4" prt_n="L3" mak_i="joint_3_i" mak_j="joint_3_j" cf="{0}" mp="{-0.313902802956221}" mv="{0}" ma="{0}" component="5" pitch="0" rotate_range="nan" mp_offset="0" mp_factor="1" frc_coe="{0,0,0}"/>
-                    <Motion name="motion_4" active="true" prt_m="L5" prt_n="L4" mak_i="joint_4_i" mak_j="joint_4_j" cf="{0}" mp="{-1.85006471977464}" mv="{0}" ma="{0}" component="5" pitch="0" rotate_range="nan" mp_offset="0" mp_factor="1" frc_coe="{0,0,0}"/>
-                    <Motion name="motion_5" active="true" prt_m="L6" prt_n="L5" mak_i="joint_5_i" mak_j="joint_5_j" cf="{0}" mp="{-0.0872691257710234}" mv="{0}" ma="{0}" component="5" pitch="0" rotate_range="nan" mp_offset="0" mp_factor="1" frc_coe="{0,0,0}"/>
+                    <Motion name="motion_0" active="true" prt_m="L1" prt_n="ground" mak_i="joint_0_i" mak_j="joint_0_j" cf="{0}" mp="{-0.886832643006603}" mv="{0}" ma="{0}" component="5" pitch="0" rotate_range="nan" mp_offset="0" mp_factor="1" frc_coe="{0,0,0}"/>
+                    <Motion name="motion_1" active="true" prt_m="L2" prt_n="L1" mak_i="joint_1_i" mak_j="joint_1_j" cf="{0}" mp="{0.26003371198621}" mv="{0}" ma="{0}" component="5" pitch="0" rotate_range="nan" mp_offset="0" mp_factor="1" frc_coe="{0,0,0}"/>
+                    <Motion name="motion_2" active="true" prt_m="L3" prt_n="L2" mak_i="joint_2_i" mak_j="joint_2_j" cf="{0}" mp="{1.78025660970094}" mv="{0}" ma="{0}" component="5" pitch="0" rotate_range="nan" mp_offset="0" mp_factor="1" frc_coe="{0,0,0}"/>
+                    <Motion name="motion_3" active="true" prt_m="L4" prt_n="L3" mak_i="joint_3_i" mak_j="joint_3_j" cf="{0}" mp="{-0.469194389279831}" mv="{0}" ma="{0}" component="5" pitch="0" rotate_range="nan" mp_offset="0" mp_factor="1" frc_coe="{0,0,0}"/>
+                    <Motion name="motion_4" active="true" prt_m="L5" prt_n="L4" mak_i="joint_4_i" mak_j="joint_4_j" cf="{0}" mp="{-1.57086823215455}" mv="{0}" ma="{0}" component="5" pitch="0" rotate_range="nan" mp_offset="0" mp_factor="1" frc_coe="{0,0,0}"/>
+                    <Motion name="motion_5" active="true" prt_m="L6" prt_n="L5" mak_i="joint_5_i" mak_j="joint_5_j" cf="{0}" mp="{0.683963683788293}" mv="{0}" ma="{0}" component="5" pitch="0" rotate_range="nan" mp_offset="0" mp_factor="1" frc_coe="{0,0,0}"/>
                 </MotionPoolElement>
                 <JointPoolElement __prop_name__="joint_pool">
                     <RevoluteJoint name="joint_0" active="true" prt_m="L1" prt_n="ground" mak_i="joint_0_i" mak_j="joint_0_j" cf="{0,0,0,0,0}"/>
@@ -426,7 +426,7 @@
                     <RevoluteJoint name="joint_5" active="true" prt_m="L6" prt_n="L5" mak_i="joint_5_i" mak_j="joint_5_j" cf="{0,0,0,0,0}"/>
                 </JointPoolElement>
                 <GeneralMotionPoolElement __prop_name__="general_motion_pool">
-                    <GeneralMotion name="ee" active="false" prt_m="L6" prt_n="ground" mak_i="tool0" mak_j="wobj0" cf="{0,0,0,0,0,0}" mp="{0.359844115247956,-0.00590387969741136,0.628436037392906,6.05569791097852,-0.253988165549867,2.83948461592852}" mv="{0,0,-4.94065645841247e-324,0,0,4.94065645841247e-324}" ma="{0,0,0,0,0,0}" pose_type="EULER321" vel_type="VEL" acc_type="ACC"/>
+                    <GeneralMotion name="ee" active="false" prt_m="L6" prt_n="ground" mak_i="tool0" mak_j="wobj0" cf="{0,0,0,0,0,0}" mp="{0.597761707966691,-0.540321906950538,0.444857925418586,4.71237698222623,0.000194351403437023,3.14135689609159}" mv="{4.94065645841247e-324,4.94065645841247e-324,9.88131291682493e-324,-4.94065645841247e-324,4.94065645841247e-324,0}" ma="{0,0,0,0,0,0}" pose_type="EULER321" vel_type="VEL" acc_type="ACC"/>
                 </GeneralMotionPoolElement>
                 <ForcePoolElement __prop_name__="force_pool"/>
                 <SolverPoolElement __prop_name__="solver_pool">
@@ -857,7 +857,7 @@
     </EthercatMaster>
     <Controller __prop_name__="controller">
         <MotorPoolObject __prop_name__="motor_pool">
-            <MotorConfig max_pos="3.0543261909900763" min_pos="-3.0543261909900763" max_vel="2.61799387799149441" min_vel="-2.61799387799149441" max_acc="4.36332312998582417" min_acc="-4.36332312998582417" max_pos_following_error="0.52359877559829882" max_vel_following_error="0.26179938779914941" pos_factor="83443.02680376362695824" pos_offset="3.14156868515019916" home_pos="0" vel_factor="0.01" enable_waiting_count="10" slave="2" feed_constant="360" gear_ratio="1" resolution="524288" direction="1" motion_type="rotatory">
+            <MotorConfig max_pos="3.0543261909900763" min_pos="-3.0543261909900763" max_vel="2.61799387799149441" min_vel="-2.61799387799149441" max_acc="17.45329251994329667" min_acc="-17.45329251994329667" max_pos_following_error="0.52359877559829882" max_vel_following_error="0.26179938779914941" pos_factor="83443.02680376362695824" pos_offset="3.14156868515019916" home_pos="0" vel_factor="0.01" enable_waiting_count="10" slave="2" feed_constant="360" gear_ratio="1" resolution="524288" direction="1" motion_type="rotatory">
                 <EcMotIndexVec __prop_name__="ec_index">
                     <EcMotIndex name="control_word" index="0x6040" sub_index="0x00"/>
                     <EcMotIndex name="mode_of_operation" index="0x6060" sub_index="0x00"/>
@@ -876,7 +876,7 @@
                     <EcMotIndex name="error_code" index="0x603f" sub_index="0x00"/>
                 </EcMotIndexVec>
             </MotorConfig>
-            <MotorConfig max_pos="3.0543261909900763" min_pos="-3.0543261909900763" max_vel="2.61799387799149441" min_vel="-2.61799387799149441" max_acc="4.36332312998582417" min_acc="-4.36332312998582417" max_pos_following_error="0.52359877559829882" max_vel_following_error="0.26179938779914941" pos_factor="83443.02680376362695824" pos_offset="3.14155670092529338" home_pos="0" vel_factor="0.01" enable_waiting_count="10" slave="3" feed_constant="360" gear_ratio="1" resolution="524288" direction="1" motion_type="rotatory">
+            <MotorConfig max_pos="3.0543261909900763" min_pos="-3.0543261909900763" max_vel="2.61799387799149441" min_vel="-2.61799387799149441" max_acc="17.45329251994329667" min_acc="-17.45329251994329667" max_pos_following_error="0.52359877559829882" max_vel_following_error="0.26179938779914941" pos_factor="83443.02680376362695824" pos_offset="3.14155670092529338" home_pos="0" vel_factor="0.01" enable_waiting_count="10" slave="3" feed_constant="360" gear_ratio="1" resolution="524288" direction="1" motion_type="rotatory">
                 <EcMotIndexVec __prop_name__="ec_index">
                     <EcMotIndex name="control_word" index="0x6040" sub_index="0x00"/>
                     <EcMotIndex name="mode_of_operation" index="0x6060" sub_index="0x00"/>
@@ -895,7 +895,7 @@
                     <EcMotIndex name="error_code" index="0x603f" sub_index="0x00"/>
                 </EcMotIndexVec>
             </MotorConfig>
-            <MotorConfig max_pos="3.0543261909900763" min_pos="-3.0543261909900763" max_vel="2.61799387799149441" min_vel="-2.61799387799149441" max_acc="4.36332312998582417" min_acc="-4.36332312998582417" max_pos_following_error="0.52359877559829882" max_vel_following_error="0.26179938779914941" pos_factor="-83443.02680376362695824" pos_offset="-3.14160463782491517" home_pos="0" vel_factor="0.01" enable_waiting_count="10" slave="4" feed_constant="360" gear_ratio="1" resolution="524288" direction="-1" motion_type="rotatory">
+            <MotorConfig max_pos="3.0543261909900763" min_pos="-3.0543261909900763" max_vel="2.61799387799149441" min_vel="-2.61799387799149441" max_acc="17.45329251994329667" min_acc="-17.45329251994329667" max_pos_following_error="0.52359877559829882" max_vel_following_error="0.26179938779914941" pos_factor="-83443.02680376362695824" pos_offset="-3.14160463782491517" home_pos="0" vel_factor="0.01" enable_waiting_count="10" slave="4" feed_constant="360" gear_ratio="1" resolution="524288" direction="-1" motion_type="rotatory">
                 <EcMotIndexVec __prop_name__="ec_index">
                     <EcMotIndex name="control_word" index="0x6040" sub_index="0x00"/>
                     <EcMotIndex name="mode_of_operation" index="0x6060" sub_index="0x00"/>
@@ -914,7 +914,7 @@
                     <EcMotIndex name="error_code" index="0x603f" sub_index="0x00"/>
                 </EcMotIndexVec>
             </MotorConfig>
-            <MotorConfig max_pos="3.0543261909900763" min_pos="-3.0543261909900763" max_vel="3.14159265358979312" min_vel="-3.14159265358979312" max_acc="4.36332312998582417" min_acc="-4.36332312998582417" max_pos_following_error="0.52359877559829882" max_vel_following_error="0.26179938779914941" pos_factor="83443.02680376362695824" pos_offset="3.14154471670038804" home_pos="0" vel_factor="0.01" enable_waiting_count="10" slave="5" feed_constant="360" gear_ratio="1" resolution="524288" direction="1" motion_type="rotatory">
+            <MotorConfig max_pos="3.0543261909900763" min_pos="-3.0543261909900763" max_vel="3.14159265358979312" min_vel="-3.14159265358979312" max_acc="17.45329251994329667" min_acc="-17.45329251994329667" max_pos_following_error="0.52359877559829882" max_vel_following_error="0.26179938779914941" pos_factor="83443.02680376362695824" pos_offset="3.14154471670038804" home_pos="0" vel_factor="0.01" enable_waiting_count="10" slave="5" feed_constant="360" gear_ratio="1" resolution="524288" direction="1" motion_type="rotatory">
                 <EcMotIndexVec __prop_name__="ec_index">
                     <EcMotIndex name="control_word" index="0x6040" sub_index="0x00"/>
                     <EcMotIndex name="mode_of_operation" index="0x6060" sub_index="0x00"/>
@@ -933,7 +933,7 @@
                     <EcMotIndex name="error_code" index="0x603f" sub_index="0x00"/>
                 </EcMotIndexVec>
             </MotorConfig>
-            <MotorConfig max_pos="3.0543261909900763" min_pos="-3.0543261909900763" max_vel="3.14159265358979312" min_vel="-3.14159265358979312" max_acc="4.36332312998582417" min_acc="-4.36332312998582417" max_pos_following_error="0.52359877559829882" max_vel_following_error="0.26179938779914941" pos_factor="83443.02680376362695824" pos_offset="3.14159265360000983" home_pos="0" vel_factor="0.01" enable_waiting_count="10" slave="6" feed_constant="360" gear_ratio="1" resolution="524288" direction="1" motion_type="rotatory">
+            <MotorConfig max_pos="3.0543261909900763" min_pos="-3.0543261909900763" max_vel="3.14159265358979312" min_vel="-3.14159265358979312" max_acc="17.45329251994329667" min_acc="-17.45329251994329667" max_pos_following_error="0.52359877559829882" max_vel_following_error="0.26179938779914941" pos_factor="83443.02680376362695824" pos_offset="3.14159265360000983" home_pos="0" vel_factor="0.01" enable_waiting_count="10" slave="6" feed_constant="360" gear_ratio="1" resolution="524288" direction="1" motion_type="rotatory">
                 <EcMotIndexVec __prop_name__="ec_index">
                     <EcMotIndex name="control_word" index="0x6040" sub_index="0x00"/>
                     <EcMotIndex name="mode_of_operation" index="0x6060" sub_index="0x00"/>
@@ -952,7 +952,7 @@
                     <EcMotIndex name="error_code" index="0x603f" sub_index="0x00"/>
                 </EcMotIndexVec>
             </MotorConfig>
-            <MotorConfig max_pos="3.0543261909900763" min_pos="-3.0543261909900763" max_vel="3.14159265358979312" min_vel="-3.14159265358979312" max_acc="4.36332312998582417" min_acc="-4.36332312998582417" max_pos_following_error="0.52359877559829882" max_vel_following_error="0.26179938779914941" pos_factor="83443.02680376362695824" pos_offset="3.14160463782491517" home_pos="0" vel_factor="0.01" enable_waiting_count="10" slave="7" feed_constant="360" gear_ratio="1" resolution="524288" direction="1" motion_type="rotatory">
+            <MotorConfig max_pos="3.0543261909900763" min_pos="-3.0543261909900763" max_vel="3.14159265358979312" min_vel="-3.14159265358979312" max_acc="17.45329251994329667" min_acc="-17.45329251994329667" max_pos_following_error="0.52359877559829882" max_vel_following_error="0.26179938779914941" pos_factor="83443.02680376362695824" pos_offset="3.14160463782491517" home_pos="0" vel_factor="0.01" enable_waiting_count="10" slave="7" feed_constant="360" gear_ratio="1" resolution="524288" direction="1" motion_type="rotatory">
                 <EcMotIndexVec __prop_name__="ec_index">
                     <EcMotIndex name="control_word" index="0x6040" sub_index="0x00"/>
                     <EcMotIndex name="mode_of_operation" index="0x6060" sub_index="0x00"/>
@@ -971,7 +971,7 @@
                     <EcMotIndex name="error_code" index="0x603f" sub_index="0x00"/>
                 </EcMotIndexVec>
             </MotorConfig>
-            <MotorConfig max_pos="3.0543261909900763" min_pos="-3.0543261909900763" max_vel="2.61799387799149441" min_vel="-2.61799387799149441" max_acc="4.36332312998582417" min_acc="-4.36332312998582417" max_pos_following_error="0.52359877559829882" max_vel_following_error="0.26179938779914941" pos_factor="83443.02680376362695824" pos_offset="3.14156868515019916" home_pos="0" vel_factor="0.01" enable_waiting_count="10" slave="8" feed_constant="360" gear_ratio="1" resolution="524288" direction="1" motion_type="rotatory">
+            <MotorConfig max_pos="3.0543261909900763" min_pos="-3.0543261909900763" max_vel="2.61799387799149441" min_vel="-2.61799387799149441" max_acc="17.45329251994329667" min_acc="-17.45329251994329667" max_pos_following_error="0.52359877559829882" max_vel_following_error="0.26179938779914941" pos_factor="83443.02680376362695824" pos_offset="3.14156868515019916" home_pos="0" vel_factor="0.01" enable_waiting_count="10" slave="8" feed_constant="360" gear_ratio="1" resolution="524288" direction="1" motion_type="rotatory">
                 <EcMotIndexVec __prop_name__="ec_index">
                     <EcMotIndex name="control_word" index="0x6040" sub_index="0x00"/>
                     <EcMotIndex name="mode_of_operation" index="0x6060" sub_index="0x00"/>
@@ -990,7 +990,7 @@
                     <EcMotIndex name="error_code" index="0x603f" sub_index="0x00"/>
                 </EcMotIndexVec>
             </MotorConfig>
-            <MotorConfig max_pos="3.0543261909900763" min_pos="-3.0543261909900763" max_vel="2.61799387799149441" min_vel="-2.61799387799149441" max_acc="4.36332312998582417" min_acc="-4.36332312998582417" max_pos_following_error="0.52359877559829882" max_vel_following_error="0.26179938779914941" pos_factor="83443.02680376362695824" pos_offset="3.14155670092529338" home_pos="0" vel_factor="0.01" enable_waiting_count="10" slave="9" feed_constant="360" gear_ratio="1" resolution="524288" direction="1" motion_type="rotatory">
+            <MotorConfig max_pos="3.0543261909900763" min_pos="-3.0543261909900763" max_vel="2.61799387799149441" min_vel="-2.61799387799149441" max_acc="17.45329251994329667" min_acc="-17.45329251994329667" max_pos_following_error="0.52359877559829882" max_vel_following_error="0.26179938779914941" pos_factor="83443.02680376362695824" pos_offset="3.14155670092529338" home_pos="0" vel_factor="0.01" enable_waiting_count="10" slave="9" feed_constant="360" gear_ratio="1" resolution="524288" direction="1" motion_type="rotatory">
                 <EcMotIndexVec __prop_name__="ec_index">
                     <EcMotIndex name="control_word" index="0x6040" sub_index="0x00"/>
                     <EcMotIndex name="mode_of_operation" index="0x6060" sub_index="0x00"/>
@@ -1009,7 +1009,7 @@
                     <EcMotIndex name="error_code" index="0x603f" sub_index="0x00"/>
                 </EcMotIndexVec>
             </MotorConfig>
-            <MotorConfig max_pos="3.0543261909900763" min_pos="-3.0543261909900763" max_vel="2.61799387799149441" min_vel="-2.61799387799149441" max_acc="4.36332312998582417" min_acc="-4.36332312998582417" max_pos_following_error="0.52359877559829882" max_vel_following_error="0.26179938779914941" pos_factor="-83443.02680376362695824" pos_offset="-3.14160463782491517" home_pos="0" vel_factor="0.01" enable_waiting_count="10" slave="10" feed_constant="360" gear_ratio="1" resolution="524288" direction="-1" motion_type="rotatory">
+            <MotorConfig max_pos="3.0543261909900763" min_pos="-3.0543261909900763" max_vel="2.61799387799149441" min_vel="-2.61799387799149441" max_acc="17.45329251994329667" min_acc="-17.45329251994329667" max_pos_following_error="0.52359877559829882" max_vel_following_error="0.26179938779914941" pos_factor="-83443.02680376362695824" pos_offset="-3.14160463782491517" home_pos="0" vel_factor="0.01" enable_waiting_count="10" slave="10" feed_constant="360" gear_ratio="1" resolution="524288" direction="-1" motion_type="rotatory">
                 <EcMotIndexVec __prop_name__="ec_index">
                     <EcMotIndex name="control_word" index="0x6040" sub_index="0x00"/>
                     <EcMotIndex name="mode_of_operation" index="0x6060" sub_index="0x00"/>
@@ -1028,7 +1028,7 @@
                     <EcMotIndex name="error_code" index="0x603f" sub_index="0x00"/>
                 </EcMotIndexVec>
             </MotorConfig>
-            <MotorConfig max_pos="3.0543261909900763" min_pos="-3.0543261909900763" max_vel="3.14159265358979312" min_vel="-3.14159265358979312" max_acc="4.36332312998582417" min_acc="-4.36332312998582417" max_pos_following_error="0.52359877559829882" max_vel_following_error="0.26179938779914941" pos_factor="83443.02680376362695824" pos_offset="3.14154471670038804" home_pos="0" vel_factor="0.01" enable_waiting_count="10" slave="11" feed_constant="360" gear_ratio="1" resolution="524288" direction="1" motion_type="rotatory">
+            <MotorConfig max_pos="3.0543261909900763" min_pos="-3.0543261909900763" max_vel="3.14159265358979312" min_vel="-3.14159265358979312" max_acc="17.45329251994329667" min_acc="-17.45329251994329667" max_pos_following_error="0.52359877559829882" max_vel_following_error="0.26179938779914941" pos_factor="83443.02680376362695824" pos_offset="3.14154471670038804" home_pos="0" vel_factor="0.01" enable_waiting_count="10" slave="11" feed_constant="360" gear_ratio="1" resolution="524288" direction="1" motion_type="rotatory">
                 <EcMotIndexVec __prop_name__="ec_index">
                     <EcMotIndex name="control_word" index="0x6040" sub_index="0x00"/>
                     <EcMotIndex name="mode_of_operation" index="0x6060" sub_index="0x00"/>
@@ -1047,7 +1047,7 @@
                     <EcMotIndex name="error_code" index="0x603f" sub_index="0x00"/>
                 </EcMotIndexVec>
             </MotorConfig>
-            <MotorConfig max_pos="3.0543261909900763" min_pos="-3.0543261909900763" max_vel="3.14159265358979312" min_vel="-3.14159265358979312" max_acc="4.36332312998582417" min_acc="-4.36332312998582417" max_pos_following_error="0.52359877559829882" max_vel_following_error="0.26179938779914941" pos_factor="83443.02680376362695824" pos_offset="3.14159265360000983" home_pos="0" vel_factor="0.01" enable_waiting_count="10" slave="12" feed_constant="360" gear_ratio="1" resolution="524288" direction="1" motion_type="rotatory">
+            <MotorConfig max_pos="3.0543261909900763" min_pos="-3.0543261909900763" max_vel="3.14159265358979312" min_vel="-3.14159265358979312" max_acc="17.45329251994329667" min_acc="-17.45329251994329667" max_pos_following_error="0.52359877559829882" max_vel_following_error="0.26179938779914941" pos_factor="83443.02680376362695824" pos_offset="3.14159265360000983" home_pos="0" vel_factor="0.01" enable_waiting_count="10" slave="12" feed_constant="360" gear_ratio="1" resolution="524288" direction="1" motion_type="rotatory">
                 <EcMotIndexVec __prop_name__="ec_index">
                     <EcMotIndex name="control_word" index="0x6040" sub_index="0x00"/>
                     <EcMotIndex name="mode_of_operation" index="0x6060" sub_index="0x00"/>
@@ -1066,7 +1066,7 @@
                     <EcMotIndex name="error_code" index="0x603f" sub_index="0x00"/>
                 </EcMotIndexVec>
             </MotorConfig>
-            <MotorConfig max_pos="3.0543261909900763" min_pos="-3.0543261909900763" max_vel="3.14159265358979312" min_vel="-3.14159265358979312" max_acc="4.36332312998582417" min_acc="-4.36332312998582417" max_pos_following_error="0.52359877559829882" max_vel_following_error="0.26179938779914941" pos_factor="83443.02680376362695824" pos_offset="3.14160463782491517" home_pos="0" vel_factor="0.01" enable_waiting_count="10" slave="13" feed_constant="360" gear_ratio="1" resolution="524288" direction="1" motion_type="rotatory">
+            <MotorConfig max_pos="3.0543261909900763" min_pos="-3.0543261909900763" max_vel="3.14159265358979312" min_vel="-3.14159265358979312" max_acc="17.45329251994329667" min_acc="-17.45329251994329667" max_pos_following_error="0.52359877559829882" max_vel_following_error="0.26179938779914941" pos_factor="83443.02680376362695824" pos_offset="3.14160463782491517" home_pos="0" vel_factor="0.01" enable_waiting_count="10" slave="13" feed_constant="360" gear_ratio="1" resolution="524288" direction="1" motion_type="rotatory">
                 <EcMotIndexVec __prop_name__="ec_index">
                     <EcMotIndex name="control_word" index="0x6040" sub_index="0x00"/>
                     <EcMotIndex name="mode_of_operation" index="0x6060" sub_index="0x00"/>
@@ -2315,27 +2315,59 @@
             </HandClear>
             <joint_tracking.TimedEeInit name="timed_ee_init">
                 <Command __prop_name__="command" name="timed_ee_init">
-                    <GroupParam name="options"><Param name="speed" default="5"/><Param name="acceleration" default="25"/><Param name="jerk" default="500"/></GroupParam>
+                    <GroupParam name="options">
+                        <Param name="speed" default="5"/>
+                        <Param name="acceleration" default="25"/>
+                        <Param name="jerk" default="500"/>
+                    </GroupParam>
                 </Command>
             </joint_tracking.TimedEeInit>
             <joint_tracking.TimedEeTest name="timed_ee_test">
                 <Command __prop_name__="command" name="timed_ee_test">
-                    <GroupParam name="options"><Param name="stream_id" default="0"/></GroupParam>
+                    <GroupParam name="options">
+                        <Param name="stream_id" default="0"/>
+                    </GroupParam>
                 </Command>
             </joint_tracking.TimedEeTest>
             <joint_tracking.TimedEe name="timed_ee">
                 <Command __prop_name__="command" name="timed_ee">
-                    <GroupParam name="options"><Param name="stream_id" default="0"/></GroupParam>
+                    <GroupParam name="options">
+                        <Param name="stream_id" default="0"/>
+                    </GroupParam>
                 </Command>
             </joint_tracking.TimedEe>
             <joint_tracking.TimedAj name="timed_aj">
-                <Command __prop_name__="command" name="timed_aj"><GroupParam name="options"><Param name="stream_id" default="1"/><Param name="input_dt" default="0.033333333333333333"/><Param name="delay" default="0.040"/><Param name="lookahead" default="1"/><Param name="omega" default="25"/><Param name="jerk" default="5000"/><Param name="velocity_ff" default="0.8"/><Param name="acceleration_ff" default="0"/><Param name="velocity_bandwidth" default="3"/><Param name="terminal_ff_time" default="0.040"/><Param name="startup_ff_time" default="0"/></GroupParam></Command>
+                <Command __prop_name__="command" name="timed_aj">
+                    <GroupParam name="options">
+                        <Param name="stream_id" default="0"/>
+                        <Param name="input_dt" default="0.033333333333333333"/>
+                        <Param name="delay" default="0"/>
+                        <Param name="lookahead" default="1"/>
+                        <Param name="omega" default="25"/>
+                        <Param name="jerk" default="5000"/>
+                        <Param name="velocity_ff" default="0.8"/>
+                        <Param name="acceleration_ff" default="0"/>
+                        <Param name="velocity_bandwidth" default="3"/>
+                        <Param name="terminal_ff_time" default="0.040"/>
+                        <Param name="startup_ff_time" default="0"/>
+                    </GroupParam>
+                </Command>
             </joint_tracking.TimedAj>
             <joint_tracking.TimedAjTest name="timed_aj_test">
-                <Command __prop_name__="command" name="timed_aj_test"><GroupParam name="options"><Param name="preset" default="A"/></GroupParam></Command>
+                <Command __prop_name__="command" name="timed_aj_test">
+                    <GroupParam name="options">
+                        <Param name="preset" default="A"/>
+                    </GroupParam>
+                </Command>
             </joint_tracking.TimedAjTest>
             <joint_tracking.TimedAjInit name="timed_aj_init">
-                <Command __prop_name__="command" name="timed_aj_init"><GroupParam name="options"><Param name="speed" default="5"/><Param name="acceleration" default="25"/><Param name="jerk" default="500"/></GroupParam></Command>
+                <Command __prop_name__="command" name="timed_aj_init">
+                    <GroupParam name="options">
+                        <Param name="speed" default="5"/>
+                        <Param name="acceleration" default="25"/>
+                        <Param name="jerk" default="500"/>
+                    </GroupParam>
+                </Command>
             </joint_tracking.TimedAjInit>
         </PlanPoolObject>
     </PlanRoot>
@@ -2386,9 +2418,6 @@
                     <AuthorityRule cmd="external_pgmvel_singal_from_bind" pass="true" rule="User::Manufacturer &amp; RobotOpMode::Manual &amp; RobotActivate::Disabled" name="外部自动模式程序速度的来源（示教器面板/Modbus）绑定" desc="厂家；手动；未使能；"/>
                     <AuthorityRule cmd="external_singal_from_bind" pass="true" rule="User::Manufacturer &amp; RobotOpMode::Manual &amp; RobotActivate::Disabled" name="外部自动模式启动停止等信号的来源（IO/Modbus）绑定" desc="厂家；手动；未使能；"/>
                     <AuthorityRule cmd="find_hole" pass="true" rule="User::Engineer &amp; RobotActivate::Enabled &amp; (!PgmState::Running) &amp; (!RobotMotion::Running)"/>
-                    <AuthorityRule cmd="timed_aj" pass="true" rule="User::Engineer &amp; RobotActivate::Enabled &amp; RobotStatus::Normal &amp; RobotOpMode::Manual &amp; (!PgmState::Running) &amp; (!RobotMotion::Running)"/>
-                    <AuthorityRule cmd="timed_aj_test" pass="true" rule="User::Engineer &amp; RobotActivate::Enabled &amp; RobotStatus::Normal &amp; RobotOpMode::Manual &amp; (!PgmState::Running) &amp; (!RobotMotion::Running)"/>
-                    <AuthorityRule cmd="timed_aj_init" pass="true" rule="User::Engineer &amp; RobotActivate::Enabled &amp; RobotStatus::Normal &amp; RobotOpMode::Manual &amp; (!PgmState::Running) &amp; (!RobotMotion::Running)"/>
                     <AuthorityRule cmd="follower_aj" pass="true" rule="User::Engineer &amp; RobotActivate::Enabled" name="sgab" desc="工程师；使能；"/>
                     <AuthorityRule cmd="follower_cart" pass="true" rule="User::Engineer &amp; RobotActivate::Enabled" name="sgab" desc="工程师；使能；"/>
                     <AuthorityRule cmd="fop_copy" pass="true" rule="User::Engineer &amp; RobotOpMode::Manual &amp; (!PgmState::Running)"/>
@@ -2484,6 +2513,9 @@
                     <AuthorityRule cmd="slave_attr" pass="true" rule="User::Manufacturer &amp; RobotActivate::Disabled &amp; PgmState::Unloaded &amp; RobotOpMode::Manual" name="扫描硬件从站信息" desc="厂家；手动；未使能；程序未加载；"/>
                     <AuthorityRule cmd="splcctrl" pass="true" rule="User::Engineer &amp; RobotOpMode::Manual" name="软plc选择/停止" desc="工程师;手动"/>
                     <AuthorityRule cmd="start_fsg" pass="true" rule="User::Engineer &amp; RobotActivate::Enabled &amp; (!PgmState::Running) &amp; (!RobotMotion::Running)" name="开启力控拖拽" desc="工程师;使能；程序未运行；电机未运动"/>
+                    <AuthorityRule cmd="timed_aj" pass="true" rule="User::Engineer &amp; RobotActivate::Enabled &amp; RobotStatus::Normal &amp; RobotOpMode::Manual &amp; (!PgmState::Running) &amp; (!RobotMotion::Running)"/>
+                    <AuthorityRule cmd="timed_aj_init" pass="true" rule="User::Engineer &amp; RobotActivate::Enabled &amp; RobotStatus::Normal &amp; RobotOpMode::Manual &amp; (!PgmState::Running) &amp; (!RobotMotion::Running)"/>
+                    <AuthorityRule cmd="timed_aj_test" pass="true" rule="User::Engineer &amp; RobotActivate::Enabled &amp; RobotStatus::Normal &amp; RobotOpMode::Manual &amp; (!PgmState::Running) &amp; (!RobotMotion::Running)"/>
                     <AuthorityRule cmd="unshield" pass="true" rule="User::Engineer &amp; RobotOpMode::Manual &amp; (!PgmState::Running) &amp; (!RobotMotion::Running)" name="取消信号屏蔽" desc="工程师；手动；程序未运行；电机未运动；"/>
                     <AuthorityRule cmd="wait_multidi" pass="true" rule="User::Engineer &amp; RobotActivate::Enabled &amp; (!PgmState::Running)"/>
                     <AuthorityRule cmd="waitdi" pass="true" rule="User::Engineer &amp; RobotActivate::Enabled &amp; (!PgmState::Running)"/>
@@ -2503,37 +2535,37 @@
             </Authority>
             <Distributor name="Distributor">
                 <DistributeRuleVec __prop_name__="_distribute_rules">
-                    <DistributeRule module="IoManager" cmds="ioquery;ioctrl"/>
-                    <DistributeRule module="Trajfc" cmds="trajfc"/>
-                    <DistributeRule module="kaanh::package::Force" cmds="get_force_protection;stop_fsg;set_fs_limit;set_fsg_region_par;get_force_sensor_ee_id;get_force_guidance_admit_par;set_force_sensor_ee_id;set_fsg_par;get_fs_limit;start_fsg;set_filter_param;get_filter_param;get_fs_protection_switch;set_axis_assemble_par;get_force_trace_files;set_fs_move_par;set_force_holding_detect_time;set_fsg_region_is_open;get_fsg_region_par;get_fsl_par;delete_force_trace_file;get_force_holding_detect_time;get_fs_switch;get_fsg_par;get_fsg_region_is_open;set_fs_switch;set_fs_calibrate;get_assemble_par;get_fs_move_par;set_force_protection;set_force_guidance_admit_par;get_axis_assemble_par;set_force_sensor_load_id;set_fs_protection_switch;get_force_sensor_load_id;set_fsg_is_open;set_assemble_par"/>
-                    <DistributeRule module="AreaManager" cmds="areaedit;areaquery;areactrl"/>
+                    <DistributeRule module="TimeCounter" cmds="time"/>
+                    <DistributeRule module="UDPFollower" cmds="start_follower;stop_follower"/>
+                    <DistributeRule module="IoManager" cmds="ioctrl;ioquery"/>
+                    <DistributeRule module="FileOperator" cmds="fop_create_file;fop_rename_file;fop_rename_dir;fop_copy;fop_open_dir;fop_cut;fop_remove_dir;fop_modify_file;fop_remove_file;fop_create_dir;fop_open_file"/>
+                    <DistributeRule module="AreaManager" cmds="areaedit;areactrl;areaquery"/>
+                    <DistributeRule module="kaanh::package::Force" cmds="get_fsg_par;set_force_guidance_admit_par;get_axis_assemble_par;set_force_sensor_ee_id;get_force_guidance_admit_par;set_fsg_par;get_fsg_region_par;set_fsg_region_is_open;get_force_sensor_ee_id;get_fs_limit;start_fsg;get_filter_param;set_filter_param;set_fsg_region_par;set_fs_limit;stop_fsg;get_force_trace_files;set_axis_assemble_par;get_force_protection;get_fs_protection_switch;set_force_holding_detect_time;set_fs_move_par;get_fsl_par;set_force_sensor_load_id;set_fs_protection_switch;set_force_protection;get_fsg_region_is_open;get_force_sensor_load_id;set_fs_calibrate;delete_force_trace_file;set_fsg_is_open;get_fs_move_par;get_fs_switch;set_assemble_par;get_assemble_par;get_force_holding_detect_time;set_fs_switch"/>
+                    <DistributeRule module="kaanh::package::ConveyorManager" cmds="cal_circle;conveyor_edit;camera_calib;conveyor_calib;conveyor_ctrl;set_tolerance;clear_count;conveyor_query;get_conveyor_vel;set_conveyor_vel;get_tolerance"/>
                     <DistributeRule module="ModbusRtuManager" cmds="rtuset;rtuget"/>
-                    <DistributeRule module="kaanh::package::ConveyorManager" cmds="conveyor_ctrl;cal_circle;conveyor_calib;camera_calib;clear_count;get_tolerance;set_tolerance;get_conveyor_vel;conveyor_edit;conveyor_query;set_conveyor_vel"/>
-                    <DistributeRule module="Driver" cmds="driver_err_quiry;get_sdo_val;set_virtual;driver_err_clean;driver_break;set_sdo_val;encoder_clean"/>
-                    <DistributeRule module="ExternalAuto" cmds="program_bind;program_unbind_all;get_start_load_program;program_quiry;program_unbind;external_singal_from_bind;program_bind_quiry;external_pgmvel_singal_from_bind;external_singal_from;servo_confirm;set_start_load_program"/>
-                    <DistributeRule module="SemaManager" cmds="semactrl;semaquery"/>
-                    <DistributeRule module="UserManagement" cmds="logout;pwd;pwdquery;user;login"/>
-                    <DistributeRule module="SplcController" cmds="splcquery;splcctrl"/>
                     <DistributeRule module="ModbusTcpServer" cmds="mtcp_slave_edit;mtcp_slave_ctrl;mtcp_slave_query"/>
                     <DistributeRule module="ZeroCalib" cmds="ZeroCalib"/>
                     <DistributeRule module="Log" cmds="log;log_solve"/>
-                    <DistributeRule module="About" cmds="about"/>
-                    <DistributeRule module="PkgManager" cmds="del_temp;insert_pgm;get_temp_name;add_temp;pkg"/>
-                    <DistributeRule module="kaanh::robot::ConfigModule" cmds="calculate_start;read_motor;write_motor;record_motors_datas;calculate_stop"/>
-                    <DistributeRule module="SystemSema" cmds="shield;force_sema_param;virtual_ds;ds;manual_en;unshield;pos_sema_param;virtual_en;manual_ds;en"/>
-                    <DistributeRule module="kaanh::multi_motion::JogControl" cmds="read_jogj_vel;write_jogc_vel;read_jogc_vel;set_multi_jog_ids;set_jog_mode;write_jogc_dec;read_jogc_acc;write_jogj_dec;read_jogj_jerk;read_jogj_acc;write_jogc_jerk;write_jogj_acc;read_jogc_dec;write_jogj_vel;read_jogj_dec;write_jogj_jerk;write_jogc_acc;read_jogc_jerk"/>
-                    <DistributeRule module="RobotConfig" cmds="read_dh;read_base_pe;write_dh"/>
-                    <DistributeRule module="PgmControllerModule" cmds="pgmedit_save;pgmedit_update_var_in_mem;pgmedit_update_stmt;pgmquery;pgmadmin_create_program;pgmedit_comment_stmts;pgmedit_add_var;pgmadmin_delete_program;pgmadmin_create_project;pgmedit_update_var;pgmedit_uncomment_stmts;pgmadmin_rename_program;pgmadmin_rename_project;pgmedit_insert_stmts;pgmadmin_delete_project;pgmedit_delete_var;refresh_global_data;pgmctrl;pgmedit_remove_stmts;pgmedit_rename_var"/>
-                    <DistributeRule module="System" cmds="prj_query;rename_files;lpath_query;copy_files;language;FileCheck;systime;udisk;controller;getfile;reboot;pkg_query;get_shortcut_path;rpath_query"/>
-                    <DistributeRule module="kaanh::package::Current" cmds="write_torque;read_max_static_vel;read_torque;write_max_static_vel;write_collision_detection_state;write_fr_static_index;write_collision_detection_sensitivity;read_fr_dynamic_index;write_fr_dynamic_index;read_collision_detection_sensitivity;read_collision_detection_state;read_fr_static_index;collision_detection_ctrl"/>
-                    <DistributeRule module="Web3DModel" cmds="set_3dpos;get_3dmodel;set_3dname"/>
+                    <DistributeRule module="System" cmds="rename_files;copy_files;prj_query;FileCheck;systime;udisk;lpath_query;language;rpath_query;pkg_query;get_shortcut_path;controller;getfile;reboot"/>
+                    <DistributeRule module="PgmControllerModule" cmds="pgmadmin_rename_project;pgmadmin_delete_program;pgmedit_update_var_in_mem;pgmedit_add_var;pgmadmin_create_project;pgmedit_save;pgmedit_insert_stmts;pgmedit_uncomment_stmts;pgmadmin_rename_program;pgmquery;pgmedit_delete_var;refresh_global_data;pgmadmin_create_program;pgmedit_update_var;pgmadmin_delete_project;pgmedit_comment_stmts;pgmedit_remove_stmts;pgmedit_rename_var;pgmedit_update_stmt;pgmctrl"/>
+                    <DistributeRule module="PkgManager" cmds="insert_pgm;del_temp;add_temp;pkg;get_temp_name"/>
+                    <DistributeRule module="kaanh::robot::ConfigModule" cmds="read_motor;write_motor;calculate_start;record_motors_datas;calculate_stop"/>
+                    <DistributeRule module="kaanh::multi_motion::MultiModelControl" cmds="get_adj_limit;set_tg_config;set_sp_state;set_coupling_info;set_speed_limit;get_coupling_info;get_sp_state;get_geometry_info;target_to_joint;set_confdata_state;get_speed_limit;set_adj_limit;get_confdata_state;get_tg_config"/>
+                    <DistributeRule module="SplcController" cmds="splcquery;splcctrl"/>
+                    <DistributeRule module="SystemSema" cmds="manual_en;ds;unshield;pos_sema_param;shield;manual_ds;en;virtual_ds;virtual_en;force_sema_param"/>
+                    <DistributeRule module="kaanh::multi_motion::JogControl" cmds="read_jogj_vel;write_jogj_acc;set_jog_mode;write_jogj_dec;set_multi_jog_ids;read_jogj_jerk;write_jogc_dec;write_jogj_jerk;read_jogj_dec;read_jogj_acc;write_jogc_jerk;write_jogj_vel;read_jogc_jerk;write_jogc_acc;read_jogc_vel;read_jogc_dec;write_jogc_vel;read_jogc_acc"/>
+                    <DistributeRule module="kaanh::package::Current" cmds="write_torque;write_collision_detection_state;write_collision_detection_sensitivity;write_fr_static_index;collision_detection_ctrl;write_max_static_vel;read_fr_static_index;read_collision_detection_state;read_torque;read_max_static_vel;write_fr_dynamic_index;read_collision_detection_sensitivity;read_fr_dynamic_index"/>
+                    <DistributeRule module="Trajfc" cmds="trajfc"/>
+                    <DistributeRule module="UserManagement" cmds="pwd;logout;pwdquery;user;login"/>
+                    <DistributeRule module="FunctionGather" cmds="network_restart;slave_attr;get_io_names;get_sample_period_ms;get_xml_io;network_quiry;set_start_default_speed;delete_io;controller_reboot;create_network;modify_network;add_io;xml_slave"/>
+                    <DistributeRule module="RobotConfig" cmds="read_base_pe;read_dh;write_dh"/>
                     <DistributeRule module="Get" cmds="get"/>
-                    <DistributeRule module="kaanh::multi_motion::MultiModelControl" cmds="set_coupling_info;get_geometry_info;set_tg_config;set_confdata_state;set_sp_state;get_speed_limit;set_speed_limit;get_sp_state;get_coupling_info;get_adj_limit;get_confdata_state;set_adj_limit;target_to_joint;get_tg_config"/>
-                    <DistributeRule module="FileOperator" cmds="fop_create_dir;fop_modify_file;fop_copy;fop_open_file;fop_create_file;fop_rename_file;fop_rename_dir;fop_open_dir;fop_remove_file;fop_remove_dir;fop_cut"/>
-                    <DistributeRule module="Pallet3" cmds="create_pallet;save_pallet_config;get_pallet;get_pallets;delete_pallet;get_pallet_pos"/>
-                    <DistributeRule module="TimeCounter" cmds="time"/>
-                    <DistributeRule module="FunctionGather" cmds="network_quiry;slave_attr;controller_reboot;create_network;get_io_names;get_sample_period_ms;get_xml_io;delete_io;xml_slave;modify_network;network_restart;set_start_default_speed;add_io"/>
-                    <DistributeRule module="UDPFollower" cmds="start_follower;stop_follower"/>
+                    <DistributeRule module="Web3DModel" cmds="get_3dmodel;set_3dpos;set_3dname"/>
+                    <DistributeRule module="Pallet3" cmds="get_pallets;create_pallet;get_pallet;delete_pallet;save_pallet_config;get_pallet_pos"/>
+                    <DistributeRule module="SemaManager" cmds="semactrl;semaquery"/>
+                    <DistributeRule module="Driver" cmds="set_sdo_val;driver_err_clean;driver_err_quiry;driver_break;encoder_clean;set_virtual;get_sdo_val"/>
+                    <DistributeRule module="ExternalAuto" cmds="get_start_load_program;external_singal_from;servo_confirm;program_unbind;program_quiry;external_pgmvel_singal_from_bind;set_start_load_program;external_singal_from_bind;program_bind;program_unbind_all;program_bind_quiry"/>
+                    <DistributeRule module="About" cmds="about"/>
                 </DistributeRuleVec>
             </Distributor>
             <FileOperator name="FileOperator"/>
@@ -3338,7 +3370,7 @@
                     <CartParam jogc_vel="{200,200,200,30,30,30}" jogc_acc="{1000,1000,1000,150,150,150}" jogc_dec="{1000,1000,1000,150,150,150}" jogc_jerk="{10,10,10,10,10,10}"/>
                 </JogCParamPool>
             </kaanh.multi_motion.JogControl>
-            <kaanh.multi_motion.MultiModelControl name="kaanh::multi_motion::MultiModelControl" is_use_sp="false" is_check_solve="true">
+            <kaanh.multi_motion.MultiModelControl name="kaanh::multi_motion::MultiModelControl" is_use_sp="false" is_check_solve="false">
                 <kaanh.AccDecJerkLimit __prop_name__="acc_dec_jerk_limit" joint_jerk="10" cart_line_acc="2.5" cart_line_jerk="10" cart_angle_acc="2.5" cart_angle_jerk="10"/>
                 <kaanh.SpeedLimit __prop_name__="speed_limit" v_tcp_max="6" v_tcp_min="0" w_tcp_max="12.56637061435917246" w_tcp_min="0" max_manual_line_speed="0.20000000000000001" max_manual_angle_speed_per="30"/>
                 <kaanh.ZoneLimit __prop_name__="zone_limit" dis_max="0.10000000000000001" dis_min="0" per_max="0.5" per_min="0"/>
@@ -3442,7 +3474,7 @@
             </AreaManager>
             <SocketWrapper name="SocketWrapper"/>
             <PgmControllerModule name="PgmControllerModule" non_atomic_plans="AJ;AJ_Trig;Arch;ArchP;C;C_Trig;L;L_Trig" th_run_num="2" th_num="30" need_ch_plan="ForceMonitor;ForceTrace;ForceTracePlan;ZigZagSearch;assemble;axis_assemble;con_fast_catch;fcmonitor;forceSearch;force_guidance;manual_mvaj;manual_mvl;manual_setdo;mtcp_ro_wait_bool;mtcp_ro_wait_multibool;mtcp_wo_pulse;mtcp_wr_pulse;mtcp_wr_wait_bool;mtcp_wr_wait_multibool;mv_arch;mv_archp;mv_drag_base;mv_drag_tcp;mvaj;mvaj_trig;mvc;mvc_trig;mvl;mvl_find;mvl_rel;mvl_trig;pulse;replay;reset_fc_monitor;saveproxml;screw_i;screw_if;screw_o;screw_v;screw_v_mt;screw_vo_mt;set_do_plan;set_dos_plan;set_fc_monitor;set_force_load_id;set_fs_zero;sl;wait_multidi;waitdi" need_tg_plan="mvc;mvc_trig;mvl;mvl_find;mvl_rel;mvl_trig;screw_v_mt;screw_vo_mt">
-                <PgmController __prop_name__="_pgm" name="pgm" path="./program/" auto_save="true" run_mode="&quot;Step&quot;">
+                <PgmController __prop_name__="_pgm" name="pgm" path="./program/" auto_save="true" run_mode="&quot;Continuous&quot;">
                     <PgmCalculator __prop_name__="_pgm_calculator"/>
                     <PgmExecuter __prop_name__="_pgm_executer" break_point_enable="false"/>
                 </PgmController>
