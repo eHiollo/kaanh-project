@@ -35,3 +35,6 @@ init/test共用现有跟踪器运动所有权，不可与上游或其他跟踪�
 
 测试确认效果后，接上游仍用 timed_ee，协议见 timed_ee接入说明.txt。
 虚拟验证只证明软件执行链路，不证明真实电机轨迹精度。
+
+模式切换：EE或关节自测/init结束后，空闲taj_status报告下一次joint启动的fixed_A配置；
+EE测试历史仍可通过tee_status或taj_status.last_execution查看。活动EE不会被伪装为空闲joint。

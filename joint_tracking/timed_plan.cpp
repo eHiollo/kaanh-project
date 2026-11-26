@@ -7,6 +7,7 @@
 #include "fixed_a.hpp"
 #include "test_motion.hpp"
 #include "ee_kinematics.hpp"
+#include "joint_status.hpp"
 #include <atomic>
 #include <cerrno>
 #include <cstring>
@@ -505,7 +506,7 @@ int kaanh::middleware::Shell::executeCmd(std::string_view text,std::function<voi
     }
     if(text=="taj_status"||text=="taj_stop") {
         auto& s=timed_aj::service();if(text=="taj_stop"){s.accept=false;s.stop=timed_aj::ManualStop;}
-        if(reply)reply(s.status().dump());return 0;
+        if(reply){timed_aj::Json result;{std::lock_guard<std::mutex> lock(s.inbound);result=timed_aj::joint_startup_status(s.status());}reply(result.dump());}return 0;
     }
     using Fn=int(*)(kaanh::middleware::Shell*,std::string_view,std::function<void(std::string)>,aris::server::Interface*);
     static auto next=timed_aj::next_symbol<Fn>("_ZN5kaanh10middleware5Shell10executeCmdESt17basic_string_viewIcSt11char_traitsIcEESt8functionIFvNSt7__cxx1112basic_stringIcS4_SaIcEEEEEPN4aris6server9InterfaceE");

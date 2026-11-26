@@ -1,0 +1,10 @@
+修复EE/关节自测和init完成后，上游启动joint被旧状态拒绝的问题。
+原因：taj_status此前直接返回共享执行器的上一轮状态，EE执行完后仍报告TimedEe和测试参数。
+改动：空闲且上次为EE/自测/init时，taj_status明确以status_scope=idle_joint_startup_defaults报告下一次joint启动配置。
+上一轮完整记录保留在last_execution；tee_status和原始磁盘记录保持真实EE历史。
+全局stream_id和网络/反馈来源保持真实；活动模式原样报告，避免隐瞒活动运动的所有权。
+真正启动仍走原有configure：清旧队列、重新初始化动态状态，再启用新请求的模式。
+joint和EE跟踪器、参数、轴序及UDP格式均未改；上游无需新增状态清理或模式切换步骤。
+离线回归重现用户报文中的EE控制模式、30点、stream_id=4和测试参数，验证空闲启动恢复、历史保留、活动EE不被覆盖，以及init遗留参数恢复。
+13项C++检查和26项Python检查通过，未启动虚拟控制器、未操作实机进程或运动。
+需要操作者重启kaanhbin加载已更新库。

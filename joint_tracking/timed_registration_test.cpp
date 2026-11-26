@@ -3,6 +3,7 @@
 #include "aris.hpp"
 #include "kaanh/middleware/shell.hpp"
 #include "fixed_a.hpp"
+#include "joint_status.hpp"
 #include <dlfcn.h>
 #include <cstdlib>
 #include <fstream>
@@ -101,6 +102,21 @@ int main(int argc,char** argv){try{
     auto command=[&](const char* text){Json result;static_cast<aris::server::MiddleWare*>(shell)->executeCmd(text,[&](std::string reply){result=Json::parse(reply);},nullptr);return result;};
     auto ee_status=command("tee_status");require(ee_status["pose_convention"]=="xyz_m_quaternion_xyzw"&&ee_status["frame"]=="wobj0","EE status command missing");
     require(command("tee_stop")["stop_requested"]==false,"EE stop must not affect inactive joint mode");
+    {
+        auto idle=command("taj_status");idle["control_space"]="ee";idle["implementation"]="joint_tracking.TimedEe";
+        idle["parameter_policy"]="test_endpoint_capture";idle["motion_limits"]["source"]="test_endpoint_capture";
+        idle["parameters"]["endpoint_tolerance_deg"]=.3;idle["input_source"]="sample30_ee_fk_ik";
+        idle["received"]=30;idle["consumed"]=30;idle["stream_id"]=4;
+        const auto joint=timed_aj::joint_startup_status(idle);
+        require(joint["implementation"]=="joint_tracking.TimedAj"&&joint["control_space"]=="joint"&&joint["input_source"]=="udp","idle EE result blocks joint startup");
+        require(joint["parameter_policy"]=="fixed_A"&&joint["motion_limits"]["source"]=="fixed_A"&&joint["parameters"]["endpoint_tolerance_deg"]==.5,"idle joint startup must report production parameters");
+        require(joint["stream_id"]==4&&!joint["active"].get<bool>()&&!joint["accepting"].get<bool>()&&joint["consumed"]==0,"idle projection corrupts ownership or execution state");
+        require(joint["last_execution"]==idle,"completed EE diagnostic result was lost");
+        idle["active"]=true;require(timed_aj::joint_startup_status(idle)==idle,"active EE ownership must never be hidden");
+        idle["active"]=false;idle["control_space"]="joint";idle["input_source"]="init";
+        require(timed_aj::joint_startup_status(idle)["parameter_policy"]=="fixed_A","old init parameters must not block startup");
+        const auto production=command("taj_status");require(timed_aj::joint_startup_status(production)==production,"production joint status must remain unchanged");
+    }
     auto status=command("taj_status");require(status["implementation"]=="joint_tracking.TimedAj","middleware status not intercepted");
     require(status["udp_bind_address"]==(scenario=="network"?"0.0.0.0":"127.0.0.1"),"UDP listener address differs from configuration");
     if(scenario=="network"){

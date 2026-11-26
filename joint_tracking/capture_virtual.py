@@ -7,17 +7,19 @@ from replay import Session
 
 
 def wait_plan(client,command,timeout):
-    previous=client.command('taj_status')['stream_id']
+    status_command='tee_status' if command.split()[0]=='timed_ee_test' else 'taj_status'
+    previous=client.command(status_command)['stream_id']
     client.start_plan(command)
     deadline=time.monotonic()+timeout
     seen=False
     while time.monotonic()<deadline:
-        status=client.command('taj_status')
+        status=client.command(status_command)
         if status['stream_id']>previous:
             seen=True
             if not status['active']:
-                if status['reason']:raise RuntimeError('virtual plan failed: '+str(status))
-                return status
+                completed=status.get('last_execution',status)
+                if completed['reason']:raise RuntimeError('virtual plan failed: '+str(completed))
+                return completed
         time.sleep(.02)
     raise TimeoutError(f'virtual Plan timeout: {command}, seen={seen}')
 
