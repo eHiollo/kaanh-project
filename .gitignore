@@ -14,3 +14,17 @@ __pycache__/
 /.aws/
 /.codex/
 /.agents/
+
+# Local test output, recording archives, and historical backups
+/joint_tracking/results/
+/joint_tracking/deployment-*/tested-records.tar.gz
+/runtime_recorder/backup/
+/startup_login/backup/
+*.bak
+
+# Generated build intermediates (deployment libraries remain tracked)
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+*.o
+*.a

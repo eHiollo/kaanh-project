@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "/home/kaanh/Desktop/kaanh-project/joint_tracking/capture_virtual.py", line 59, in <module>
-    if __name__=='__main__':main()
-  File "/home/kaanh/Desktop/kaanh-project/joint_tracking/capture_virtual.py", line 33, in main
-    session=Session(output,timed=True)
-  File "/home/kaanh/Desktop/kaanh-project/joint_tracking/replay.py", line 149, in __init__
-    raise RuntimeError('controller exited: '+str(self.process.returncode))
-RuntimeError: controller exited: -6
